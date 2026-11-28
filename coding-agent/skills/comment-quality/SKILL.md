@@ -16,6 +16,16 @@ exist. Run it through the same bar below before writing it.
 
 ## The bar
 
+**Required and public docstrings.** When a docstring is named by a story or plan AC, or
+documents a public symbol (exported by the language's own convention: listed in `__all__`
+(or, in a Python module without `__all__`, named with no leading underscore), or marked
+`export` or `public`), judge it on accuracy and drift alone. Give it `Keep` when it is
+accurate, even when it repeats what the code says. Give it `Remove — wrong` when it
+misdescribes the code. A clause quoting a value likely to change (a
+default, a limit, a constant) gets `Remove — weak` with a reason naming the value; trim that
+clause per "Decompose before judging" and judge the remaining clauses by this rule. Every other
+docstring and comment is judged by the bar below.
+
 **Accuracy isn't the bar.** Never grant `Keep` just because a comment's claim checks out
 against the code — that only clears the floor. An accurate comment still fails if it restates
 an effect already visible from the surrounding code (a `v-if`/template gate, a name that
@@ -89,7 +99,9 @@ reachable from the test's own name/assertions; otherwise, trust the test.
   `emit()` calls, other similar functions) does silently.
 - A rationale restated at a second location instead of stated once at its source.
 - Em-dash-joined comment sentences.
-- A comment that explains what the code already says for itself.
+- A comment that explains what the code already says for itself. This item excludes a
+  docstring a story or plan AC names and a docstring on a public symbol; "Required and public
+  docstrings" above judges those.
 - A comment citing an ADR/story/other internal doc by name or number instead of inlining the
   fact (the reader may have no access to that doc) — treat a citation into a *different
   repository* (a file path, a module name) as higher risk still: no local tooling catches that
