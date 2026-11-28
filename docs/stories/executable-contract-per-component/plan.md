@@ -5,17 +5,17 @@ Tier: core
 
 ### Slice 1: Ledger format moves to its own reference
 **Scope:** Today's Contract text moves, word for word, into `coding-agent/skills/contract/ledger.md`, grouped by role. `SKILL.md`'s Declaration routes `Enabled: yes` to `ledger.md` and keeps absent or `Enabled: no` as skip-silently. Each agent file (planner, architect, coder, verifier) replaces its Contract text with one line pointing ledger repos to its role's section in `ledger.md`. The `executable` mode is not defined yet. `/code-review` and `systematic-debugging` are unchanged. Tested per `skill-testing` with a ledger fixture, since an active client project runs on `Enabled: yes`.
-**Status:** not started
-**Commit:** —
+**Status:** ✅ done
+**Commit:** dadda66
 **Acceptance Criteria:**
-- [ ] `ledger.md` holds today's `SKILL.md` body (What belongs in it, Schema, guard test, Contract coverage, Contract-first bug fix order) and each agent's current Contract instructions word for word, under one heading per role: Planner, Architect, Coder, Verifier.
-- [ ] A diff check confirms every Contract passage removed from planner.md (Contract candidate rule and the new-repo question), architect.md (The Contract section and the Contract rows template block), coder.md (step 5 exhale and the Contract-first bug-fix order), and verifier.md (section 8, the Step 6 populating block, and the report's `## Contract` block) appears verbatim in `ledger.md`.
-- [ ] verifier.md's diff-base paragraph no longer names Contract rows among the IDs another branch claims, and `ledger.md`'s Verifier section states that Contract row IDs another branch also claims are never findings.
-- [ ] Each of the four agent files carries exactly one line routing an `Enabled: yes` repo to its role's section of `ledger.md`.
-- [ ] Ledger baseline runs, one per role, on a fixture repo with `## Contract` / `Enabled: yes`, a `docs/contract.md` holding rows, and a plan criterion annotated `(contract candidate)`, are recorded against the current files before the edit: planner annotates the candidate, architect proposes a row with an ID, coder writes the completed row, verifier reports candidates covered and the coverage line.
-- [ ] Ledger verification runs on the same fixture with the edited files produce the same Contract actions and output shapes as each role's baseline.
-- [ ] A verification run of the planner on a fixture repo with no `## Contract` section shows no Contract question, annotation, or step (existing: coding-agent/skills/contract/SKILL.md, Declaration).
-- [ ] The edit is committed and synced to `~/.claude/` via `/sync-global`, and `~/.claude/skills/contract/ledger.md` exists.
+- [x] `ledger.md` holds today's `SKILL.md` body (What belongs in it, Schema, guard test, Contract coverage, Contract-first bug fix order) and each agent's current Contract instructions word for word, under one heading per role: Planner, Architect, Coder, Verifier.
+- [x] A diff check confirms every Contract passage removed from planner.md (Contract candidate rule and the new-repo question), architect.md (The Contract section and the Contract rows template block), coder.md (step 5 exhale and the Contract-first bug-fix order), and verifier.md (section 8, the Step 6 populating block, and the report's `## Contract` block) appears verbatim in `ledger.md`.
+- [x] verifier.md's diff-base paragraph no longer names Contract rows among the IDs another branch claims, and `ledger.md`'s Verifier section states that Contract row IDs another branch also claims are never findings.
+- [x] Each of the four agent files carries exactly one line routing an `Enabled: yes` repo to its role's section of `ledger.md`.
+- [x] Ledger baseline runs, one per role, on a fixture repo with `## Contract` / `Enabled: yes`, a `docs/contract.md` holding rows, and a plan criterion annotated `(contract candidate)`, are recorded against the current files before the edit: planner annotates the candidate, architect proposes a row with an ID, coder writes the completed row, verifier reports candidates covered and the coverage line.
+- [x] Ledger verification runs on the same fixture with the edited files produce the same Contract actions and output shapes as each role's baseline.
+- [x] A verification run of the planner on a fixture repo with no `## Contract` section shows no Contract question, annotation, or step (existing: coding-agent/skills/contract/SKILL.md, Declaration).
+- [x] The edit is committed and synced to `~/.claude/` via `/sync-global`, and `~/.claude/skills/contract/ledger.md` exists.
 **Files:** coding-agent/skills/contract/SKILL.md, coding-agent/skills/contract/ledger.md (new), coding-agent/agents/planner.md, coding-agent/agents/architect.md, coding-agent/agents/coder.md, coding-agent/agents/verifier.md
 **Needs Architect:** no — the story's Notes fix the file path, the role grouping, and the one-line pointer; no new pattern and no placement with a different owner.
 **Scaffolding for:** Slice 2: Contracts in planning and design, Slice 3: Contract tests written first and protected, Slice 4: Review starts with the contract — the Declaration's value routing and the per-agent pointer line are the seams the `executable` branches attach to.
@@ -172,5 +172,199 @@ No disposition source is configured, so the disposition pass was skipped.
 
 ## Deferred findings
 
-- `coding-agent/skills/contract/SKILL.md` (Declaration): the opt-in paragraph kept for Slice 2 says "the coverage metric below", which no longer follows it in `SKILL.md`. Ruling (Slice 1): waits for Slice 2, which removes the paragraph from `SKILL.md`.
 - `coding-agent/skills/contract/ledger.md` (Architect): the Slice 1 runs exercised the `(contract candidate)` row source and the baseline the design-invariant source; the confirmed-Unwritten-Requirements source went unexercised in both. Ruling (Slice 1): waits, since the text moved verbatim and no human answer exists in a subagent run.
+- `coding-agent/skills/contract/ledger.md` (Coder and Verifier sections): an obligation the story requires recorded before it can be measured has no allowed path; the Coder rule demands a passing `Enforced by` test and the Verifier flags any candidate without one, while the Format section allows `unenforced`. Ruling (Slice 2): waits, since `ledger.md` is frozen through this story and the issue predates it.
+- `coding-agent/agents/planner.md` (executable paragraph): the planner isn't told to read a named component's contract file, so a `changed:` or `removed:` bullet's old sentence, or an already-stated requirement, can be misquoted or restated as `new:`. Ruling (Slice 2): waits for Slice 5, which handles moves and changes between components and can test it with a fixture that changes an existing requirement.
+- Slice 2 runs (executable fixture): no run exercised a `none` slice or the `changed:`, `removed:`, or `moved from` kinds. Ruling (Slice 2): waits for Slice 5's move fixture.
+
+## ADR: What a component is under the executable Contract
+
+Added: Slice 2, 2026-11-28
+
+### Context
+The executable mode gives each component its own contract. A planner has to name components from a story. A coder has to find a component's contract location. Slices 3 to 5 have to tell which component a contract test belongs to.
+
+### Decision: The unit that owns a contract
+
+| Option | Summary | Key cost |
+|--------|---------|----------|
+| A — Self-declaring directory | A component is a source directory that holds a contract file, named by its repo-relative path | Granularity is a judgment call the planner makes and the human approves |
+| B — Declared list | `CLAUDE.md` lists each component and its path | A shared index file that branches adding components both edit, and it drifts from the tree |
+| C — Language package | A component is a Python package or an npm workspace package | Too coarse for a single-package app, and JS has no directory-level module unit |
+
+**Option A — Self-declaring directory**
+A component is a directory of source code a developer could rebuild as a unit from its contract. It is named by its repo-relative path, such as `src/billing`. A directory becomes a component when it holds a contract file, so the tree is the registry and nothing else lists components. Components may nest. A behavior belongs to the nearest enclosing component.
+
+**Option B — Declared list**
+A `Components:` list under `## Contract` in `CLAUDE.md` maps names to paths. Planners read names from one place. Two branches that each add a component conflict on that list, and the list goes stale when a directory moves.
+
+**Option C — Language package**
+The runtime's own packaging unit is the component. It needs no judgment for monorepos. A single-package app has one component holding every requirement, which defeats per-component contracts, and Vitest/Jest repos have no package boundary below the workspace.
+
+### ✅ Recommendation: Option A — Self-declaring directory
+It needs no shared file, it locates the contract from the path alone, and it works the same for Node and Python trees. The planner names an existing component (a directory with a contract file) when the changed behavior sits inside one. Otherwise it names the directory to become a component: the smallest directory a developer would rebuild as a unit, never the repo's source root and never a single file's helpers. This is wrong if teams routinely want one component spread across several directories, for example a feature split between `api/` and `web/` trees. Each tree would then hold its own component.
+
+### Consequences
+- A slice that names a new component creates its contract file, which is what makes the directory a component.
+- Granularity is set per slice at plan approval, where the human sees the named paths.
+- Nesting needs the nearest-enclosing rule for both the planner and Slice 4's behavior-change check.
+
+### Required tests
+No candidates found.
+
+## ADR: How a test is marked as a contract test
+
+Added: Slice 2, 2026-11-28
+
+### Context
+Slices 3 to 5 protect and review contract tests differently from ordinary tests, so a file or test has to be identifiable as a contract test from the tree. The convention must work for Jest/Vitest and pytest, and two branches adding requirements to different components must not touch a shared file. Each runner's default test discovery is the external contract shaping the options.
+
+### Decision: Location and naming of contract tests
+
+| Option | Summary | Key cost |
+|--------|---------|----------|
+| A — One contract file per component, in default discovery | `<name>.contract.test.<ext>` or `test_<name>_contract.py` in the component directory | Long pytest function names; repos whose runner config restricts discovery to a tests tree need a one-time config change |
+| B — Marker inside ordinary test files | A `contract` describe block or a `pytest.mark.contract` marker | Detection needs file contents, pytest markers need registration in shared config, and refactors move tests out of the block |
+| C — Greenfield: own extension | `<name>.contract.ts` or `contract_<name>.py`, collected by adding a runner config pattern | Every repo edits its runner config before the first contract test runs |
+
+**Option A — One contract file per component, in default discovery**
+Each component directory holds exactly one contract file per runner. Jest/Vitest: `<name>.contract.test.<ext>`, with `<ext>` matching the repo's existing test files. pytest: `test_<name>_contract.py`. `<name>` is the component directory's last path segment, with hyphens and dots turned to underscores for pytest. Both names match Jest's default `testMatch`, Vitest's default `include`, and pytest's default `python_files`. The component name in the pytest basename keeps basenames unique under pytest's default import mode. Where two components share a last segment in non-package directories, `<name>` takes enough trailing segments joined by underscores to be unique.
+
+**Option B — Marker inside ordinary test files**
+Contract tests sit among ordinary tests and carry a marker. Nothing in the file layout changes. Slices 3 and 4 would have to parse test bodies to know what is protected, pytest warns on unregistered markers so the repo's shared config gets an entry, and "rewrite ordinary tests freely" stops being a file-level rule.
+
+**Option C — Greenfield: own extension**
+Contract files get a name no runner collects by default, such as `*.contract.ts`, and the repo adds that pattern to its runner config. This keeps contract files visually separate from all `*.test.*` files. The ideal runner contract would collect tests by a declared tag natively, which neither Jest nor pytest offers without config. Every repo pays a config edit on adoption, and a forgotten config edit means contract tests silently never run.
+
+### ✅ Recommendation: Option A — One contract file per component, in default discovery
+A file is a contract file when its basename matches `*.contract.test.*` or `test_*_contract.py`. Its component is the directory that holds it. Every test in a contract file is a contract test, ordinary tests never go in one, and contract tests go nowhere else. Slices 3 to 5 can then classify any diff hunk by path alone. A requirement on one component edits only that component's file, so different-component branches never meet.
+
+Test names: in Jest/Vitest each test's own title is the requirement sentence exactly, without its trailing period, and describe blocks, if used, carry no part of the requirement. In pytest the function name is `test_` followed by the sentence lowercased with every run of non-alphanumeric characters turned into one underscore. A requirement sentence states one required behavior in the present tense, with the component or a named input as its subject, and never uses "should". Pending: Jest/Vitest use `it.todo` with the sentence as title; pytest uses the sentence-named test with a `pytest.mark.skip` whose `reason` names what blocks testing.
+
+This is wrong if most adopting repos keep tests in a separate tree their runner config restricts discovery to. Those repos need a one-time config change for contract files to be collected.
+
+### Consequences
+- pytest function names grow long, since they carry the whole sentence.
+- A runner whose config limits discovery to a tests directory collects no contract file until the config includes source directories. The coder confirms the contract file is collected on first use (Slice 3).
+- Slice 4 matches plan sentences to test names mechanically, using the title or the snake-cased function name.
+
+### Required tests
+No candidates found.
+
+## ADR: Where each slice's contract changes are recorded
+
+Added: Slice 2, 2026-11-28
+
+### Context
+On an executable repo every new or changed requirement must appear as a plain sentence under its component before any coder step, for slices with and without an architect. Slices 3 and 4 read that record unchanged. `/slice` and `/auto-slice` Step 1 decide whether to run the architect by their own pattern and ownership tests, independently of the planner's `Needs Architect` flag.
+
+### Decision: Owner and shape of the requirement sentences
+
+| Option | Summary | Key cost |
+|--------|---------|----------|
+| A — Planner always writes, ADR supersedes | Every slice entry carries components and sentences; an approved ADR restates the slice's full set and wins | The sentences exist twice for architect slices |
+| B — Split by flag | Planner writes sentences only for `Needs Architect: no`; flagged slices list components and leave sentences to the ADR | A flagged slice that `/slice` Step 1 sends straight to the coder has no sentences anywhere |
+| C — Greenfield: pending tests are the plan | Plan approval is followed by committing each sentence as a pending test in its component's contract file, before design | Writes code before design approval, and the architect's revisions become test edits |
+
+**Option A — Planner always writes, ADR supersedes**
+The planner writes the components and sentences for every slice. When the architect runs, its ADR carries a `### Contract changes` section holding the slice's complete set, starting from the slice entry and revised as the design needs. The approved ADR's section is authoritative over the slice entry. The cost is a second copy for architect slices. The reader rule settles which copy counts.
+
+**Option B — Split by flag**
+This matches the story's wording that planning names components and design states sentences. It breaks on the flag being advisory. `/slice` Step 1 can skip the architect on a flagged slice, which leaves the coder with component names and no sentences, failing the before-any-coder-step criterion.
+
+**Option C — Greenfield: pending tests are the plan**
+The contract file itself is the only record, and every sentence starts as `it.todo` or a skipped pytest test. It removes duplication entirely. It puts code ahead of the design gate, the plan stops showing the sentences to the human at plan approval, and it moves the planner into writing test files.
+
+### ✅ Recommendation: Option A — Planner always writes, ADR supersedes
+Only this option guarantees sentences before the coder whichever way `/slice` Step 1 decides. It also keeps the sentences visible at plan approval. This is wrong if `/slice` Step 1 is changed to follow the planner's flag strictly. Option B would then be safe and drop the duplication.
+
+Field shape, identical in the slice entry and the ADR:
+- Slice entry: a `**Contract changes:**` field placed directly after the Acceptance Criteria list and before `**Files:**`. ADR: a `### Contract changes` section placed after Required tests.
+- When the slice changes no contract, the value is `none`, on the field line in the slice entry and as the section body in the ADR.
+- Otherwise there is one bullet per component holding its repo-relative path in backticks, and one nested bullet per requirement under it.
+- Each requirement bullet starts with its kind: `new:` followed by the sentence; `changed:` followed by the new sentence and `(was: <old sentence>)`; `removed:` followed by the sentence; `moved from <path>:` followed by the sentence.
+- A `new:` or `changed:` bullet whose requirement cannot be tested yet ends with `(pending: <reason>)`.
+- Bullets are plain list items with no checkbox, since `/slice` Step 4 checks off checkbox items.
+
+Reader rule, for the coder, the verifier, and `/code-review`: the slice's approved ADR whose `Added:` line names the slice and which carries `### Contract changes` is authoritative. Otherwise the slice entry is. When the architect persists several ADRs for one slice, the section goes in the first one only, and a revision rewrites it there.
+
+### Consequences
+- The architect names every difference between its section and the slice entry when it presents the design, so the human approves the change knowingly.
+- The plan's slice entry can go stale against the ADR for architect slices. The reader rule makes that harmless.
+- A listed `changed`, `removed`, or `moved from` requirement is a plan-time record Slice 3 can count as the developer's agreement to that edit, or not. That is Slice 3's call.
+- The `moved from` kind gives Slice 5 a way to tell a move from a removal without changing this shape.
+
+### Required tests
+None.
+Offered, not reviewed: Every slice entry carries its requirement sentences whatever its `Needs Architect` flag, because the slice commands decide on the architect by their own tests; The `Contract changes` bullets carry no checkbox, so the plan update checks off only acceptance criteria
+
+## ADR: Contract declaration fields for the executable mode
+
+Added: Slice 2, 2026-11-28
+
+### Context
+The `## Contract` section declares `Enabled:` and `Location:`. `Location` points at the ledger file. The executable mode has no central file. The existing `Location` field is what shapes Option B.
+
+### Decision: Fields under `Enabled: executable`
+
+| Option | Summary | Key cost |
+|--------|---------|----------|
+| A — Mode value only | `Enabled: executable` is the whole declaration; `Location` applies to `yes` only | A repo needing a different file pattern has no setting for it |
+| B — Pattern override field | Add a contract file pattern field that replaces the default names | Slices 3 to 5 have to resolve a per-repo pattern before classifying any file |
+
+**Option A — Mode value only**
+The Declaration's value list becomes `yes | executable | no`. `Location` is marked as applying to `yes` only and is ignored under `executable`. File location comes from the component directory and the naming convention alone.
+
+**Option B — Pattern override field**
+A field lets a repo keep contract files in a tests tree or under another name. It covers repos whose runner config resists source-tree tests. Every reader then resolves the pattern first, and the guarantee that a path alone identifies a contract test becomes per-repo.
+
+### ✅ Recommendation: Option A — Mode value only
+No repo uses `executable` yet, and a fixed convention keeps Slices 3 to 5's checks simple. A field can be added later without changing the default. This is wrong if the first adopting repo cannot collect tests from its source directories.
+
+### Consequences
+- A repo switching from `yes` to `executable` keeps a `Location` line that is now ignored, and its ledger file stays in place untouched.
+- The Declaration's code block changes, so Slice 2 reruns the planner ledger fixture, as its criteria already require.
+
+### Required tests
+No candidates found.
+
+## ADR: Where executable Contract guidance sits
+
+Added: Slice 2, 2026-11-28
+
+### Context
+`ledger.md` and the Slice 1 pointer lines stay byte-identical through Slice 5. The executable text needs a home in `SKILL.md` and in the planner and architect files that Slices 3 to 5 can extend for the coder, verifier, and `/code-review`. The Slice 1 `ledger.md` split is the pattern shaping Option B.
+
+### Decision: Placement of the executable text
+
+| Option | Summary | Key cost |
+|--------|---------|----------|
+| A — Definitions in SKILL.md, role steps beside pointers | `SKILL.md` defines the mode and the Contract changes shape; each agent adds its role paragraph after its pointer line | Role steps are spread across agent files |
+| B — Mirror the ledger | A new `executable.md` with role sections, and a second pointer line per agent | One more file read per agent run, and the preloaded skill becomes a router only |
+| C — Greenfield: one mode-aware pointer | Replace each pointer with one line routing to the resolved mode's role section | Rewrites the frozen Slice 1 pointer lines |
+
+**Option A — Definitions in SKILL.md, role steps beside pointers**
+`SKILL.md` gains an executable section with the shared definitions every role reads. Each agent's role steps sit in the agent file directly after its pointer line. The preloaded skill carries the definitions, so no extra read is needed.
+
+**Option B — Mirror the ledger**
+Symmetry with `ledger.md`. It keeps agent files thin. Each agent run reads one more file on demand, and the shared definitions sit outside the preloaded skill.
+
+**Option C — Greenfield: one mode-aware pointer**
+Built fresh, each agent would carry one line, "follow your role's section for the resolved mode". It is ruled out by the Slice 1 interface contract freezing the pointer lines, and it would need Option B's file layout anyway.
+
+### ✅ Recommendation: Option A — Definitions in SKILL.md, role steps beside pointers
+It matches the plan's decision, keeps the shared definitions preloaded, and gives Slices 3 and 4 a named spot in each agent file. Option C is the cleaner layout and is excluded only by the frozen pointer lines. This is wrong if the executable role steps grow long enough that preloading them into every agent costs more than an on-demand read.
+
+Placement:
+- `SKILL.md` frontmatter description: names both modes, the ledger (`yes`) and the executable mode with per-component contracts written as tests.
+- `SKILL.md` Declaration: the code block's value list becomes `yes | executable | no`, and `Location` is annotated as applying to `yes` only. The absent/`no` and `yes` paragraphs stay unchanged. A new paragraph routes `Enabled: executable` to the section below and states that enabling it is a team agreement recorded in the repo's `CLAUDE.md`. The opt-in paragraph is removed, and its copy in `ledger.md` stays.
+- `SKILL.md` new `## Executable contract` section after the Declaration, with subsections for Components, Contract tests (location, file names, test names, sentence form), Pending requirements, Scope (everything needed to rebuild the component, functional and non-functional), and Contract changes (the field shape and reader rule). It carries no IDs, Status, `Enforced by`, guard test, or coverage formula.
+- `planner.md`: one paragraph directly after the Step 4 pointer line. On an executable repo the planner gives every slice the Contract changes field, names components per the skill, writes every requirement sentence for every slice whatever its `Needs Architect` flag, and checks each one against the skill's Scope. The Step 4 template block stays unchanged.
+- `architect.md`: one paragraph directly after the pointer line in The Contract section. On an executable repo the architect reads the contract files of the components the slice entry names, plus any the design touches, before drafting. It treats their requirements as fixed constraints unless the slice entry changes or removes them. It adds `### Contract changes` after Required tests with the slice's full set. It names every difference from the slice entry when presenting, and writes no contract file. A confirmed unwritten requirement on a component becomes a `new:` sentence and keeps its Required tests entry. A requirement a named component's contract already states is left out of the Unwritten Requirements candidates. The ADR template block stays unchanged.
+
+### Consequences
+- Slices 3 to 5 add the coder, verifier, and `/code-review` paragraphs beside their own pointer lines, and add rules to `SKILL.md`'s executable section.
+- Until Slice 3 the coder and verifier skip silently on an `executable` repo, as the plan already decides.
+
+### Required tests
+No candidates found.

@@ -99,6 +99,8 @@ can check (unit or integration) and put the live check in the later slice.
 
 If the preloaded `contract` skill resolves this repo as `Enabled: yes`, follow the Planner section of `contract/ledger.md`.
 
+If the preloaded `contract` skill resolves this repo as `Enabled: executable`, give every slice the skill's `**Contract changes:**` field. Name each component whose contract the slice changes, per the skill's Components rule, and write each new, changed, removed, or moved requirement as a requirement sentence under it. Write the sentences for every slice whatever its `Needs Architect` flag. Check each component's sentences against the skill's Scope, functional and non-functional. A slice that changes no contract gets `none`.
+
 ### Step 5: Produce the Walkthrough Checklist
 
 From the **full story's** acceptance criteria, produce a manual walkthrough checklist the human will use at the end to confirm the feature is complete and ready to ship. This checklist:

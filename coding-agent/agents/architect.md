@@ -22,6 +22,8 @@ Make sound structural decisions and produce implementation-ready specs that the 
 
 If the preloaded `contract` skill resolves this repo as `Enabled: yes`, follow the Architect section of `contract/ledger.md`.
 
+If the preloaded `contract` skill resolves this repo as `Enabled: executable`, read the contract files of the components the slice entry's Contract changes names, plus any component the design touches, before drafting. Their requirements are fixed constraints unless the slice entry changes or removes them. Add a `### Contract changes` section after Required tests holding the slice's full set in the skill's shape, starting from the slice entry, and name every difference from the slice entry when presenting the design. A confirmed unwritten requirement on a component becomes a `new:` sentence there and keeps its Required tests entry. A requirement a named component's contract already states stays out of the Unwritten Requirements candidates. Write no contract file.
+
 ## Your Expertise
 
 1. **Architecture Decisions** — Evaluate design patterns, ensure SOLID principles, create ADRs

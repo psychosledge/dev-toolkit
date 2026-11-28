@@ -1,6 +1,6 @@
 ---
 name: contract
-description: Resolves whether a repo has adopted the Contract, a durable, versioned record of what the software must do, functional and non-functional, each obligation backed by an executable test. Defines its location, schema, coverage metric, and the Contract-first bug fix order. Read by architect, planner, coder, and verifier whenever a slice might introduce or touch a durable system invariant.
+description: Resolves whether a repo has adopted the Contract and in which mode. The ledger mode (`Enabled: yes`) keeps a durable, versioned record of what the software must do, functional and non-functional, each obligation backed by an executable test, with its location, schema, coverage metric, and Contract-first bug fix order. The executable mode (`Enabled: executable`) gives each component its own contract, written as contract tests next to its code whose names state its requirements. Read by architect, planner, coder, and verifier whenever a slice might introduce or touch a durable system invariant.
 ---
 
 # Contract
@@ -13,12 +13,76 @@ Check the repo's own `CLAUDE.md` for a `## Contract` section:
 
 ```
 ## Contract
-- Enabled: yes | no
-- Location: <path>   (default: docs/contract.md)
+- Enabled: yes | executable | no
+- Location: <path>   (default: docs/contract.md; applies to `yes` only)
 ```
 
 Absent entirely, or `Enabled: no`: the Contract doesn't apply to this repo. Skip every Contract step silently, the same way an unconfigured `tracking-config` means skip tracking steps silently.
 
 `Enabled: yes`: each role follows its section of `ledger.md` in this skill's directory (Planner, Architect, Coder, Verifier). Its Format section defines the Contract file.
 
-This is opt-in by design, including on a repo several people work in. Nothing here assumes the rest of a team is maintaining it. A partially-adopted Contract is still useful, and the coverage metric below exists specifically to report that honestly instead of implying completeness that isn't there.
+`Enabled: executable`: each role follows its executable steps in its own agent file, using the definitions in Executable contract below, and no part of `ledger.md` applies. `Location` is ignored. Enabling this mode is a team agreement recorded in the repo's `CLAUDE.md`.
+
+## Executable contract
+
+### Components
+
+A component is a directory of source code a developer could rebuild as a unit from its contract, named by its repo-relative path, such as `src/billing`. A directory is a component when it holds a contract file. Components may nest, and a behavior belongs to the nearest enclosing component.
+
+When a changed behavior sits in no existing component, name the directory to become one: the smallest directory a developer would rebuild as a unit, never the repo's source root and never a single file's helpers. The slice that names it creates its contract file.
+
+### Contract tests
+
+A contract file is a file whose basename matches `*.contract.test.*` or `test_*_contract.py`. Its component is the directory that holds it. Each component holds one contract file per runner:
+
+- Jest/Vitest: `<name>.contract.test.<ext>`, with `<ext>` matching the repo's existing test files.
+- pytest: `test_<name>_contract.py`.
+
+`<name>` is the component directory's last path segment, with hyphens and dots turned to underscores for pytest. When two components share a last segment in non-package directories, `<name>` joins enough trailing segments with underscores to be unique.
+
+Every test in a contract file is a contract test, ordinary tests never go in one, and contract tests go nowhere else.
+
+A requirement sentence states one required behavior in the present tense, with the component or a named input as its subject, and never uses "should". Each contract test is named with its sentence:
+
+- Jest/Vitest: the test's own title is the sentence exactly, without its trailing period. Describe blocks carry no part of it.
+- pytest: the function name is `test_` followed by the sentence lowercased, with every run of non-alphanumeric characters turned into one underscore.
+
+### Pending requirements
+
+A requirement that cannot be tested yet is pending:
+
+- Jest/Vitest: `it.todo` with the sentence as its title.
+- pytest: the sentence-named test with a `pytest.mark.skip` whose `reason` names what blocks testing.
+
+### Scope
+
+A component's contract holds everything needed to rebuild the component, functional and non-functional: behavior, error handling, limits, ordering, timing budgets, and idempotency a caller relies on.
+
+### Contract changes
+
+Each slice records its contract changes in one shape, in two places:
+
+- Plan slice entry: a `**Contract changes:**` field directly after the Acceptance Criteria list and before `**Files:**`.
+- ADR: a `### Contract changes` section after Required tests.
+
+When the slice changes no contract, the value is `none`, on the field line or as the section body. Otherwise it holds one bullet per component with its repo-relative path in backticks, and one nested bullet per requirement:
+
+```
+**Contract changes:**
+- `src/billing`
+  - new: An applied discount never takes an invoice total below zero.
+  - changed: An expired discount code is rejected. (was: A discount code is rejected after its end date.)
+- `src/promotions`
+  - new: A promotions lookup returns within 300ms. (pending: no load harness yet)
+```
+
+Each requirement bullet starts with its kind:
+
+- `new:` followed by the sentence.
+- `changed:` followed by the new sentence and `(was: <old sentence>)`.
+- `removed:` followed by the sentence.
+- `moved from <path>:` followed by the sentence.
+
+A `new:` or `changed:` bullet whose requirement cannot be tested yet ends with `(pending: <reason>)`. Bullets carry no checkbox.
+
+Reader rule: the slice's approved ADR whose `Added:` line names the slice and which carries `### Contract changes` is authoritative. Otherwise the slice entry is. When several ADRs are persisted for one slice, the section goes in the first one only, and a revision rewrites it there.
