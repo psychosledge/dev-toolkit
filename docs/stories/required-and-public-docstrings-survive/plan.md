@@ -17,7 +17,7 @@ Tier: core
 - [x] Verification run: a docstring on a non-public helper that no AC requires, and that only repeats the code, still gets `Remove — weak` (existing: coding-agent/skills/comment-quality/SKILL.md).
 - [ ] The skill's writing-mode paragraph ("When writing code, the default ... shouldn't exist") states that a docstring an AC requires is written, and judged by the new rule. Dropped by ruling (no failure in the writing-mode baselines).
 - [x] Writing-mode baseline and verification runs: a subagent implementing `order_total` against an AC requiring its docstring, with the skill as operating instructions, writes the docstring in the verification run.
-- [ ] The edit is committed and synced to `~/.claude/skills/comment-quality/SKILL.md` via `/sync-global`.
+- [x] The edit is committed and synced to `~/.claude/skills/comment-quality/SKILL.md` via `/sync-global`.
 - [ ] The landing commit moves `hardening-story.md` to `docs/stories/docstring-rule-edge-cases/story.md` (dropping its writing-mode item and AC) and lists it in `docs/stories/README.md` after `executable-contract-per-component`.
 - [ ] The landing commit deletes `docs/stories/required-and-public-docstrings-survive/` and removes its entry from `docs/stories/README.md`.
 **Files:** coding-agent/skills/comment-quality/SKILL.md, docs/stories/README.md, docs/stories/required-and-public-docstrings-survive/
