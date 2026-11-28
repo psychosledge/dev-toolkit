@@ -86,3 +86,24 @@ Each requirement bullet starts with its kind:
 A `new:` or `changed:` bullet whose requirement cannot be tested yet ends with `(pending: <reason>)`. Bullets carry no checkbox.
 
 Reader rule: the slice's approved ADR whose `Added:` line names the slice and which carries `### Contract changes` is authoritative. Otherwise the slice entry is. When several ADRs are persisted for one slice, the section goes in the first one only, and a revision rewrites it there.
+
+### Protected contract tests
+
+Protected tests are the contract tests in contract files at the commit the slice started from. A contract test the slice itself adds is the coder's to shape until the slice commits, and it still follows the naming rule.
+
+Weakening is any of these edits to a protected test:
+
+- Deleting it, including moving it out of its contract file.
+- Loosening an assertion: any edit after which some implementation passes that the old test failed. This covers removing an assertion, widening an expected value, range, count, or time budget, swapping a matcher for a weaker one (exact equality for a partial match, a specific error for any error, a value for truthiness), narrowing the inputs or cases exercised, and stubbing out the behavior under test.
+- Renaming it so its title or function name no longer equals its requirement sentence under the naming rule.
+- Turning it pending, or adding any skip, conditional skip, or expected-failure marker.
+
+Adding assertions or cases is no weakening. Neither is changing only how the test reaches the component to follow a renamed or reshaped interface, while every asserted outcome and every exercised input stays the same. An edit that fits neither side counts as weakening.
+
+Weakening a protected test needs the developer's agreement. A bullet in the slice's authoritative Contract changes record is agreement to exactly the edit it names:
+
+- `removed:` covers deleting the test named with that sentence.
+- `changed:` covers rewriting the test named with the `was:` sentence to state the new sentence, its title and assertions both. With `(pending: <reason>)` it also covers turning that test pending.
+- `moved from <path>:` covers deleting the test from that path's contract file when the same test lands in the bullet's component.
+
+An edit beyond what its bullet names needs agreement at a stop. Agreement given at a stop is recorded before the edit is made, by adding the agreed bullet to the authoritative record: the ADR's `### Contract changes` when the reader rule picks it, otherwise the slice entry. An agreed loosening is a `changed:` bullet whose new sentence states what the loosened test enforces.

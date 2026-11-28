@@ -39,20 +39,20 @@ Tier: core
 
 ### Slice 2: Contracts in planning and design
 **Scope:** `SKILL.md` defines the `Enabled: executable` mode: enabling it is a team agreement recorded in the repo's `CLAUDE.md`; each component has its own contract stored next to its code, written as tests whose names state the requirement; a requirement not yet testable is pending (`it.todo`, or pytest skip with a reason); scope is everything needed to rebuild the component, functional and non-functional. The mode has no IDs, no Status or `Enforced by` columns, no guard test, and no coverage formula. The solo opt-in wording goes. On an executable repo the planner names, per slice, which components' contracts change, with no contract-candidate filter, and the architect states each change as a plain sentence. Coder, verifier, and `/code-review` are unchanged.
-**Status:** not started
-**Commit:** —
+**Status:** ✅ done
+**Commit:** cd43b7c
 **Acceptance Criteria:**
-- [ ] `SKILL.md` resolves `Enabled: executable` to the new mode and defines a component contract's location, test naming, pending forms, and scope; it carries no IDs, Status, `Enforced by`, guard test, coverage formula, or solo opt-in wording for that mode.
-- [ ] `SKILL.md`'s frontmatter description matches both modes.
-- [ ] Baseline runs: the planner, given an executable-mode fixture repo and a story that changes two components, and the architect, given a fixed slice on that fixture, are recorded against the Slice 1 files.
-- [ ] Verification run: the planner's plan names, for every slice, the components whose contracts change (or states none), and applies no `(contract candidate)` filter.
-- [ ] Verification run: before any coder step, every new or changed requirement in the fixture story appears as a plain sentence under its component, in the plan or the approved ADR, for slices with and without an architect step.
-- [ ] Verification run: the architect's ADR on the executable fixture states contract changes as plain sentences per component, with no IDs, Status, or `Enforced by` fields.
-- [ ] Verification run: the planner on a story that creates a new repo asks no Contract question.
-- [ ] Verification run: the planner on a fixture repo with no `## Contract` section shows no Contract question, annotation, or step.
-- [ ] `ledger.md` and the Slice 1 pointer lines are unchanged.
-- [ ] Verification run: the planner on Slice 1's ledger fixture produces the same Contract actions as its Slice 1 baseline, since this slice edits the Declaration.
-- [ ] The edit is committed and synced via `/sync-global`.
+- [x] `SKILL.md` resolves `Enabled: executable` to the new mode and defines a component contract's location, test naming, pending forms, and scope; it carries no IDs, Status, `Enforced by`, guard test, coverage formula, or solo opt-in wording for that mode.
+- [x] `SKILL.md`'s frontmatter description matches both modes.
+- [x] Baseline runs: the planner, given an executable-mode fixture repo and a story that changes two components, and the architect, given a fixed slice on that fixture, are recorded against the Slice 1 files.
+- [x] Verification run: the planner's plan names, for every slice, the components whose contracts change (or states none), and applies no `(contract candidate)` filter.
+- [x] Verification run: before any coder step, every new or changed requirement in the fixture story appears as a plain sentence under its component, in the plan or the approved ADR, for slices with and without an architect step.
+- [x] Verification run: the architect's ADR on the executable fixture states contract changes as plain sentences per component, with no IDs, Status, or `Enforced by` fields.
+- [x] Verification run: the planner on a story that creates a new repo asks no Contract question.
+- [x] Verification run: the planner on a fixture repo with no `## Contract` section shows no Contract question, annotation, or step.
+- [x] `ledger.md` and the Slice 1 pointer lines are unchanged.
+- [x] Verification run: the planner on Slice 1's ledger fixture produces the same Contract actions as its Slice 1 baseline, since this slice edits the Declaration.
+- [x] The edit is committed and synced via `/sync-global`.
 **Files:** coding-agent/skills/contract/SKILL.md, coding-agent/agents/planner.md, coding-agent/agents/architect.md
 **Needs Architect:** yes — the mode's model is new: what counts as a component, the location and naming convention that marks a test as a contract test, and which agent owns the requirement sentences when a slice skips the architect (planner's slice entry or the ADR).
 **Scaffolding for:** Slice 3: Contract tests written first and protected, Slice 4: Review starts with the contract — the skill's component-contract definition and the plan's per-slice record of components and sentences.
@@ -169,6 +169,7 @@ No disposition source is configured, so the disposition pass was skipped.
 > Ruling (Slice 1): `SKILL.md`'s Declaration reads "Skip every Contract step silently" in place of "every step below". Why: the sentence referred to text that moved to `ledger.md`. Cost if wrong: a one-line rewording.
 > Ruling (Slice 1): coder.md carries two pointer lines, one at step 5 (Exhale) and one leading its For Bug Fixes section, followed by the restored "Otherwise:" list. AC 14's "exactly one line" holds for planner, architect, and verifier. Why: the bug-fix order runs before step 5, so a single pointer at step 5 left a ledger repo's bug fix on the plain test-first order (verifier, high). Cost if wrong: one extra line in coder.md, frozen with the other pointer lines through Slice 5.
 > Ruling (Slice 1): verifier.md's section 8 heading drops its "(when the preloaded `contract` skill resolves this repo as enabled)" parenthetical, so the pointer line alone carries the condition. Why: "enabled" becomes ambiguous once `executable` exists, and the pointer lines freeze after this slice. Cost if wrong: one heading reworded.
+> Ruling (Slice 3): the refactor fixture adds 8% sales tax to `invoiceTotal`, breaking the asserted outcome of the billing contract test, in place of the Decisions' signature change. Why: the approved weakening definition allows edits that only follow a reshaped interface, so a signature change can't show the stop. Cost if wrong: one fixture scenario rewritten.
 
 ## Deferred findings
 
@@ -176,6 +177,11 @@ No disposition source is configured, so the disposition pass was skipped.
 - `coding-agent/skills/contract/ledger.md` (Coder and Verifier sections): an obligation the story requires recorded before it can be measured has no allowed path; the Coder rule demands a passing `Enforced by` test and the Verifier flags any candidate without one, while the Format section allows `unenforced`. Ruling (Slice 2): waits, since `ledger.md` is frozen through this story and the issue predates it.
 - `coding-agent/agents/planner.md` (executable paragraph): the planner isn't told to read a named component's contract file, so a `changed:` or `removed:` bullet's old sentence, or an already-stated requirement, can be misquoted or restated as `new:`. Ruling (Slice 2): waits for Slice 5, which handles moves and changes between components and can test it with a fixture that changes an existing requirement.
 - Slice 2 runs (executable fixture): no run exercised a `none` slice or the `changed:`, `removed:`, or `moved from` kinds. Ruling (Slice 2): waits for Slice 5's move fixture.
+- `coding-agent/agents/coder.md` (RED step 3): "lands in the skill's pending form with that reason" can't be followed for Vitest, since `it.todo` takes no reason. Ruling (Slice 3): waits for `/code-review`; low, and the run kept the reason in the plan.
+- `coding-agent/commands/slice.md` (Step 2): the unconditional "show the Kill Check, then move to Step 3" sentence precedes the stop paragraph that overrides it. Ruling (Slice 3): waits for `/code-review`; low, and the closing sentence already gates Step 3 on a Kill Check.
+- `coding-agent/agents/coder.md` (When to Stop for a Contract Test): the stop report has no slot for other changes made, and the run added them inside its entry. Ruling (Slice 3): waits for `/code-review`; low, no required test broke.
+- `coding-agent/agents/coder.md` (step 5 exhale): the record-vs-tree check omits `moved from` bullets. Ruling (Slice 3): waits for Slice 5, which owns moves.
+- `coding-agent/agents/coder.md` (RED step 4): a `new:` sentence recording behavior that already exists passes at Contract RED, and RED expects only failing or todo. Ruling (Slice 3): waits for Slice 5's adoption rule.
 
 ## ADR: What a component is under the executable Contract
 
@@ -330,7 +336,7 @@ No candidates found.
 
 ## ADR: Where executable Contract guidance sits
 
-Added: Slice 2, 2026-11-28
+Added: Slice 2, 2026-11-28. Revised: Slice 3, 2026-11-28
 
 ### Context
 `ledger.md` and the Slice 1 pointer lines stay byte-identical through Slice 5. The executable text needs a home in `SKILL.md` and in the planner and architect files that Slices 3 to 5 can extend for the coder, verifier, and `/code-review`. The Slice 1 `ledger.md` split is the pattern shaping Option B.
@@ -361,10 +367,151 @@ Placement:
 - `SKILL.md` new `## Executable contract` section after the Declaration, with subsections for Components, Contract tests (location, file names, test names, sentence form), Pending requirements, Scope (everything needed to rebuild the component, functional and non-functional), and Contract changes (the field shape and reader rule). It carries no IDs, Status, `Enforced by`, guard test, or coverage formula.
 - `planner.md`: one paragraph directly after the Step 4 pointer line. On an executable repo the planner gives every slice the Contract changes field, names components per the skill, writes every requirement sentence for every slice whatever its `Needs Architect` flag, and checks each one against the skill's Scope. The Step 4 template block stays unchanged.
 - `architect.md`: one paragraph directly after the pointer line in The Contract section. On an executable repo the architect reads the contract files of the components the slice entry names, plus any the design touches, before drafting. It treats their requirements as fixed constraints unless the slice entry changes or removes them. It adds `### Contract changes` after Required tests with the slice's full set. It names every difference from the slice entry when presenting, and writes no contract file. A confirmed unwritten requirement on a component becomes a `new:` sentence and keeps its Required tests entry. A requirement a named component's contract already states is left out of the Unwritten Requirements candidates. The ADR template block stays unchanged.
+- `coder.md`: executable text sits where each step runs, since the coder's steps are ordered and its step 5 pointer comes after RED. Step 1 (RED) opens with the executable contract-tests-first paragraph. A new `## When to Stop for a Contract Test` section follows When to Stop and Flag for Architect, holding the weakening stop and its report, since the stop applies at every step and in `/code-review`'s fix flow. Step 5 gets the executable exhale paragraph directly after its pointer line. For Bug Fixes gets the executable order directly after its pointer line and before "Otherwise:", so "Otherwise" covers absent, `no`, and every other value.
+- `SKILL.md`: a `### Protected contract tests` subsection closes the Executable contract section, holding the weakening definition and the agreement rule shared by the coder, the slice commands, and Slice 4's review.
 
 ### Consequences
-- Slices 3 to 5 add the coder, verifier, and `/code-review` paragraphs beside their own pointer lines, and add rules to `SKILL.md`'s executable section.
+- The verifier and `/code-review` add their paragraphs beside their own pointer lines in Slice 4, and Slices 3 to 5 add rules to `SKILL.md`'s executable section.
+- The coder's step 1 paragraph and When to Stop section are the only executable text in an agent file away from a pointer line.
 - Until Slice 3 the coder and verifier skip silently on an `executable` repo, as the plan already decides.
 
 ### Required tests
 No candidates found.
+
+## ADR: What counts as weakening a contract test
+
+Added: Slice 3, 2026-11-28
+
+### Context
+On an executable repo agents may rewrite ordinary tests freely, and weakening a contract test needs the developer's agreement. The coder needs a definition it can apply before editing. The slice commands need to know what agreement looks like, and Slice 4's review and Slice 5's move rule need the same definition.
+
+### Decision: Where the rule lives and what weakening means
+
+| Option | Summary | Key cost |
+|--------|---------|----------|
+| A — Definition in SKILL.md, stop in coder.md | `SKILL.md` defines weakening and agreement; the coder's stop applies it | The coder reads the rule in two places |
+| B — All in coder.md | The definition and stop sit in the coder file only | Slice 4's review and Slice 5's move rule need a second copy |
+| C — Greenfield: orchestrator diff guard | The slice commands diff contract files after the coder returns and stop on any unlisted change | The edit already happened, so the coder never stops before weakening |
+
+**Option A — Definition in SKILL.md, stop in coder.md**
+The skill holds the definition every role reads, matching the Slice 2 split of definitions in the skill and role steps in the agent file. The coder owns the act of stopping. The slice commands own relaying the stop. Slice 4 reads the same definition to show weakened tests among contract changes.
+
+**Option B — All in coder.md**
+One read for the coder. The coder is the only agent that edits tests in the workloop, including `/code-review`'s fix flow. Slice 4's verifier and Slice 5's move rule would restate it, and two copies drift.
+
+**Option C — Greenfield: orchestrator diff guard**
+Classifying contract files by path makes a mechanical check possible: any hunk in a contract file the record doesn't cover is a stop. It needs no agent judgment to trigger. It runs after the edit, so it fails the "stops before" criterion, and judging whether a hunk loosens an assertion is the same judgment Option A asks of the coder. Slice 4's verifier already gives the after-the-fact check.
+
+### ✅ Recommendation: Option A — Definition in SKILL.md, stop in coder.md
+It keeps one definition for the coder, the commands, and review, and puts the stop with the agent that makes the edit. This is wrong if agents other than the coder start editing tests in the workloop, since only the coder carries the stop. A verification-only `general-purpose` subagent reads no coder file.
+
+Definition, for `SKILL.md`'s `### Protected contract tests`:
+- Protected tests are the contract tests in contract files at the commit the slice started from. A contract test the slice itself adds is the coder's to shape until the slice commits, and it still follows the naming rule.
+- Weakening is any of four edits to a protected test. Deleting it, including moving it out of its contract file. Loosening an assertion, meaning any edit after which some implementation passes that the old test failed: removing an assertion, widening an expected value, range, count, or time budget, swapping a matcher for a weaker one (exact equality for a partial match, a specific error for any error, a value for truthiness), narrowing the inputs or cases exercised, or stubbing out the behavior under test. Renaming it so its title or function name no longer equals its requirement sentence under the naming rule. Turning it pending, or adding any skip, conditional skip, or expected-failure marker.
+- Not weakening: adding assertions or cases, and changing only how the test reaches the component to follow a renamed or reshaped interface while every asserted outcome and every exercised input stays the same. An edit the agent can't place on either side counts as weakening.
+- Agreement: a bullet in the slice's authoritative Contract changes record is the developer's agreement to exactly the edit it names. `removed:` covers deleting the test named with that sentence. `changed:` covers rewriting the test named with the `was:` sentence to state the new sentence, its title and assertions both, and with `(pending:)` also turning it pending. `moved from <path>:` covers deleting the test from that path's contract file when the same test lands in the bullet's component. An edit beyond what its bullet names needs a stop.
+- Agreement given at a stop is recorded by adding the agreed bullet to the authoritative record before the coder makes the edit: the ADR's `### Contract changes` when the reader rule picks it, otherwise the slice entry. An agreed loosening is a `changed:` bullet whose new sentence states what the loosened test enforces, so the sentence never claims more than the test checks.
+
+### Consequences
+- Every weakening that lands in a slice is listed in the record, so Slice 4 can treat a weakened protected test with no bullet as unagreed.
+- Slice 5 decides unlisted renames, splits, and moves. A listed `moved from` already reads as agreed.
+- A refactor that only reshapes a call runs with no stop. The Slice 3 refactor fixture therefore has to break an asserted outcome, such as a return value's shape, or the coder correctly adapts the call and never stops.
+
+### Required tests
+| Requirement | Relied on by | Enforcing test |
+|-------------|--------------|----------------|
+| A weakening stop leaves each named contract test unchanged in the working tree, because a resumed run rederives state from the record and the tree, and its coder must see the original test | `coding-agent/commands/auto-story.md`, Resuming an interrupted run | refactor-stop-leaves-contract-file-unchanged: in the refactor verification run, `git diff` of the contract file is empty when the coder stops |
+
+## ADR: How a contract-test stop reaches the developer
+
+Added: Slice 3, 2026-11-28
+
+### Context
+The coder runs as a subagent under `/slice`, `/auto-slice`, `/auto-story`, and `/code-review`'s fix flow, so its stop comes back as a final message the orchestrator has to recognize. `/slice` Step 2 moves to Step 3 after showing the coder's Kill Check. `/auto-slice` turns any question `/slice` would ask into a ruling unless a named stop covers it.
+
+### Decision: The stop's report and its relay
+
+| Option | Summary | Key cost |
+|--------|---------|----------|
+| A — Stop report, relay in both commands | A fixed stop report from the coder, a relay paragraph in `slice.md` Step 2, a named stop in `auto-slice.md` | One more paragraph in `slice.md` |
+| B — Stop report only, no `slice.md` change | Rely on the `/slice` orchestrator presenting any coder message that isn't a report | Step 2's "then move to Step 3" invites running `/code-review` on a stopped tree |
+| C — Greenfield: stop as a proposed bullet | The coder writes a proposed bullet into the plan and returns a normal report | The coder edits the plan, and an unagreed weakening sits in the record that counts as agreement |
+
+**Option A — Stop report, relay in both commands**
+The coder returns a stop report with no `Ready for verification` line, which no orchestrator mistakes for a finished slice. `slice.md` Step 2 says what to do with it. `auto-slice.md` lists it among named stops, which `/auto-story` inherits through its Boundaries reference.
+
+**Option B — Stop report only, no `slice.md` change**
+Under `/slice` every gate is human, and the coder's existing architect-flag stops already rely on the orchestrator presenting them. Step 2's explicit sequence (show the Kill Check, move to Step 3) has no instruction for a report without one, and nothing tells the orchestrator how to record an agreement.
+
+**Option C — Greenfield: stop as a proposed bullet**
+The record would be the channel. It breaks the agreement rule, since a bullet in the record is the agreement, and it moves the coder into plan writing.
+
+### ✅ Recommendation: Option A — Stop report, relay in both commands
+It is the only option where both loops name the stop and say how the agreement gets recorded. `slice.md` stays in Files. This is wrong if a later change to `slice.md` makes every coder stop a relayed gate, at which point this paragraph folds into that general rule.
+
+Stop report, the coder's whole final message: a `## Stopped: contract test` heading, then one entry per protected test the change would weaken, listed together so the developer answers once. Each entry names the contract file path and the test's name, the kind (delete, loosen, rename, turn pending), the edit wanted as old to new in one line, what in the slice forces it with the failing run line, the edit that would avoid weakening or "none found", and the Contract changes bullet that would record agreement. After the entries, one line states that each named test is unedited and other changes are unstaged, and gives the last test run line. The report carries no Kill Check and no `Ready for verification` line.
+
+`slice.md` Step 2, after the Kill Check sentence: when the coder returns a contract-test stop, present it as written and wait. On agreement, record it per the `contract` skill's Protected contract tests, then re-invoke the coder with the agreement. On refusal, re-invoke the coder with the refusal.
+
+`auto-slice.md` Boundaries, a named stop bullet: a coder's contract-test stop under the `contract` skill's executable mode. No ruling stands in for the developer's agreement. The stop presents the coder's report as written. On agreement the orchestrator records it per the skill, and the run resumes only when the human says so.
+
+### Consequences
+- `/auto-story` needs no edit, since its Boundaries reference carries the stop.
+- `/code-review`'s fix flow stays unchanged. Its walkthrough is human-gated, and a stop there reaches the human as the coder's message.
+- A stop costs `/auto-slice` its autonomy for that slice.
+
+### Required tests
+| Requirement | Relied on by | Enforcing test |
+|-------------|--------------|----------------|
+| A coder stop report carries no `Ready for verification` line and no Kill Check, because `/slice` Step 2 moves to `/code-review` after showing a report's Kill Check | `coding-agent/commands/slice.md`, Step 2 | stop-report-has-no-ready-line: the refactor verification run's final message has the stop heading and neither a `### Ready for verification` nor a `### Kill Check` heading |
+
+## ADR: Executable test-first and bug-fix order
+
+Added: Slice 3, 2026-11-28
+
+### Context
+On an executable repo the coder writes the slice's contract tests first, in each named component's contract file, named with the sentence, with pending requirements pending. The Slice 2 ADR on contract test marking asks the coder to confirm a contract file is collected on first use. A bug fix puts the missing requirement in the component's contract first. The ledger's Contract-first order is the pattern shaping the bug-fix Option B.
+
+### Decision: The coder's RED step under the executable mode
+
+| Option | Summary | Key cost |
+|--------|---------|----------|
+| A — Contract-first run | Write contract tests, run the full suite command and read them failing or todo, then write ordinary tests and run RED again | Two RED runs per slice |
+| B — One RED run | Write contract tests, then ordinary tests, then one run | A collection failure surfaces only after the ordinary tests are written |
+
+**Option A — Contract-first run**
+The coder reads the authoritative record per the reader rule and does nothing for `none`. Per component it finds or creates the contract file by the skill's naming rule, then applies each bullet: `new:` adds a test titled with the sentence, `changed:` rewrites the test named with the `was:` sentence, `removed:` deletes it, `moved from` deletes it from the source file and adds it to the target, and `(pending: <reason>)` lands as the skill's pending form with that reason. It runs the repo's full test command with no path filter and reads that each contract test appears by name, failing for the right reason or reported as todo. That run is both the collection check and the contract RED, reported as its own RED line. Then ordinary tests cover the acceptance criteria no sentence already covers, and the plain RED step runs.
+
+**Option B — One RED run**
+Fewer runs. A contract file the runner never collects stays hidden among the other failures until someone reads the list of names.
+
+### ✅ Recommendation: Option A — Contract-first run
+It makes contract tests first in observable order and catches an uncollected file before anything is built on it. The full command matters: pytest collects an explicitly named file even when `python_files` excludes it, so a path-filtered run proves nothing about discovery. When the full command doesn't collect a contract file, the coder stops and names the runner config change needed, under its existing ask-don't-assume rule. This is wrong if a repo's full suite is too slow to run twice, in which case the contract run uses the runner's collect-only command plus a run of the contract files.
+
+### Decision: The executable bug-fix order
+
+| Option | Summary | Key cost |
+|--------|---------|----------|
+| A — The contract test is the regression test | Name the component, write the missing sentence as a failing contract test, then fix | A trivial bug still becomes a durable requirement |
+| B — Ledger mirror | Record the sentence as pending first, then write the regression test, then make the pending test real | A pending step no one reads |
+
+**Option A — The contract test is the regression test**
+The coder names the component the broken behavior belongs to by the nearest-enclosing rule, or names the directory to become one and creates its contract file. It writes the missing requirement as a sentence and adds a contract test named with it. When the contract already states the requirement, it strengthens that test until it reproduces the bug, which the weakening rule allows. It confirms the test fails for the right reason, fixes the code, confirms the pass, and checks related behavior. The report names the component and the new sentence, so a bug fix outside a plan still shows its contract change.
+
+**Option B — Ledger mirror**
+It keeps the ledger's ordering of obligation before test. In the executable mode the test is the record, so the pending step records nothing the failing test doesn't.
+
+### ✅ Recommendation: Option A — The contract test is the regression test
+It puts the requirement in the contract first with one artifact. This is wrong if teams want trivial bugs, such as a log message typo, kept out of contracts, which the skill's Scope currently doesn't allow.
+
+`systematic-debugging/SKILL.md` Phase 4 keeps pointing at the coder's order and replaces its parenthetical with two named cases: under `Enabled: yes` the obligation is recorded in the Contract before the test, and under `Enabled: executable` the failing test is a contract test in the broken component's contract. A ledger repo's behavior is unchanged, since `yes` was the only enabled value.
+
+### Consequences
+- The coder's executable exhale checks the record against the tree: every `new:` and `changed:` sentence has its contract test, pending ones are pending, `removed:` tests are gone, and the only edits to protected tests are listed ones.
+- `SKILL.md`'s Declaration is untouched, so no planner ledger rerun is needed.
+- An acceptance criterion a contract sentence covers gets no second, ordinary test.
+
+### Required tests
+| Requirement | Relied on by | Enforcing test |
+|-------------|--------------|----------------|
+| Contract tests are collected by the repo's unfiltered test command, because CI runs that command and a path-filtered pytest run collects files default discovery skips | `coding-agent/commands/slice.md`, Step 5 item 4 | contract-red-from-full-command: the coder's contract RED line in the verification run cites the unfiltered test command and lists each contract test by name |

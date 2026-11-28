@@ -69,6 +69,11 @@ depends on, such as workspace packages that resolve each other from build output
 When the coder returns, show the human its report's `### Kill Check` subsection as written,
 then move to Step 3.
 
+When the coder's final message opens with `## Stopped: contract test`, present it as written
+and wait for the human. On agreement, record it per the `contract` skill's Protected contract
+tests, then re-invoke the coder with the agreement. On refusal, re-invoke the coder with the
+refusal. Step 3 follows only a coder report with a `### Kill Check` subsection.
+
 **Step 3 — Verify and review**
 
 Invoke the `/code-review` skill and follow all of its steps. It will run the verifier, walk through changes, handle fixes, and commit.

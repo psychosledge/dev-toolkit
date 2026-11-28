@@ -35,7 +35,7 @@ Complete this phase before forming any fix idea.
 
 ## Phase 4: Fix
 
-Follow the coder's bug-fix order: a failing test reproducing the bug comes first (Contract-first when the `contract` skill resolves the repo as enabled), then the fix, then the passing run and a check of related behavior.
+Follow the coder's bug-fix order: a failing test reproducing the bug comes first (under the `contract` skill's `Enabled: yes`, the obligation is recorded in the Contract before the test; under `Enabled: executable`, the failing test is a contract test in the broken component's contract), then the fix, then the passing run and a check of related behavior.
 
 ## The Three-Strikes Breaker
 
