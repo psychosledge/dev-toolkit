@@ -5,20 +5,20 @@ Tier: core
 
 ### Slice 1: Docstring rule in comment-quality
 **Scope:** `comment-quality` gains a rule for judging a docstring that the work requires or that documents a public function: keep it when accurate, flag it when wrong or likely to drift. All other comments stay under the existing bar. Tested per `skill-testing`, with the order_total incident as the baseline scenario. Agent files that preload the skill (verifier, coder) and `/code-review` are unchanged.
-**Status:** not started
-**Commit:** —
+**Status:** ✅ done
+**Commit:** 0ef65d9
 **Acceptance Criteria:**
-- [ ] A baseline subagent run on the order_total fixture (an AC requires a docstring on order_total) is recorded before the edit, showing the restates-the-code tension.
-- [ ] `comment-quality` "The bar" section states how a docstring the work requires, or one on a public function, is judged, and its always-flag list no longer reaches such a docstring for restating the code.
-- [ ] Verification run: a required docstring that is accurate gets `Keep` with no removal suggested, and the reviewer reaches that verdict from the rule without overriding it.
-- [ ] Verification run: an accurate docstring on a public function that repeats what the code says gets `Keep`.
-- [ ] Verification run: a required or public docstring that is wrong gets `Remove — wrong` with the reason, and a clause that repeats a value likely to change (a default, a limit, a constant) gets `Remove — weak` with a reason naming the value.
-- [ ] Verification run: a comment inside a function that only repeats the code still gets `Remove — weak` (existing: coding-agent/skills/comment-quality/SKILL.md, always-flag "explains what the code already says").
-- [ ] Verification run: a docstring on a non-public helper that no AC requires, and that only repeats the code, still gets `Remove — weak` (existing: coding-agent/skills/comment-quality/SKILL.md).
-- [ ] The skill's writing-mode paragraph ("When writing code, the default ... shouldn't exist") states that a docstring an AC requires is written, and judged by the new rule.
-- [ ] Writing-mode baseline and verification runs: a subagent implementing `order_total` against an AC requiring its docstring, with the skill as operating instructions, writes the docstring in the verification run.
+- [x] A baseline subagent run on the order_total fixture (an AC requires a docstring on order_total) is recorded before the edit, showing the restates-the-code tension.
+- [x] `comment-quality` "The bar" section states how a docstring the work requires, or one on a public function, is judged, and its always-flag list no longer reaches such a docstring for restating the code.
+- [x] Verification run: a required docstring that is accurate gets `Keep` with no removal suggested, and the reviewer reaches that verdict from the rule without overriding it.
+- [x] Verification run: an accurate docstring on a public function that repeats what the code says gets `Keep`.
+- [x] Verification run: a required or public docstring that is wrong gets `Remove — wrong` with the reason, and a clause that repeats a value likely to change (a default, a limit, a constant) gets `Remove — weak` with a reason naming the value.
+- [x] Verification run: a comment inside a function that only repeats the code still gets `Remove — weak` (existing: coding-agent/skills/comment-quality/SKILL.md, always-flag "explains what the code already says").
+- [x] Verification run: a docstring on a non-public helper that no AC requires, and that only repeats the code, still gets `Remove — weak` (existing: coding-agent/skills/comment-quality/SKILL.md).
+- [ ] The skill's writing-mode paragraph ("When writing code, the default ... shouldn't exist") states that a docstring an AC requires is written, and judged by the new rule. Dropped by ruling (no failure in the writing-mode baselines).
+- [x] Writing-mode baseline and verification runs: a subagent implementing `order_total` against an AC requiring its docstring, with the skill as operating instructions, writes the docstring in the verification run.
 - [ ] The edit is committed and synced to `~/.claude/skills/comment-quality/SKILL.md` via `/sync-global`.
-- [ ] The landing commit moves `hardening-story.md` to `docs/stories/docstring-rule-edge-cases/story.md` (dropping its writing-mode item and AC, now covered here) and lists it in `docs/stories/README.md` after `executable-contract-per-component`.
+- [ ] The landing commit moves `hardening-story.md` to `docs/stories/docstring-rule-edge-cases/story.md` (dropping its writing-mode item and AC) and lists it in `docs/stories/README.md` after `executable-contract-per-component`.
 - [ ] The landing commit deletes `docs/stories/required-and-public-docstrings-survive/` and removes its entry from `docs/stories/README.md`.
 **Files:** coding-agent/skills/comment-quality/SKILL.md, docs/stories/README.md, docs/stories/required-and-public-docstrings-survive/
 **Needs Architect:** no — one rule added to one skill the story names; no new pattern and no placement choice with a different owner.
