@@ -17,62 +17,8 @@ Check the repo's own `CLAUDE.md` for a `## Contract` section:
 - Location: <path>   (default: docs/contract.md)
 ```
 
-Absent entirely, or `Enabled: no`: the Contract doesn't apply to this repo. Skip every step below silently, the same way an unconfigured `tracking-config` means skip tracking steps silently.
+Absent entirely, or `Enabled: no`: the Contract doesn't apply to this repo. Skip every Contract step silently, the same way an unconfigured `tracking-config` means skip tracking steps silently.
+
+`Enabled: yes`: each role follows its section of `ledger.md` in this skill's directory (Planner, Architect, Coder, Verifier). Its Format section defines the Contract file.
 
 This is opt-in by design, including on a repo several people work in. Nothing here assumes the rest of a team is maintaining it. A partially-adopted Contract is still useful, and the coverage metric below exists specifically to report that honestly instead of implying completeness that isn't there.
-
-## What belongs in it
-
-Not every acceptance criterion is Contract material. A criterion describing one-off story behavior ("the button shows a spinner while loading") stays in that story's own plan. A criterion describing a durable invariant the system must keep holding regardless of which story touches it next (a latency budget, an idempotency guarantee, an ordering requirement, a security boundary) belongs in the Contract.
-
-Functional and non-functional obligations both qualify. Non-functional ones are the ones most likely to have no other home, since nothing about a type signature states a latency budget.
-
-## Schema
-
-One row per obligation, in the file at the declared location:
-
-```
-| ID | Obligation | Type | Enforced by | Status | Added |
-|----|-----------|------|-------------|--------|-------|
-| C-001 | Fetching a user profile completes in <150ms at p99 | non-functional | test/profile.perf.test.ts > profile fetch > completes under 150ms at p99 | met | Slice 2, 2026-10-28 |
-| C-002 | A duplicate webhook delivery is a no-op, not a second charge | functional | unenforced | not met | Slice 3, 2026-10-28 |
-```
-
-- **ID**: sequential, `C-NNN`, never reused once assigned.
-- **Obligation**: the required behavior in prose, describing what must be true, not how it's implemented. Same rule as an ADR: no code blocks, no pasted implementation.
-- **Type**: `functional` or `non-functional`.
-- **Enforced by**: the identifier of the test that actually checks this obligation, in the form the test runner uses to select a single test (pytest node ID `tests/test_x.py::test_name`, JUnit `Class#method`, Jest/Vitest `file > describe > test name`), or `unenforced` if no such test exists yet. Name the test, not a line number, so edits elsewhere in the file don't make the reference stale.
-- **Status**: `met` (enforced and currently passing) or `not met` (enforced but currently failing, or still `unenforced`).
-- **Added**: the slice or story that introduced it, and the date.
-
-A superseded obligation gets a `Superseded by C-NNN` note in its own Status cell instead of being deleted. The file is a versioned record, and git history alone isn't a substitute for an in-file trail when an obligation was explicitly replaced rather than just edited.
-
-Where the repo's checks can run it, add a guard test that reads the Contract file and fails when an `Enforced by` identifier no longer resolves to a collected test, so a renamed or deleted test breaks the build.
-
-On first adoption, write this header at the top of the file, before the table:
-
-```
-Obligations introduced through this workflow. Not a claim of full system coverage.
-```
-
-## Contract coverage
-
-Report it as:
-
-```
-Contract coverage: <obligations with Status: met> / <total obligations recorded>
-```
-
-This is obligation-level coverage of what's recorded in the file, not a claim about the share of the whole system's behavior. Measuring true system-wide coverage would need static analysis this toolkit has no way to perform. State the number with that scope every time it's reported rather than rounding it up to sound more complete than it is.
-
-## Contract-first bug fix order
-
-When a production bug surfaces in a repo with the Contract enabled, the obligation comes before the test:
-
-1. Add the missing obligation to the Contract, `Enforced by: unenforced`, `Status: not met`.
-2. Write the regression test.
-3. Confirm the test fails for the right reason before any fix lands.
-4. Fix the code.
-5. Update the obligation: `Enforced by: <test identifier>`, `Status: met`.
-
-A bug found in code with the Contract enabled means the Contract was missing something, not just that a test was missing.

@@ -151,9 +151,8 @@ treating a computed field as meaningful. A value that's computed correctly but n
 consumed is a code smell in its own right, independent of whether the producing function
 is "used."
 
-### 8. Contract Verification (when the preloaded `contract` skill resolves this repo as enabled)
-- For every criterion in this slice annotated `(contract candidate)`: confirm it's recorded in the Contract file with `Enforced by` pointing at a real, passing test. Flag a candidate with no Contract entry, and a Contract entry whose `Enforced by` test doesn't exist or doesn't pass.
-- Compute contract coverage per the skill's definition and report it in the Verification Report.
+### 8. Contract Verification
+If the preloaded `contract` skill resolves this repo as `Enabled: yes`, follow the Verifier section of `contract/ledger.md`.
 
 ### 9. Kill-Matrix Check
 Run the check on every repo, per the preloaded `kill-matrix` skill: mutation testing on new or changed tests when the repo has tooling configured, the manual kill check otherwise. Check independently of anything the coder reported. Each test that kills no unique mutant goes in the report's Kill-Matrix section as a removal candidate, and only there.
@@ -170,7 +169,7 @@ With no slice plan, such as a Reviewer Mode PR or changes made outside the workl
 ### Step 2: Run `git diff` and `git log`
 Resolve the diff base per the `branching-model` skill — the nearest known ancestor among the repo's declared diff base and any release-pipeline branches, not a hardcoded `main`. Use `git diff $(git merge-base <diff-base> HEAD)` to see what changed on this branch and understand the scope of the implementation — this captures the full branch scope (committed and uncommitted) in one diff, unlike `git diff HEAD`, which would only show uncommitted changes.
 
-Judge the diff against its diff base only, in both modes. Other unmerged branches and open PRs are out of scope: don't inspect, diff, or merge-test them. Overlap with them, merge conflicts with them, and IDs another branch also claims (Contract rows, migrations, ADR numbers) are never findings, because whoever merges second resolves them. Every finding stands on this diff and its diff base alone.
+Judge the diff against its diff base only, in both modes. Other unmerged branches and open PRs are out of scope: don't inspect, diff, or merge-test them. Overlap with them, merge conflicts with them, and IDs another branch also claims (migrations, ADR numbers) are never findings, because whoever merges second resolves them. Every finding stands on this diff and its diff base alone.
 
 **Important:** Never flag the git staging or commit status of a file as a blocker or issue. Reviewing committed-but-unpushed changes is normal. Reviewing unstaged or uncommitted working-tree changes is also normal — the human commits after approving your report, not before. The only git-state blocker is a failing test suite.
 
@@ -188,12 +187,6 @@ Map each acceptance criterion to the implementation. Flag any gaps as blockers. 
 At core tier, a gap that matches a plan-deferred mode from Step 1 is reported under `## Deferred per plan` and excluded from Issues, blockers, and the quality rating. The floor on written code is untouched: a defect in code that exists is a finding even when it touches a deferred mode; only the absence of hardening the plan explicitly deferred moves sections. An unmet acceptance criterion is always a blocker; this routing applies only to gaps outside the slice's AC.
 
 ### Step 6: Provide Verification Report
-
-**Populating the Contract section** (only when the preloaded `contract` skill resolves this repo as enabled; otherwise omit the section from the report entirely):
-1. Read the Contract file at its declared location.
-2. For each `(contract candidate)` criterion in this slice, confirm it has a corresponding row with a real, passing `Enforced by` test.
-   With no slice plan, there are no `(contract candidate)` annotations. Instead, name each obligation the diff introduces that is as durable as an existing Contract row and has none, with the tests that already enforce it, as a recommendation. Report candidates covered as `n/a (no plan)`.
-3. Compute contract coverage per the skill's definition.
 
 **Populating Scaffolding Inventory**:
 1. Read the plan file (`docs/stories/<slug>/plan.md`) and find the current slice's `Scaffolding for` and `Interface contract` fields, if any.
@@ -237,10 +230,6 @@ At core tier, a gap that matches a plan-deferred mode from Step 1 is reported un
 ## Comment Audit
 - `file:line` — full comment text — Keep / Remove — wrong / Remove — weak: <reason>
 - Skipped as out of scope: `file:line` — <reason>
-
-## Contract
-- Contract candidates covered: N/M
-- Contract coverage: X/Y obligations met (obligation-level, not system-wide)
 
 ## Scaffolding Inventory
 

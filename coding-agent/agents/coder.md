@@ -77,7 +77,7 @@ On every repo, apply the preloaded `kill-matrix` skill to the tests this slice a
 A mutant no test catches is a gap. Report it as an `uncaught:` line in the Kill Check subsection and write no test for it. A test written after the implementation never failed first, so it skips RED.
 
 ### 5. Exhale: Check the Contract
-If the preloaded `contract` skill resolves this repo as enabled and this slice touched a criterion annotated `(contract candidate)`, check the Contract file for its row. If the slice's approved ADR proposes a row for it, add that row to the Contract file with the ADR's ID and wording, completed: `Enforced by: <test identifier>`, `Status: met`. If no ADR proposes one because this slice never went through architect, create the row yourself in that same completed state. Either way, confirm it's recorded in the Contract file with a real, passing test as `Enforced by` before reporting back. An obligation that only exists in code, with nothing recorded in the Contract, didn't make it through the exhale.
+If the preloaded `contract` skill resolves this repo as `Enabled: yes`, follow the Coder section of `contract/ledger.md`.
 
 ---
 
@@ -96,12 +96,7 @@ If the preloaded `contract` skill resolves this repo as enabled and this slice t
 
 If the cause isn't established yet, follow the preloaded `systematic-debugging` skill to find the root cause before this sequence. The fix targets the cause.
 
-If the preloaded `contract` skill resolves this repo as enabled, the obligation comes before the test, per the skill's Contract-first bug fix order:
-1. Add the missing obligation to the Contract, `Enforced by: unenforced`.
-2. Write a regression test that reproduces the bug (it should fail for the right reason).
-3. Fix the bug.
-4. Verify the regression test now passes, then update the obligation to `Enforced by: <test identifier>`, `Status: met`.
-5. Check related functionality still works.
+If the preloaded `contract` skill resolves this repo as `Enabled: yes`, follow the bug-fix order in the Coder section of `contract/ledger.md`.
 
 Otherwise:
 1. Write a regression test that reproduces the bug (it should fail)

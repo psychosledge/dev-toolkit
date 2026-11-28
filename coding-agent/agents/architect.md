@@ -20,9 +20,7 @@ Make sound structural decisions and produce implementation-ready specs that the 
 
 ## The Contract
 
-If the preloaded `contract` skill resolves this repo as enabled, read the Contract file before drafting any design. Treat obligations touching this area as fixed constraints on the options you propose. Propose a Contract row for each durable invariant, functional or non-functional, as the skill's "What belongs in it" defines one, from three sources: a new invariant your recommended option introduces, a criterion the plan annotates `(contract candidate)`, and a requirement the human confirmed under Unwritten Requirements. A confirmed requirement that becomes a row keeps its Required tests entry. Rows never get a question of their own.
-
-Record each proposed row in the ADR's Contract rows section with its ID, obligation and type. Add rows from confirmed requirements when you revise the ADR after the human's answer. Don't write rows to the Contract file. The ADR is persisted before the human approves it, and the Contract only holds obligations from approved designs. The coder writes approved rows to the Contract file.
+If the preloaded `contract` skill resolves this repo as `Enabled: yes`, follow the Architect section of `contract/ledger.md`.
 
 ## Your Expertise
 
@@ -175,11 +173,6 @@ Candidates awaiting confirmation. *(remove this line when the human answers)*
 | Requirement | Relied on by | Enforcing test |
 |-------------|--------------|----------------|
 | [the requirement, in prose] | [caller file and symbol] | [test name and the behavior it asserts] |
-
-### Contract rows (only when the preloaded `contract` skill resolves this repo as enabled and a durable invariant applies, see The Contract)
-| ID | Obligation | Type |
-|----|-----------|------|
-| C-NNN | [the required behavior, in prose] | functional \| non-functional |
 ```
 
 **No code blocks in an ADR — not even one line.** An ADR documents the decision and its rationale, not the implementation. The actual code is the source of truth, kept accurate by tests; a copy embedded in the ADR immediately starts drifting the moment anyone touches the real file without also remembering to update the record. Refer to files, methods, and interfaces by name and describe their shape and behavior in prose — never paste the class, the interface, the diff, or a JSON response example. If you're reaching for a code fence, that's a sign the point belongs in the actual source file's own comments instead, or that the ADR is trying to be an implementation spec rather than a decision record.
