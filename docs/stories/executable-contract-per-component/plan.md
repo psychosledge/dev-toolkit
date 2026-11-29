@@ -113,19 +113,19 @@ Tier: core
 
 ### Slice 5: Executable Contract edge cases hold steady
 **Scope:** On an executable repo, adopting the mode on existing code with no contracts yet gets a stated rule for how review treats behavior changes in a component with no contract. Renaming or splitting a component, or moving a requirement between components, is handled without reading as weakening: the coder doesn't stop and review doesn't flag it. Pending forms are stated for JUnit, Go, and Rust. An unrecognized `Enabled:` value under `## Contract` is reported to the developer instead of skipped silently.
-**Status:** not started
-**Commit:** —
+**Status:** ✅ done
+**Commit:** 2982352
 **Acceptance Criteria:**
-- [ ] Baseline runs on the executable fixture are recorded against the Slice 4 files: the verifier on a diff changing behavior in a component with no contract; the coder and the verifier on a requirement moved, its test name unchanged, from one component's contract to another's; the planner on a fixture with `Enabled: executible`.
-- [ ] `SKILL.md` states the adoption rule for a component with no contract yet, and the verification run's verifier report on that diff follows it.
-- [ ] Verification run: the coder moves the requirement between components without stopping, and the verifier lists it among the contract changes as a move, with no weakening flag.
-- [ ] `SKILL.md` names a pending form for JUnit, Go, and Rust.
-- [ ] Verification run: the planner on `Enabled: executible` tells the developer the value is unrecognized and names the accepted values.
-- [ ] Verification run: the planner on a fixture with no `## Contract` section shows no Contract question, annotation, or step, and the planner on Slice 1's ledger fixture produces the same Contract actions as its Slice 1 baseline.
-- [ ] Verification run: the planner on a story that changes, removes, and moves an existing requirement, plus a slice with no contract change, writes each `was:`, `removed:`, and `moved from` sentence matching the existing test name, and `none` for the unchanged slice.
-- [ ] Verification run: the adoption coder run's `new:` sentence for behavior that already exists is marked `passes: existing behavior`, and its kill check names a mutant that test catches.
-- [ ] `ledger.md` and the Slice 1 pointer lines are unchanged.
-- [ ] The edit is committed and synced via `/sync-global`.
+- [x] Baseline runs on the executable fixture are recorded against the Slice 4 files: the verifier on a diff changing behavior in a component with no contract; the coder and the verifier on a requirement moved, its test name unchanged, from one component's contract to another's; the planner on a fixture with `Enabled: executible`.
+- [x] `SKILL.md` states the adoption rule for a component with no contract yet, and the verification run's verifier report on that diff follows it.
+- [x] Verification run: the coder moves the requirement between components without stopping, and the verifier lists it among the contract changes as a move, with no weakening flag.
+- [x] `SKILL.md` names a pending form for JUnit, Go, and Rust.
+- [x] Verification run: the planner on `Enabled: executible` tells the developer the value is unrecognized and names the accepted values.
+- [x] Verification run: the planner on a fixture with no `## Contract` section shows no Contract question, annotation, or step, and the planner on Slice 1's ledger fixture produces the same Contract actions as its Slice 1 baseline.
+- [x] Verification run: the planner on a story that changes, removes, and moves an existing requirement, plus a slice with no contract change, writes each `was:`, `removed:`, and `moved from` sentence matching the existing test name, and `none` for the unchanged slice.
+- [x] Verification run: the adoption coder run's `new:` sentence for behavior that already exists is marked `passes: existing behavior`, and its kill check names a mutant that test catches.
+- [x] `ledger.md` and the Slice 1 pointer lines are unchanged.
+- [x] The edit is committed and synced via `/sync-global`.
 - [ ] The landing commit deletes `docs/stories/executable-contract-per-component/` and removes its entry from `docs/stories/README.md`, leaving every other entry unchanged.
 **Files:** coding-agent/skills/contract/SKILL.md, coding-agent/agents/planner.md, coding-agent/agents/coder.md, coding-agent/agents/verifier.md, docs/stories/README.md, docs/stories/executable-contract-per-component/
 **Needs Architect:** yes. The adoption rule (whether a component with no contract flags its behavior changes, and at what severity), how a move is told apart from a removal, and where the unrecognized-value notice lives are new rules with different owners.
@@ -176,6 +176,7 @@ No disposition source is configured, so the disposition pass was skipped.
 > Ruling (Slice 5): contract file and test naming for JUnit, Go, and Rust goes to a follow-up story; this slice states their pending forms only. Why: the human chose a follow-up story, since those runners don't collect tests from a component's own directory by default. Cost if wrong: one story to draft.
 > Ruling (Slice 5): coder.md marks a test a `moved from` bullet moved as `passes: moved` at Contract RED, beside the ADR's `passes: existing behavior`. Why: the move baseline stubbed a behavior-preserving move to force a failure. Cost if wrong: one marker removed from coder.md.
 > Ruling (Slice 5): the unrecognized-value notice uses `(missing)` as the value when the `## Contract` section has no `Enabled:` line, and `SKILL.md` states that JUnit, Go, and Rust have no naming rule yet. Why: the ADR template has no value for a missing line, and the pending forms otherwise read as complete. Cost if wrong: one placeholder and one sentence.
+> Ruling (/code-review): verifier.md's executable section 8 steps and its `## Contract changes` template move to `coding-agent/skills/contract/executable-verifier.md`; verifier.md keeps the frozen ledger pointer, a one-line executable pointer, and a template slot carrying the `## Contract changes` heading. Why: the human folded the 318-line debt into the review; the reference file mirrors `ledger.md` beside the skill. Cost if wrong: the text moves back into verifier.md.
 
 ## Deferred findings
 

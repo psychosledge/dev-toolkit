@@ -81,7 +81,7 @@ After the verifier completes, open the review with story context (if found) and 
 > **Story:** [story name] — [one-line summary] *(omit if no plan.md found)*
 > **Verifier Pre-flight**
 > Quality: X/10 | AC: N/M met | Blockers: [none / list]
-> Contract changes: N | Unagreed weakenings: N | Uncovered behavior changes: N *(only when the verifier report has a `## Contract changes` section)*
+> Contract changes: N | Unagreed or unknown weakenings: N | Uncovered behavior changes: N *(only when the verifier report has a `## Contract changes` section)*
 
 If there are blockers, name them here so they're on the human's radar before the walk-through begins.
 
@@ -91,8 +91,8 @@ The verifier's full report — strengths, refactoring suggestions, and test cove
 
 **a) Group the changed files by concern** — not alphabetically, but by what problem they solve together. Small changes may have only one group.
 
-**Contract changes group.** When the verifier report has a `## Contract changes` section, Contract changes is the first group, in both modes. Contract files join no other group, and contract findings (`Unagreed weakening`, `Weakening, agreement unknown`, `Recorded change missing`, `Uncovered behavior change`, `Unrecorded contract change`) are presented in this group only. Design depth shows the per-component entries as the verifier wrote them, each `Weakens:` line, then each contract finding with its input and outcomes. Full depth adds each changed contract test verbatim, and for a weakening the test at its baseline commit and now, one after the other. Dispositions:
-- **Owner Mode**, an uncovered or unrecorded finding: the Recommendation is one of add the requirement (the developer agrees a sentence, you add the bullet to the record the section's `Record:` line names, then Step 3's coder writes the contract test; with no plan the contract test alone records it), revert the behavior, or skip as no behavior change, with the reason.
+**Contract changes group.** When the verifier report has a `## Contract changes` section, Contract changes is the first group, in both modes. Contract files join no other group, and contract findings (`Unagreed weakening`, `Weakening, agreement unknown`, `Recorded change missing`, `Uncovered behavior change`, `Unrecorded contract change`) are presented in this group only. Design depth shows the per-component entries as the verifier wrote them, each `Weakens (baseline <ref>):` line, then each contract finding with its input and outcomes. Full depth adds each changed contract test verbatim, and for a weakening the test at its baseline commit and now, one after the other. Dispositions:
+- **Owner Mode**, an uncovered or unrecorded finding: the Recommendation is one of add the requirement (the developer agrees a sentence, you add the bullet to the record of the slice whose commit introduced the hunk, or of the slice under review when the hunk is uncommitted, then Step 3's coder writes the contract test; with no plan the contract test alone records it), revert the behavior, or skip as no behavior change, with the reason.
 - **Owner Mode**, an unagreed weakening: fix now, restoring the test, unless the developer agrees. Agreement is recorded as a bullet in that record before the edit.
 - **Reviewer Mode**: an unagreed or unknown weakening drafts a `Blocker` comment unless the PR description or commits record the agreement. An uncovered or unrecorded finding drafts a `Suggestion` naming the input and outcomes.
 

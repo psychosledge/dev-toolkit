@@ -55,8 +55,9 @@ The stop report is the whole final message, in this order:
    - what in the slice forces it, with the failing run line
    - the edit that would avoid weakening, or "none found"
    - the Contract changes bullet that would record agreement
-3. One line stating that each named test is unedited and other changes are unstaged.
-4. The last test run line: `<test command>` → [summary line].
+3. Other changes made, one line each: file and what changed.
+4. One line stating that each named test is unedited and other changes are unstaged.
+5. The last test run line: `<test command>` → [summary line].
 
 The report ends at the test run line. The Reporting Back template applies only to a finished slice.
 
@@ -70,7 +71,7 @@ If the preloaded `contract` skill resolves this repo as `Enabled: executable`, w
 1. Read the slice's Contract changes from the record the skill's reader rule picks. For `none`, go to the ordinary tests below.
 2. For each component, find its contract file, or create it by the skill's naming rule.
 3. Apply each bullet. `new:` adds a test named with the sentence. `changed:` rewrites the test named with the `was:` sentence to the new sentence. `removed:` deletes the test named with the sentence. `moved from <path>:` deletes the test from that path's contract file and adds it to the component's. A bullet ending `(pending: <reason>)` lands in the skill's pending form. When that form takes a reason, as every listed form except `it.todo` does, the reason goes in it.
-4. Run the repo's full test command with no path filter. Read that each contract test appears by name, failing for the right reason or reported as todo. A contract file that fails to load (a missing import or module) gets the smallest stub that lets it load, then re-run. A contract file the runner's configuration excludes is a stop: name the configuration change it needs and ask.
+4. Run the repo's full test command with no path filter. Read that each contract test appears by name, failing for the right reason or reported in its pending form (todo, skipped, or ignored). A contract file that fails to load (a missing import or module) gets the smallest stub that lets it load, then re-run. A contract file the runner's configuration excludes is a stop: name the configuration change it needs and ask.
    - A test a `moved from` bullet moved passes when the code it exercises is already reachable from its target file. Read it by name from its target file and mark it `passes: moved`. When the slice moves that code too, the test fails against the load stub and is reported failing, and it passes at GREEN.
    - A `new:` test passes when the code already has its behavior. Read the code to confirm the behavior exists, and mark the test `passes: existing behavior`. Its Kill Check line names a mutant of that behavior the test catches. A pass on behavior the code doesn't have means the test is broken: fix it until it fails.
 5. Keep that run as the report's Contract RED line.
@@ -168,7 +169,7 @@ Each of these thoughts is a signal that TDD is about to be skipped. The answer t
 - [Files created/modified]
 
 ### Test Results
-- Contract RED: `<full test command>` → [each contract test by name, failing, todo, `passes: moved`, or `passes: existing behavior`]   (`Enabled: executable` only)
+- Contract RED: `<full test command>` → [each contract test by name, failing, pending (todo, skipped, or ignored), `passes: moved`, or `passes: existing behavior`]   (`Enabled: executable` only)
 - RED: `<test command>` → [failure line for the new tests, from the run before implementation]
 - Final: `<test command>` → [summary line, from a run in the current state of the tree]
 

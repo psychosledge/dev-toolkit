@@ -1,11 +1,11 @@
 ---
 name: contract
-description: Resolves whether a repo has adopted the Contract and in which mode. The ledger mode (`Enabled: yes`) keeps a durable, versioned record of what the software must do, functional and non-functional, each obligation backed by an executable test, with its location, schema, coverage metric, and Contract-first bug fix order. The executable mode (`Enabled: executable`) gives each component its own contract, written as contract tests next to its code whose names state its requirements. Read by architect, planner, coder, and verifier whenever a slice might introduce or touch a durable system invariant.
+description: Resolves whether a repo has adopted the Contract and in which mode. The ledger mode (`Enabled: yes`) keeps a durable, versioned record of what the software must do, functional and non-functional, each obligation backed by an executable test, with its location, schema, coverage metric, and Contract-first bug fix order. The executable mode (`Enabled: executable`) gives each component its own contract, written as contract tests next to its code whose names state its requirements. Read by architect, planner, coder, and verifier whenever a slice changes behavior a contract states or might introduce a durable invariant.
 ---
 
 # Contract
 
-The Contract is a per-repo record of the system's required behavior, functional and non-functional, kept separate from any one story's acceptance criteria because it's meant to outlive the story that introduced it. A caller with a 150ms timeout against a component that happens to average 100ms is exactly the kind of obligation this exists to catch: nothing about the code states it, so a later "improvement" can break it with no test anywhere to catch the regression.
+The Contract records the system's required behavior, functional and non-functional, as a per-repo ledger or as per-component contract tests, kept separate from any one story's acceptance criteria because it's meant to outlive the story that introduced it. A caller with a 150ms timeout against a component that happens to average 100ms is exactly the kind of obligation this exists to catch: nothing about the code states it, so a later "improvement" can break it with no test anywhere to catch the regression.
 
 ## Declaration
 
@@ -29,7 +29,7 @@ It then skips every Contract step. A repo with no `## Contract` section still sk
 
 `Enabled: yes`: each role follows its section of `ledger.md` in this skill's directory (Planner, Architect, Coder, Verifier). Its Format section defines the Contract file.
 
-`Enabled: executable`: each role follows its executable steps in its own agent file, using the definitions in Executable contract below, and no part of `ledger.md` applies. `Location` is ignored. Enabling this mode is a team agreement recorded in the repo's `CLAUDE.md`.
+`Enabled: executable`: each role follows its executable steps in its own agent file or the reference file it points to, using the definitions in Executable contract below, and no part of `ledger.md` applies. `Location` is ignored. Enabling this mode is a team agreement recorded in the repo's `CLAUDE.md`.
 
 ## Executable contract
 
@@ -128,4 +128,4 @@ Only source hunks are behavior, including configuration the code reads at runtim
 
 A hunk is a behavior change when some caller, using only the component's public surface (its exports, routes, commands, emitted events, stored data), gets a different outcome for the same input: a return value, an error, a side effect, or a Scope property such as a limit, an ordering, a timing budget, or idempotency. Adding or removing surface counts. A hunk for which no such input exists is no behavior change: renames, extractions, formatting, type-only edits, internal restructuring. Neither is a difference an unchanged sentence of the component's contract allows on both sides, such as a faster response within a stated budget. A behavior change is reported only with its input, its old outcome, and its new outcome named.
 
-A behavior change is covered when a contract change in the diff, in its nearest enclosing component, states the new outcome. A behavior in no component is covered only by a diff that creates that component's contract with the sentence. Uncovered, it is reported at priority low, one finding per directory to become a component by the Components rule, listing each behavior change with its input and outcomes. A component with a contract is measured as anywhere else from the commit that creates the contract.
+A behavior change is covered when a contract change in the diff, in its nearest enclosing component, states the new outcome. A `moved from` bullet also covers the source component losing that surface. A behavior in no component is covered only by a diff that creates that component's contract with the sentence. Uncovered, it is reported at priority low, one finding per directory to become a component by the Components rule, listing each behavior change with its input and outcomes. A component with a contract is measured as anywhere else from the commit that creates the contract.

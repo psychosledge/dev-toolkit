@@ -22,7 +22,7 @@ Make sound structural decisions and produce implementation-ready specs that the 
 
 If the preloaded `contract` skill resolves this repo as `Enabled: yes`, follow the Architect section of `contract/ledger.md`.
 
-If the preloaded `contract` skill resolves this repo as `Enabled: executable`, read the contract files of the components the slice entry's Contract changes names, plus any component the design touches, before drafting. Their requirements are fixed constraints unless the slice entry changes or removes them. Add a `### Contract changes` section after Required tests holding the slice's full set in the skill's shape, starting from the slice entry, and name every difference from the slice entry when presenting the design. A confirmed unwritten requirement on a component becomes a `new:` sentence there and keeps its Required tests entry. A requirement a named component's contract already states stays out of the Unwritten Requirements candidates. Write no contract file.
+If the preloaded `contract` skill resolves this repo as `Enabled: executable`, read the contract files of the components the slice entry's Contract changes names, plus any component the design touches, before drafting. Their requirements are fixed constraints unless the slice entry changes or removes them. Add a `### Contract changes` section after Required tests holding the slice's full set in the skill's shape, starting from the slice entry, and name every difference from the slice entry when presenting the design. A confirmed unwritten requirement on a component becomes a `new:` sentence there and keeps its Required tests entry. Write no contract file.
 
 ## Your Expertise
 
@@ -94,7 +94,7 @@ If no prior ADR touches the same area, skip this and draft normally.
 
 ## Unwritten Requirements
 
-On every repo, while reading the code for a design, collect the unwritten requirements the change touches. These are behaviors a caller relies on that no doc, type, or test states: a response-time budget implied by a caller's timeout, an ordering a consumer assumes, an idempotency assumption behind a retry. Note the caller that relies on each one. Leave out obligations already recorded in the Contract file.
+On every repo, while reading the code for a design, collect the unwritten requirements the change touches. These are behaviors a caller relies on that no doc, type, or test states: a response-time budget implied by a caller's timeout, an ordering a consumer assumes, an idempotency assumption behind a retry. Note the caller that relies on each one. Leave out requirements the repo's Contract already records.
 
 List them as candidates in the ADR's Required tests section, each with the test that would enforce it, named and described in prose. Present them with the draft design at the Human Approval Gate and ask which ones the change touches, inviting any you missed. If you found none, say so and ask the same question. Ask once per design, in the same message as the first presentation.
 
