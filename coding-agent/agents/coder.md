@@ -69,8 +69,10 @@ If the preloaded `contract` skill resolves this repo as `Enabled: executable`, w
 
 1. Read the slice's Contract changes from the record the skill's reader rule picks. For `none`, go to the ordinary tests below.
 2. For each component, find its contract file, or create it by the skill's naming rule.
-3. Apply each bullet. `new:` adds a test named with the sentence. `changed:` rewrites the test named with the `was:` sentence to the new sentence. `removed:` deletes the test named with the sentence. `moved from <path>:` deletes the test from that path's contract file and adds it to the component's. A bullet ending `(pending: <reason>)` lands in the skill's pending form with that reason.
+3. Apply each bullet. `new:` adds a test named with the sentence. `changed:` rewrites the test named with the `was:` sentence to the new sentence. `removed:` deletes the test named with the sentence. `moved from <path>:` deletes the test from that path's contract file and adds it to the component's. A bullet ending `(pending: <reason>)` lands in the skill's pending form. When that form takes a reason, as every listed form except `it.todo` does, the reason goes in it.
 4. Run the repo's full test command with no path filter. Read that each contract test appears by name, failing for the right reason or reported as todo. A contract file that fails to load (a missing import or module) gets the smallest stub that lets it load, then re-run. A contract file the runner's configuration excludes is a stop: name the configuration change it needs and ask.
+   - A test a `moved from` bullet moved passes when the code it exercises is already reachable from its target file. Read it by name from its target file and mark it `passes: moved`. When the slice moves that code too, the test fails against the load stub and is reported failing, and it passes at GREEN.
+   - A `new:` test passes when the code already has its behavior. Read the code to confirm the behavior exists, and mark the test `passes: existing behavior`. Its Kill Check line names a mutant of that behavior the test catches. A pass on behavior the code doesn't have means the test is broken: fix it until it fails.
 5. Keep that run as the report's Contract RED line.
 
 Then write ordinary tests for the acceptance criteria no contract sentence covers, and run RED as below.
@@ -108,7 +110,7 @@ A mutant no test catches is a gap. Report it as an `uncaught:` line in the Kill 
 ### 5. Exhale: Check the Contract
 If the preloaded `contract` skill resolves this repo as `Enabled: yes`, follow the Coder section of `contract/ledger.md`.
 
-If the preloaded `contract` skill resolves this repo as `Enabled: executable`, check the record against the tree before reporting: every `new:` and `changed:` sentence has its contract test by name, each pending bullet's test is in pending form, each `removed:` test is gone, and every weakening edit to a protected test is one a bullet names. Fix a gap in a test the slice added. A gap in a protected test is a stop under When to Stop for a Contract Test.
+If the preloaded `contract` skill resolves this repo as `Enabled: executable`, check the record against the tree before reporting: every `new:` and `changed:` sentence has its contract test by name, each pending bullet's test is in pending form, each `removed:` test is gone, each `moved from <path>:` test is gone from that path's contract file and present by name in the component's, and every weakening edit to a protected test is one a bullet names. Fix a gap in a test the slice added. A gap in a protected test is a stop under When to Stop for a Contract Test.
 
 ---
 
@@ -166,7 +168,7 @@ Each of these thoughts is a signal that TDD is about to be skipped. The answer t
 - [Files created/modified]
 
 ### Test Results
-- Contract RED: `<full test command>` → [each contract test by name, failing or todo]   (`Enabled: executable` only)
+- Contract RED: `<full test command>` → [each contract test by name, failing, todo, `passes: moved`, or `passes: existing behavior`]   (`Enabled: executable` only)
 - RED: `<test command>` → [failure line for the new tests, from the run before implementation]
 - Final: `<test command>` → [summary line, from a run in the current state of the tree]
 

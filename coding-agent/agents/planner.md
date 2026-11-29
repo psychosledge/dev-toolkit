@@ -99,7 +99,7 @@ can check (unit or integration) and put the live check in the later slice.
 
 If the preloaded `contract` skill resolves this repo as `Enabled: yes`, follow the Planner section of `contract/ledger.md`.
 
-If the preloaded `contract` skill resolves this repo as `Enabled: executable`, give every slice the skill's `**Contract changes:**` field. Name each component whose contract the slice changes, per the skill's Components rule, and write each new, changed, removed, or moved requirement as a requirement sentence under it. Write the sentences for every slice whatever its `Needs Architect` flag. Check each component's sentences against the skill's Scope, functional and non-functional. A slice that changes no contract gets `none`.
+If the preloaded `contract` skill resolves this repo as `Enabled: executable`, give every slice the skill's `**Contract changes:**` field. Name each component whose contract the slice changes, per the skill's Components rule, and write each new, changed, removed, or moved requirement as a requirement sentence under it. Write the sentences for every slice whatever its `Needs Architect` flag. Check each component's sentences against the skill's Scope, functional and non-functional. A slice that changes no contract gets `none`. Before writing a component's bullets, read its contract file, and for a `moved from <path>:` bullet that path's contract file: a `was:`, `removed:`, or `moved from` sentence is the name of a test in that file under the skill's naming rule (a Jest/Vitest title copied exactly, a pytest sentence the rule turns into the function's name), and a requirement the file already states is never written as `new:`.
 
 ### Step 5: Produce the Walkthrough Checklist
 

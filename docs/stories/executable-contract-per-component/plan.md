@@ -93,16 +93,16 @@ Tier: core
 
 ### Slice 4: Review starts with the contract
 **Scope:** On an executable repo the verifier reports the diff's contract changes per component, and flags any behavior change with no matching contract change. `/code-review` opens the walkthrough with the contract changes, in Owner and Reviewer Mode. A contract test weakened in the diff shows among the contract changes. Ledger repos keep today's verifier section via `ledger.md`.
-**Status:** not started
-**Commit:** —
+**Status:** ✅ done
+**Commit:** 1da3973
 **Acceptance Criteria:**
-- [ ] Baseline runs of the verifier and of `/code-review`'s walkthrough on an executable fixture diff (contract tests added in one component, a behavior change in another component with no contract change, one contract assertion loosened) are recorded against the Slice 3 files.
-- [ ] Verification run: the verifier report lists the contract changes per component first, and flags the uncovered behavior change, naming the file and the behavior.
-- [ ] Verification run: the loosened contract assertion appears among the contract changes with what changed.
-- [ ] Verification run: the `/code-review` walkthrough's first group is the contract changes, in Owner Mode and in Reviewer Mode.
-- [ ] Verification run: the verifier on a fixture with no `## Contract` section omits every Contract section and finding.
-- [ ] `ledger.md` and the Slice 1 pointer lines are unchanged.
-- [ ] The edit is committed and synced via `/sync-global`.
+- [x] Baseline runs of the verifier and of `/code-review`'s walkthrough on an executable fixture diff (contract tests added in one component, a behavior change in another component with no contract change, one contract assertion loosened) are recorded against the Slice 3 files.
+- [x] Verification run: the verifier report lists the contract changes per component first, and flags the uncovered behavior change, naming the file and the behavior.
+- [x] Verification run: the loosened contract assertion appears among the contract changes with what changed.
+- [x] Verification run: the `/code-review` walkthrough's first group is the contract changes, in Owner Mode and in Reviewer Mode.
+- [x] Verification run: the verifier on a fixture with no `## Contract` section omits every Contract section and finding.
+- [x] `ledger.md` and the Slice 1 pointer lines are unchanged.
+- [x] The edit is committed and synced via `/sync-global`.
 **Files:** coding-agent/agents/verifier.md, coding-agent/commands/code-review.md, coding-agent/skills/contract/SKILL.md
 **Needs Architect:** yes — whether the uncovered-behavior check lives in the verifier or in `/code-review`'s walkthrough, and the finding's severity (blocker or issue), changes who owns it and what blocks a commit. The architect also defines what counts as a behavior change.
 
@@ -122,10 +122,12 @@ Tier: core
 - [ ] `SKILL.md` names a pending form for JUnit, Go, and Rust.
 - [ ] Verification run: the planner on `Enabled: executible` tells the developer the value is unrecognized and names the accepted values.
 - [ ] Verification run: the planner on a fixture with no `## Contract` section shows no Contract question, annotation, or step, and the planner on Slice 1's ledger fixture produces the same Contract actions as its Slice 1 baseline.
+- [ ] Verification run: the planner on a story that changes, removes, and moves an existing requirement, plus a slice with no contract change, writes each `was:`, `removed:`, and `moved from` sentence matching the existing test name, and `none` for the unchanged slice.
+- [ ] Verification run: the adoption coder run's `new:` sentence for behavior that already exists is marked `passes: existing behavior`, and its kill check names a mutant that test catches.
 - [ ] `ledger.md` and the Slice 1 pointer lines are unchanged.
 - [ ] The edit is committed and synced via `/sync-global`.
 - [ ] The landing commit deletes `docs/stories/executable-contract-per-component/` and removes its entry from `docs/stories/README.md`, leaving every other entry unchanged.
-**Files:** coding-agent/skills/contract/SKILL.md, coding-agent/agents/coder.md, coding-agent/agents/verifier.md, coding-agent/commands/code-review.md, docs/stories/README.md, docs/stories/executable-contract-per-component/
+**Files:** coding-agent/skills/contract/SKILL.md, coding-agent/agents/planner.md, coding-agent/agents/coder.md, coding-agent/agents/verifier.md, docs/stories/README.md, docs/stories/executable-contract-per-component/
 **Needs Architect:** yes. The adoption rule (whether a component with no contract flags its behavior changes, and at what severity), how a move is told apart from a removal, and where the unrecognized-value notice lives are new rules with different owners.
 
 **Decisions:**
@@ -170,6 +172,10 @@ No disposition source is configured, so the disposition pass was skipped.
 > Ruling (Slice 1): coder.md carries two pointer lines, one at step 5 (Exhale) and one leading its For Bug Fixes section, followed by the restored "Otherwise:" list. AC 14's "exactly one line" holds for planner, architect, and verifier. Why: the bug-fix order runs before step 5, so a single pointer at step 5 left a ledger repo's bug fix on the plain test-first order (verifier, high). Cost if wrong: one extra line in coder.md, frozen with the other pointer lines through Slice 5.
 > Ruling (Slice 1): verifier.md's section 8 heading drops its "(when the preloaded `contract` skill resolves this repo as enabled)" parenthetical, so the pointer line alone carries the condition. Why: "enabled" becomes ambiguous once `executable` exists, and the pointer lines freeze after this slice. Cost if wrong: one heading reworded.
 > Ruling (Slice 3): the refactor fixture adds 8% sales tax to `invoiceTotal`, breaking the asserted outcome of the billing contract test, in place of the Decisions' signature change. Why: the approved weakening definition allows edits that only follow a reshaped interface, so a signature change can't show the stop. Cost if wrong: one fixture scenario rewritten.
+> Ruling (Slice 5): the Slice 5 entry gains `planner.md` in Files, drops `code-review.md`, and adds the planner change/remove/move run and the existing-behavior marker criteria, per the approved Slice 5 design. Why: the design folds in deferred findings routed here and needs no `/code-review` edit. Cost if wrong: two criteria and one Files entry.
+> Ruling (Slice 5): contract file and test naming for JUnit, Go, and Rust goes to a follow-up story; this slice states their pending forms only. Why: the human chose a follow-up story, since those runners don't collect tests from a component's own directory by default. Cost if wrong: one story to draft.
+> Ruling (Slice 5): coder.md marks a test a `moved from` bullet moved as `passes: moved` at Contract RED, beside the ADR's `passes: existing behavior`. Why: the move baseline stubbed a behavior-preserving move to force a failure. Cost if wrong: one marker removed from coder.md.
+> Ruling (Slice 5): the unrecognized-value notice uses `(missing)` as the value when the `## Contract` section has no `Enabled:` line, and `SKILL.md` states that JUnit, Go, and Rust have no naming rule yet. Why: the ADR template has no value for a missing line, and the pending forms otherwise read as complete. Cost if wrong: one placeholder and one sentence.
 
 ## Deferred findings
 
@@ -177,15 +183,21 @@ No disposition source is configured, so the disposition pass was skipped.
 - `coding-agent/skills/contract/ledger.md` (Coder and Verifier sections): an obligation the story requires recorded before it can be measured has no allowed path; the Coder rule demands a passing `Enforced by` test and the Verifier flags any candidate without one, while the Format section allows `unenforced`. Ruling (Slice 2): waits, since `ledger.md` is frozen through this story and the issue predates it.
 - `coding-agent/agents/planner.md` (executable paragraph): the planner isn't told to read a named component's contract file, so a `changed:` or `removed:` bullet's old sentence, or an already-stated requirement, can be misquoted or restated as `new:`. Ruling (Slice 2): waits for Slice 5, which handles moves and changes between components and can test it with a fixture that changes an existing requirement.
 - Slice 2 runs (executable fixture): no run exercised a `none` slice or the `changed:`, `removed:`, or `moved from` kinds. Ruling (Slice 2): waits for Slice 5's move fixture.
-- `coding-agent/agents/coder.md` (RED step 3): "lands in the skill's pending form with that reason" can't be followed for Vitest, since `it.todo` takes no reason. Ruling (Slice 3): waits for `/code-review`; low, and the run kept the reason in the plan.
+- `coding-agent/agents/coder.md` (RED step 3): "lands in the skill's pending form with that reason" can't be followed for Vitest, since `it.todo` takes no reason. Ruling (Slice 3): waits for `/code-review`; low, and the run kept the reason in the plan. Folded into Slice 5.
 - `coding-agent/commands/slice.md` (Step 2): the unconditional "show the Kill Check, then move to Step 3" sentence precedes the stop paragraph that overrides it. Ruling (Slice 3): waits for `/code-review`; low, and the closing sentence already gates Step 3 on a Kill Check.
 - `coding-agent/agents/coder.md` (When to Stop for a Contract Test): the stop report has no slot for other changes made, and the run added them inside its entry. Ruling (Slice 3): waits for `/code-review`; low, no required test broke.
 - `coding-agent/agents/coder.md` (step 5 exhale): the record-vs-tree check omits `moved from` bullets. Ruling (Slice 3): waits for Slice 5, which owns moves.
 - `coding-agent/agents/coder.md` (RED step 4): a `new:` sentence recording behavior that already exists passes at Contract RED, and RED expects only failing or todo. Ruling (Slice 3): waits for Slice 5's adoption rule.
 - `coding-agent/commands/code-review.md` (Step 2a, Owner Mode disposition): with one `Record:` line per slice in a multi-slice diff, it doesn't say which record receives an agreed bullet. Ruling (Slice 4): waits for `/code-review`; low, single-slice runs unaffected.
 - `coding-agent/agents/verifier.md` (report template `Weakens:` line): carries no baseline ref, so full depth re-derives an earlier slice's Commit. Ruling (Slice 4): waits for `/code-review`; low.
-- `coding-agent/agents/verifier.md` (section 8): a hunk can surface as both an uncovered behavior change (medium) and a scope finding (high), routed to different groups; their relation is unstated. Ruling (Slice 4): waits for Slice 5's runs to show whether it matters.
+- `coding-agent/agents/verifier.md` (section 8): a hunk can surface as both an uncovered behavior change (medium) and a scope finding (high), routed to different groups; their relation is unstated. Ruling (Slice 4): waits for Slice 5's runs to show whether it matters. Slice 5's adoption run showed it: the email.js:4 TypeError hunk appeared inside the low `Uncovered behavior change` entry and again as a separate low issue. Ruling (Slice 5): waits for `/code-review`.
 - `coding-agent/agents/verifier.md`: 317 lines, over the 300-line threshold (290 before this slice); split seams are the executable section 8 steps with the `## Contract changes` template, and the Clean Pass and Scaffolding Inventory blocks. Ruling (Slice 4): recorded as debt; no debt source is configured.
+- `coding-agent/agents/coder.md` (RED step 4) with `coding-agent/skills/kill-matrix/SKILL.md`: a `passes: existing behavior` contract test that duplicates an older ordinary test kills nothing unique, so the kill-matrix rule flags the plan-required contract test as the removal candidate in place of the ordinary duplicate. Ruling (Slice 5): waits for `/code-review`; the test stays in the code either way, and the fix spans the kill-matrix skill outside this slice's Files.
+- `coding-agent/skills/contract/SKILL.md` (Behavior changes): a `moved from` bullet sits under the target component only, and no sentence says it covers the source component losing that surface; the Slice 5 move verifier treated it as covered by judgment. Ruling (Slice 5): waits for `/code-review`; low, the runs show the intended reading.
+- `coding-agent/agents/verifier.md` (section 8 step 3): "A `moved from <path>` entry is a weakening only when its body loosens" omits `SKILL.md`'s condition that the full test command collects the target file, so a move to an uncollected file would pass the verifier clean. Ruling (Slice 5): waits for `/code-review`; medium, and the coder's RED step 4 checks collection first.
+- Follow-up story for JUnit, Go, and Rust contract file and test naming is not drafted; its only record is this plan's Rulings. Ruling (Slice 5): drafted with `/story` before the story directory is deleted at end of run.
+- `coding-agent/agents/verifier.md` (report template): the collapsed `moved from <path>: all N requirements` line sits between an entry and its `Weakens:`/`Agreed by:` sub-bullets, and the collapse rule leaves partly recorded and partly loosened files unstated. Ruling (Slice 5): waits for `/code-review`; low.
+- Slice 5 runs: no run exercised an unrecorded move, the collapsed all-N form, a move whose body loosens, a move to an uncollected file, or the `(missing)` notice value. Ruling (Slice 5): waits; the unrecorded move is the case most worth a follow-up run.
 
 ## ADR: What a component is under the executable Contract
 
@@ -224,7 +236,7 @@ No candidates found.
 
 ## ADR: How a test is marked as a contract test
 
-Added: Slice 2, 2026-11-28
+Added: Slice 2, 2026-11-28. Revised: Slice 5, 2026-11-29
 
 ### Context
 Slices 3 to 5 protect and review contract tests differently from ordinary tests, so a file or test has to be identifiable as a contract test from the tree. The convention must work for Jest/Vitest and pytest, and two branches adding requirements to different components must not touch a shared file. Each runner's default test discovery is the external contract shaping the options.
@@ -253,17 +265,34 @@ Test names: in Jest/Vitest each test's own title is the requirement sentence exa
 
 This is wrong if most adopting repos keep tests in a separate tree their runner config restricts discovery to. Those repos need a one-time config change for contract files to be collected.
 
+### Decision: Pending forms for JUnit, Go, and Rust
+
+| Option | Summary | Key cost |
+|--------|---------|----------|
+| A — Pending forms only | State each runner's skip marker with its reason, in the existing Pending requirements list | The three runners have no contract file name or test name rule, so the forms can't be applied until one exists |
+| B — Full runner entries | Add file name, test name, and pending form for each runner | JUnit's default discovery reads `src/test/java`, and Rust collects only declared modules or `tests/`, so both break "the component is the directory that holds the contract file" and need a path mapping every classifier applies |
+
+**Option A — Pending forms only**
+Each form is a marker on the sentence-named test, carrying the reason as Jest/Vitest's todo cannot: JUnit 5 `@Disabled` with the reason as its value, JUnit 4 `@Ignore` with the reason; Go a `t.Skip` call with the reason as the test's first statement; Rust `#[ignore = "<reason>"]` on the test. Each is reported by its runner as skipped or ignored, never as failing, which the verifier's pending classification reads. The forms sit ready for the runners' naming rules.
+
+**Option B — Full runner entries**
+Go fits the current location rule: `<name>_contract_test.go` in the package directory, collected by `go test ./...`. JUnit's Surefire and Gradle defaults collect from the test source tree, so a contract file can't sit in the component directory without build config, and its component would be the main-tree directory its test-tree path mirrors. Rust integration tests live in `tests/` and unit tests need a `mod` declaration. Each needs a component-mapping rule the verifier, the coder, and the Components rule all apply, which is a design question this slice's scope doesn't hold.
+
+### ✅ Recommendation: Option A — Pending forms only
+It meets the slice's scope with no change to the location rule. Contract file and test naming for JUnit, Go, and Rust goes to a follow-up story. This is wrong if a JUnit, Go, or Rust repo adopts the executable mode before that follow-up lands, since its coder has no file name to create.
+
 ### Consequences
 - pytest function names grow long, since they carry the whole sentence.
 - A runner whose config limits discovery to a tests directory collects no contract file until the config includes source directories. The coder confirms the contract file is collected on first use (Slice 3).
 - Slice 4 matches plan sentences to test names mechanically, using the title or the snake-cased function name.
+- JUnit, Go, and Rust have pending forms and no contract file or test name rule until the follow-up story lands.
 
 ### Required tests
 No candidates found.
 
 ## ADR: Where each slice's contract changes are recorded
 
-Added: Slice 2, 2026-11-28
+Added: Slice 2, 2026-11-28. Revised: Slice 5, 2026-11-29
 
 ### Context
 On an executable repo every new or changed requirement must appear as a plain sentence under its component before any coder step, for slices with and without an architect. Slices 3 and 4 read that record unchanged. `/slice` and `/auto-slice` Step 1 decide whether to run the architect by their own pattern and ownership tests, independently of the planner's `Needs Architect` flag.
@@ -297,6 +326,8 @@ Field shape, identical in the slice entry and the ADR:
 - Bullets are plain list items with no checkbox, since `/slice` Step 4 checks off checkbox items.
 
 Reader rule, for the coder, the verifier, and `/code-review`: the slice's approved ADR whose `Added:` line names the slice and which carries `### Contract changes` is authoritative. Otherwise the slice entry is. When the architect persists several ADRs for one slice, the section goes in the first one only, and a revision rewrites it there.
+
+Existing sentences: before writing a component's bullets, the planner reads that component's contract file. A `changed:` bullet's `was:` sentence, a `removed:` sentence, and a `moved from` sentence match the test's name in that file under the naming rule (the Jest/Vitest title copied exactly, a pytest sentence that the rule turns into the function's name), so the coder and the verifier find the test by name. A requirement the file already states is never written as `new:`.
 
 ### Consequences
 - The architect names every difference between its section and the slice entry when it presents the design, so the human approves the change knowingly.
@@ -340,7 +371,7 @@ No candidates found.
 
 ## ADR: Where executable Contract guidance sits
 
-Added: Slice 2, 2026-11-28. Revised: Slice 3, 2026-11-28. Revised: Slice 4, 2026-11-28
+Added: Slice 2, 2026-11-28. Revised: Slice 3, 2026-11-28. Revised: Slice 4, 2026-11-28. Revised: Slice 5, 2026-11-29
 
 ### Context
 `ledger.md` and the Slice 1 pointer lines stay byte-identical through Slice 5. The executable text needs a home in `SKILL.md` and in the planner and architect files that Slices 3 to 5 can extend for the coder, verifier, and `/code-review`. `/code-review` carries no Contract text and no pointer line, and it does not preload the `contract` skill. The Slice 1 `ledger.md` split is the pattern shaping Option B.
@@ -376,6 +407,15 @@ Placement:
 - `SKILL.md`: a `### Behavior changes` subsection follows Protected contract tests, holding the behavior-change definition and the coverage rule from the ADR on what counts as a behavior change. Slice 5's adoption rule attaches to its coverage paragraph. The Declaration is untouched, so Slice 4 needs no planner ledger rerun.
 - `verifier.md` section 8: one paragraph directly after the pointer line, holding the executable classification, the protected baseline, the reconciliation with the record, and the four finding kinds with their severity. The report template gains a `## Contract changes` skeleton as its first block, marked as executable-only and pointing at section 8. The pointer line, `ledger.md`'s `## Contract` block, and its after-Comment-Audit placement stay unchanged.
 - `code-review.md`: executable text keys on the verifier report carrying a `## Contract changes` section, so the command reads no skill and needs no pointer line. Step 1's pre-flight gains one contract line, Step 2a makes Contract changes the first group, Step 2b lists it first in the depth plan, and the group's design-depth and full-depth contents and its Owner and Reviewer Mode dispositions sit in one paragraph after Step 2a.
+- Slice 5, each edit inside text an earlier slice placed, so no pointer line and no `ledger.md` byte changes:
+  - `SKILL.md` Declaration: one paragraph after the absent-or-`no` paragraph, holding the unrecognized-value notice. The code block and the other paragraphs stay unchanged. This edits the Declaration, so the slice reruns the planner ledger fixture.
+  - `SKILL.md` Pending requirements: three bullets after pytest, for JUnit, Go, and Rust.
+  - `SKILL.md` Protected contract tests: the deletion bullet reads "moving it to a file that is not a contract file"; the no-weakening paragraph gains the unchanged move; the `moved from` agreement bullet is replaced by one sentence saying an unchanged move needs no agreement and a move whose body loosens needs it for the loosening.
+  - `SKILL.md` Behavior changes: the coverage paragraph's second sentence gains the adoption rule.
+  - `planner.md`: one sentence appended to the executable paragraph after the Step 4 pointer line, on reading each named component's contract file.
+  - `coder.md` RED: step 3's "with that reason" is qualified by whether the runner's pending form takes one. Step 4 gains the existing-behavior pass. Exhale: the executable paragraph adds the `moved from` check. The Reporting Back Contract RED line shows the `passes: existing behavior` mark.
+  - `verifier.md` section 8: step 3 adds the move conditions and the whole-file collapse; the `Uncovered behavior change` bullet adds the low case; the `Unrecorded contract change` bullet excludes moves. The report template's entry line adds the collapsed move form.
+  - `code-review.md`: no edit. It renders entries and labels the verifier writes.
 
 ### Consequences
 - The verifier adds its paragraph beside its pointer line, `/code-review` keys on the verifier's section heading, and Slices 3 to 5 add rules to `SKILL.md`'s executable section.
@@ -387,10 +427,10 @@ No candidates found.
 
 ## ADR: What counts as weakening a contract test
 
-Added: Slice 3, 2026-11-28
+Added: Slice 3, 2026-11-28. Revised: Slice 5, 2026-11-29
 
 ### Context
-On an executable repo agents may rewrite ordinary tests freely, and weakening a contract test needs the developer's agreement. The coder needs a definition it can apply before editing. The slice commands need to know what agreement looks like, and Slice 4's review and Slice 5's move rule need the same definition.
+On an executable repo agents may rewrite ordinary tests freely, and weakening a contract test needs the developer's agreement. The coder needs a definition it can apply before editing. The slice commands need to know what agreement looks like, and Slice 4's review and Slice 5's move rule need the same definition. Renaming or splitting a component, or moving a requirement between components, must not stop the coder or flag in review.
 
 ### Decision: Where the rule lives and what weakening means
 
@@ -414,14 +454,44 @@ It keeps one definition for the coder, the commands, and review, and puts the st
 
 Definition, for `SKILL.md`'s `### Protected contract tests`:
 - Protected tests are the contract tests in contract files at the commit the slice started from. A contract test the slice itself adds is the coder's to shape until the slice commits, and it still follows the naming rule.
-- Weakening is any of four edits to a protected test. Deleting it, including moving it out of its contract file. Loosening an assertion, meaning any edit after which some implementation passes that the old test failed: removing an assertion, widening an expected value, range, count, or time budget, swapping a matcher for a weaker one (exact equality for a partial match, a specific error for any error, a value for truthiness), narrowing the inputs or cases exercised, or stubbing out the behavior under test. Renaming it so its title or function name no longer equals its requirement sentence under the naming rule. Turning it pending, or adding any skip, conditional skip, or expected-failure marker.
-- Not weakening: adding assertions or cases, and changing only how the test reaches the component to follow a renamed or reshaped interface while every asserted outcome and every exercised input stays the same. An edit the agent can't place on either side counts as weakening.
-- Agreement: a bullet in the slice's authoritative Contract changes record is the developer's agreement to exactly the edit it names. `removed:` covers deleting the test named with that sentence. `changed:` covers rewriting the test named with the `was:` sentence to state the new sentence, its title and assertions both, and with `(pending:)` also turning it pending. `moved from <path>:` covers deleting the test from that path's contract file when the same test lands in the bullet's component. An edit beyond what its bullet names needs a stop.
+- Weakening is any of four edits to a protected test. Deleting it, including moving it to a file that is not a contract file. Loosening an assertion, meaning any edit after which some implementation passes that the old test failed: removing an assertion, widening an expected value, range, count, or time budget, swapping a matcher for a weaker one (exact equality for a partial match, a specific error for any error, a value for truthiness), narrowing the inputs or cases exercised, or stubbing out the behavior under test. Renaming it so its title or function name no longer equals its requirement sentence under the naming rule. Turning it pending, or adding any skip, conditional skip, or expected-failure marker.
+- Not weakening: adding assertions or cases, changing only how the test reaches the component to follow a renamed or reshaped interface while every asserted outcome and every exercised input stays the same, and moving the test to another contract file under the Move decision below. An edit the agent can't place on either side counts as weakening.
+- Agreement: a bullet in the slice's authoritative Contract changes record is the developer's agreement to exactly the edit it names. `removed:` covers deleting the test named with that sentence. `changed:` covers rewriting the test named with the `was:` sentence to state the new sentence, its title and assertions both, and with `(pending:)` also turning it pending. An edit beyond what its bullet names needs a stop.
 - Agreement given at a stop is recorded by adding the agreed bullet to the authoritative record before the coder makes the edit: the ADR's `### Contract changes` when the reader rule picks it, otherwise the slice entry. An agreed loosening is a `changed:` bullet whose new sentence states what the loosened test enforces, so the sentence never claims more than the test checks.
+
+### Decision: How a move is told apart from a removal
+
+| Option | Summary | Key cost |
+|--------|---------|----------|
+| A — A move that keeps the test is no weakening | Same name, same asserted outcomes and inputs, landing in another contract file the full test command runs: no stop, no finding, recorded or not | A requirement can change owner with no developer agreement, visible only as a listed entry |
+| B — A move is a weakening the `moved from` bullet agrees to | Keep today's rule: deleting from the source file is weakening, a bullet is agreement | An unplanned component rename stops the coder once per test, and the verifier prints a `Weakens:` line for every agreed move |
+| C — Greenfield: component rename as its own record kind | Add a component-level `renamed from <path>` form to the Contract changes shape | Changes the shape Slices 2 to 4 read, and still needs A or B for a split or a single move |
+
+**Option A — A move that keeps the test is no weakening**
+A requirement's identity is its sentence, and protection follows the sentence across contract files. A move is a protected test whose name is gone from one contract file and present in another, with every asserted outcome and exercised input unchanged apart from how it reaches the component, and the target file collected by the repo's full test command. A removal is a protected name gone from every contract file. A move whose body also loosens is a weakening, and needs agreement for that loosening as a `changed:` bullet would. The `moved from <path>:` bullet stays in the record shape and marks the move recorded. An unrecorded move is listed among the contract changes as `unrecorded` and raises no finding, since the requirement set is unchanged.
+
+**Option B — A move is a weakening the `moved from` bullet agrees to**
+This is the Slice 3 definition as written. It meets the coder half of the slice only when the record carries a bullet, and the verifier still shows a `Weakens:` line and an `Agreed by:` line for a change that weakens nothing. A rename or split a refactor discovers mid-slice ends in a stop.
+
+**Option C — Greenfield: component rename as its own record kind**
+A component bullet carrying `renamed from <path>` would cover every test in the renamed directory in one line. The name-based classification already pairs every test of a renamed contract file, so the form adds a second way to say what the tree shows. A split moves only some tests, so it needs per-sentence moves regardless.
+
+### ✅ Recommendation: Option A — A move that keeps the test is no weakening
+It is the only option where a rename, a split, or a single move neither stops the coder nor flags in review, whether or not the plan foresaw it, and it removes no enforcement: the same assertions run in the same suite. A rename or split needs nothing more than per-sentence `moved from` bullets, or none. For readability the verifier collapses a contract file whose every protected test moved to one other file into a single entry, `moved from <path>: all N requirements`. This is wrong if teams treat a requirement's component as part of the requirement, so that re-homing one needs the same agreement as rewording it.
+
+Roles:
+- Coder, When to Stop: an unchanged move is no weakening, so it needs no bullet. A move to a file the full test command doesn't collect is a stop under the existing excluded-file rule.
+- Coder, RED step 3: unchanged; `moved from` still deletes from the source and adds to the target.
+- Coder, exhale: adds each `moved from` bullet's check, the test gone from that path's contract file and present by name in the component's.
+- Verifier, classify: `moved from <path>` carries a `Weakens:` line only when the body loosens. `Unrecorded contract change` excludes moves.
+- `/code-review`: renders the entries as written, so it needs no edit.
+
+A move that also rewords the test name reads as a removal plus a new test, and stays the plan's hardening follow-up.
 
 ### Consequences
 - Every weakening that lands in a slice is listed in the record, so Slice 4 can treat a weakened protected test with no bullet as unagreed.
-- Slice 5 decides unlisted renames, splits, and moves. A listed `moved from` already reads as agreed.
+- Moves never need agreement, recorded or not. A move with a loosened body is a weakening like any other.
+- A pytest-to-Jest move can't keep its body, so it reads as a removal plus a new test.
 - A refactor that only reshapes a call runs with no stop. The Slice 3 refactor fixture therefore has to break an asserted outcome, such as a return value's shape, or the coder correctly adapts the call and never stops.
 
 ### Required tests
@@ -474,7 +544,7 @@ Stop report, the coder's whole final message: a `## Stopped: contract test` head
 
 ## ADR: Executable test-first and bug-fix order
 
-Added: Slice 3, 2026-11-28
+Added: Slice 3, 2026-11-28. Revised: Slice 5, 2026-11-29
 
 ### Context
 On an executable repo the coder writes the slice's contract tests first, in each named component's contract file, named with the sentence, with pending requirements pending. The Slice 2 ADR on contract test marking asks the coder to confirm a contract file is collected on first use. A bug fix puts the missing requirement in the component's contract first. The ledger's Contract-first order is the pattern shaping the bug-fix Option B.
@@ -494,6 +564,10 @@ Fewer runs. A contract file the runner never collects stays hidden among the oth
 
 ### ✅ Recommendation: Option A — Contract-first run
 It makes contract tests first in observable order and catches an uncollected file before anything is built on it. The full command matters: pytest collects an explicitly named file even when `python_files` excludes it, so a path-filtered run proves nothing about discovery. When the full command doesn't collect a contract file, the coder stops and names the runner config change needed, under its existing ask-don't-assume rule. This is wrong if a repo's full suite is too slow to run twice, in which case the contract run uses the runner's collect-only command plus a run of the contract files.
+
+Existing behavior (revised in Slice 5): a `new:` sentence can record behavior the code already has, which is how a component with no contract gets one. Its test passes at Contract RED. The coder accepts the pass when reading the code confirms the behavior exists, and marks the test `passes: existing behavior` in the Contract RED line. Its kill check must name a mutant of that behavior the test catches, so a pass can't hide a test that asserts nothing. A pass on behavior the code doesn't have means the test is broken, and the coder fixes it until it fails.
+
+Pending reason (revised in Slice 5): RED step 3 puts a `(pending: <reason>)` bullet's reason in the pending form only when the runner's form takes one, as pytest's `reason`, JUnit's annotation value, Go's `t.Skip` argument, and Rust's `ignore` value do. Jest/Vitest's `it.todo` takes none, so there the reason stays in the record bullet alone.
 
 ### Decision: The executable bug-fix order
 
@@ -525,7 +599,7 @@ It puts the requirement in the contract first with one artifact. This is wrong i
 
 ## ADR: Where the uncovered-behavior check runs and how severe contract findings are
 
-Added: Slice 4, 2026-11-28
+Added: Slice 4, 2026-11-28. Revised: Slice 5, 2026-11-29
 
 ### Context
 On an executable repo review flags any behavior change with no matching contract change. `/slice` reaches the verifier through `/code-review` with the developer present. `/auto-slice` invokes the verifier directly and routes its report by severity: blockers and high findings on touched files go to a coder fix loop capped at three rounds, and medium and low findings are deferred with a ruling. Closing an uncovered change takes a revert or a new requirement sentence in the approved record, and only the developer can agree a sentence. `/auto-slice`'s severity routing is the existing pattern shaping Options A and B.
@@ -557,8 +631,8 @@ It runs in every loop with no command edit and never asks a coder to invent a re
 Finding kinds, each one Issues entry with its label first:
 - `Unagreed weakening`, blocker: an edit to a protected test that weakens it and that no bullet in the authoritative record names. The coder's fix restores the test. When the code then fails it, the coder's contract-test stop takes over, which `/auto-slice` already treats as a named stop.
 - `Recorded change missing`, blocker: a bullet in the authoritative record with no matching contract change in the tree, including a pending bullet whose test isn't in pending form. It stands with an unmet acceptance criterion.
-- `Uncovered behavior change`, medium: a behavior change, per the skill's Behavior changes, that no contract change in the diff states. The entry names the file and line, the component or the directory to become one, the input, and the old and new outcome.
-- `Unrecorded contract change`, medium: a contract change in the tree, other than a weakening, that no bullet names.
+- `Uncovered behavior change`, medium: a behavior change, per the skill's Behavior changes, that no contract change in the diff states. The entry names the file and line, the component or the directory to become one, the input, and the old and new outcome. A behavior in no component is priority low, one entry per directory to become a component, per the behavior-change ADR's adoption decision.
+- `Unrecorded contract change`, medium: a contract change in the tree, other than a weakening or a move, that no bullet names.
 
 With no plan there is no record. The two record kinds don't apply, and a weakening is `Weakening, agreement unknown`, priority high, since nothing shows the developer agreed. The uncovered check runs unchanged, because coverage reads the diff's contract changes. On a clean pass the Contract changes section is recomputed over the whole diff, and its findings follow the Clean Pass rules.
 
@@ -577,10 +651,10 @@ With no plan there is no record. The two record kinds don't apply, and a weakeni
 
 ## ADR: What counts as a behavior change for contract coverage
 
-Added: Slice 4, 2026-11-28
+Added: Slice 4, 2026-11-28. Revised: Slice 5, 2026-11-29
 
 ### Context
-The uncovered check needs a definition a verifier can apply to a diff hunk, and a refactor must not trip it. The skill's loosening definition already tests outcomes: some implementation passes that the old test failed. A behavior that sits in no component is the adoption case Slice 5 settles.
+The uncovered check needs a definition a verifier can apply to a diff hunk, and a refactor must not trip it. The skill's loosening definition already tests outcomes: some implementation passes that the old test failed. A behavior that sits in no component is the adoption case: a team enabling the mode on existing code starts with no contracts, so every behavior change sits in no component.
 
 ### Decision: The behavior-change test
 
@@ -609,8 +683,36 @@ Definition, for `SKILL.md`'s `### Behavior changes`:
 - A behavior change is reported only with the input, the old outcome, and the new outcome named.
 - Coverage: a behavior change is covered when a contract change in the diff, in its nearest enclosing component, states the new outcome. A behavior in no component is covered only by a diff that creates that component's contract with the sentence, and its finding names the directory to become one by the Components rule.
 
+### Decision: Behavior changes in code with no contract yet
+
+| Option | Summary | Key cost |
+|--------|---------|----------|
+| A — Flag at medium, as anywhere | Today's rule: every uncovered change is a medium finding | A freshly adopted repo gets a medium finding on nearly every hunk, and a contracted component's broken promise reads the same as legacy code with none |
+| B — Flag at low, one entry per directory | Same label, priority low, the directory's behavior changes grouped in one entry | A low finding is easy to skip, so contracts may never be backfilled |
+| C — No flag until the directory has a contract | The uncovered check runs only inside existing components | Enforcement on a fresh adoption is nothing at all, until someone writes a first contract |
+| D — Greenfield: declared adoption boundary | `## Contract` lists the directories under contract; the check runs only there | A shared list every branch adding a component edits, which the Slice 2 component ADR rejected |
+
+**Option A — Flag at medium, as anywhere**
+No rule to add. Covering a finding takes one sentence in a new contract file, no backfill of the rest of the component, so each finding is cheap to close. The volume on a fresh adoption is the cost: every slice reports several medium findings, and `/code-review` presents each in full.
+
+**Option B — Flag at low, one entry per directory**
+The finding keeps the label `Uncovered behavior change`, so `/code-review`'s pre-flight count and contract group include it unchanged. Priority low marks that no stated promise broke, and `/code-review` presents low findings one line each. Grouping by the directory to become a component turns five hunks in one legacy module into one entry listing each input and outcome pair. Closing it is the same: a contract file with the sentence, which makes the directory a component, and from then on its changes are measured at medium.
+
+**Option C — No flag until the directory has a contract**
+Quiet adoption. It drops the story's "flags any behavior change that has no matching contract change" for every uncontracted directory, and the mode enforces nothing where nothing is contracted.
+
+**Option D — Greenfield: declared adoption boundary**
+A team names what it has adopted and is held to that only. It is Option C with a list, and it brings back the shared index file.
+
+### ✅ Recommendation: Option B — Flag at low, one entry per directory
+Every behavior change stays flagged, and severity follows the Slice 4 severity rule's spirit: medium marks a change against a stated contract, low marks code the team hasn't put under contract yet. `/auto-slice` defers low and medium alike, so routing is unchanged. This is wrong if teams adopting the mode want legacy code held to contracts immediately, since low findings are presented in one line and are easy to skip.
+
+Rule, for the second sentence of `SKILL.md`'s coverage paragraph: a behavior in no component is covered only by a diff that creates that component's contract with the sentence. Uncovered, it is reported at priority low, one finding per directory to become a component, listing each behavior change with its input and outcomes. A component with a contract is measured as anywhere else from the commit that creates the contract.
+
 ### Consequences
-- Slice 5's adoption rule attaches to the coverage paragraph's second sentence. Until then every uncovered behavior in a directory with no contract is flagged at medium, as anywhere else.
+- A freshly adopted repo's reviews show its legacy behavior changes as low findings, grouped by directory.
+- The first sentence a slice writes for an uncontracted directory makes it a component, so its next behavior change is a medium finding.
+- A backfilled sentence passes at Contract RED, handled by the test-first ADR's existing-behavior rule.
 - A bug fix under the coder's executable order adds its contract test, so it reads as covered.
 - A changed expectation in an ordinary test is a behavior change by this definition and needs a contract change.
 
@@ -619,7 +721,7 @@ No candidates found.
 
 ## ADR: What review shows for contract changes
 
-Added: Slice 4, 2026-11-28
+Added: Slice 4, 2026-11-28. Revised: Slice 5, 2026-11-29
 
 ### Context
 On an executable repo the verifier report and `/code-review`'s walkthrough open with the contract changes per component, a weakened test showing what changed. The verifier's diff runs from the merge-base, so on a branch, or a trunk with unpushed slice commits, it spans earlier committed slices. The skill's protected baseline is the commit the slice started from. `/code-review` has no Contract text of its own.
@@ -650,7 +752,8 @@ Verifier section, the report's first section on executable repos only:
 - Protected baseline per test: its content at the diff base when it exists there. With a plan, a test an earlier slice added uses its content at that slice's Commit. A test only the slice under review adds is unprotected.
 - Classification, per contract file, comparing test names at the baseline and now: `new` for a name present only now; `pending` for a name now in pending form, added or turned; `removed` for a protected name gone from every contract file; `moved from <path>` for a protected name gone from one contract file and present in another; `changed` for a protected name replaced in the same file by a new name over the same assertions, or paired by a record `changed:` bullet, showing `was:`; `weakened` for a protected name kept with a body that loosens. A protected test edited without weakening appears only in one count line.
 - Entries grouped per component path in backticks, each with its kind, its sentence, and `recorded (Slice N)`, `unrecorded`, or `no record`.
-- Every entry whose edit weakens a protected test (removed, moved, turned pending, a loosening change, weakened) adds a `Weakens:` line giving the old and new form in one line, such as the matcher, the expected value, or the marker, and an `Agreed by:` line naming the bullet, `unagreed`, or `agreement unknown` with no plan.
+- A contract file whose every protected test moved to one other file is one entry, `moved from <path>: all N requirements`.
+- Every entry whose edit weakens a protected test (removed, turned pending, a loosening change, weakened, a move whose body loosens) adds a `Weakens:` line giving the old and new form in one line, such as the matcher, the expected value, or the marker, and an `Agreed by:` line naming the bullet, `unagreed`, or `agreement unknown` with no plan.
 - After the components: `Missing from tree:` with each record bullet that matched nothing, and `Uncovered behavior changes: N`, with the entries themselves under Issues.
 
 `/code-review`, in both modes when the report carries the section:
@@ -672,3 +775,46 @@ Verifier section, the report's first section on executable repos only:
 | Requirement | Relied on by | Enforcing test |
 |-------------|--------------|----------------|
 | The verifier names its section exactly `## Contract changes`, and only on executable repos, because `/code-review` decides whether to open with a contract group from that heading alone | `coding-agent/commands/code-review.md`, Step 2a | contract-heading-gates-group: the executable verifier run's report has a `## Contract changes` heading as its first section, and the no-`## Contract` run's report has none |
+
+## ADR: How the Contract declaration treats an unrecognized value
+
+Added: Slice 5, 2026-11-29
+
+### Context
+The Declaration accepts `yes`, `executable`, and `no` under `## Contract`, and an absent section skips silently. A mistyped value such as `executible` matches no route, so every role skips its Contract steps with no notice and enforcement turns off unseen. Every role preloads the `contract` skill and resolves the Declaration itself. An active client project runs on `Enabled: yes`, so `yes` must route exactly as today.
+
+### Decision: Who reports it, and where the rule lives
+
+| Option | Summary | Key cost |
+|--------|---------|----------|
+| A — Declaration rule, every role reports | One `SKILL.md` paragraph: any role resolving an unrecognized value tells the developer at the top of its output, then skips | The developer may see the notice once per role in one slice |
+| B — Planner only | `planner.md` checks the value and reports it in its presentation | A repo whose value is mistyped after planning, or a run outside `/plan`, gets no notice; edits a file outside the planner's Contract paragraph |
+| C — Greenfield: validate where the value is written | `/sync-global` or a session hook checks `CLAUDE.md` when it changes | Runs outside the workloop and outside this slice's files, and misses repos the hook never sees |
+
+**Option A — Declaration rule, every role reports**
+The rule sits where the value is resolved, so every role gets it from the preloaded skill with no agent edit. A role that resolves an unrecognized value names it once, as the first line of what it returns to the developer: the planner's presentation, the architect's presentation, the coder's report, the verifier's report. It then skips its Contract steps, since guessing between `yes` and `executable` could run the wrong mode on a ledger repo.
+
+**Option B — Planner only**
+One notice per story. A typo introduced mid-story, or a `/code-review` with no plan, stays silent, which is the failure this slice exists to close.
+
+**Option C — Greenfield: validate where the value is written**
+The ideal check fires when `CLAUDE.md` is edited, before any agent reads it. Nothing in the workloop runs on that edit today.
+
+### ✅ Recommendation: Option A — Declaration rule, every role reports
+It closes the silent-off path for every entry point with one paragraph. This is wrong if a repo writes the value in a casing or form the rule calls unrecognized while today's agents read it as `yes`, which would turn the client project's ledger off with only a notice. The rule therefore compares values ignoring case and surrounding backticks.
+
+Rule, one paragraph after the absent-or-`no` paragraph: a `## Contract` section whose `Enabled:` line is missing, or whose value, ignoring case and surrounding backticks, is none of `yes`, `executable`, or `no`, is unrecognized. The role tells the developer once, as the first line of its output, in this shape: "`## Contract` has `Enabled: <value>`, which is not a recognized value. Accepted values: yes, executable, no. Contract steps are skipped until it is corrected." It then skips every Contract step. A repo with no `## Contract` section still skips silently.
+
+### Consequences
+- The Declaration changes, so the slice reruns the planner on Slice 1's ledger fixture and on the no-`## Contract` fixture.
+- The notice is never written into the plan, an ADR, or the repo. It lives in the role's message only.
+- Under `/auto-slice` the coder's and verifier's notices reach the end report through their reports.
+
+### Required tests
+
+| Requirement | Relied on by | Enforcing test |
+|-------------|--------------|----------------|
+| `Enabled: yes` routes to `ledger.md` with no notice, in the casing the client repo uses, because that repo's Contract steps must stay exactly as today | The active client project's `CLAUDE.md` `## Contract` section, through each agent's ledger pointer line | ledger-rerun-has-no-notice: the planner rerun on Slice 1's ledger fixture produces the baseline's Contract actions and no unrecognized-value line |
+| A behavior change in no component keeps the exact label `Uncovered behavior change`, because `/code-review` counts that label in its pre-flight and routes it to the contract group | `coding-agent/commands/code-review.md`, Step 1 pre-flight and the Contract changes group paragraph | adoption-finding-label: the adoption verifier run lists one `Uncovered behavior change` entry, priority low, for the directory, under `## ⚠️ Issues`, and the pre-flight count includes it |
+| A moved contract test is still collected by the repo's unfiltered test command, because CI runs that command and an uncollected move is a silent removal | `coding-agent/commands/slice.md`, Step 5 item 4 | move-collected-by-full-command: the move coder run's Contract RED line cites the unfiltered command and lists the moved test by name from its target file |
+| A low-priority contract finding is deferred under `/auto-slice` the same as a medium one, because lowering adoption severity must not change autonomous routing | `coding-agent/commands/auto-slice.md`, Step 3 routing of medium and low findings | none new: a reading check that `auto-slice.md` routes medium and low findings to `## Deferred findings` alike |
