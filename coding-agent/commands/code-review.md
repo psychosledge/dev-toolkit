@@ -81,6 +81,7 @@ After the verifier completes, open the review with story context (if found) and 
 > **Story:** [story name] — [one-line summary] *(omit if no plan.md found)*
 > **Verifier Pre-flight**
 > Quality: X/10 | AC: N/M met | Blockers: [none / list]
+> Contract changes: N | Unagreed weakenings: N | Uncovered behavior changes: N *(only when the verifier report has a `## Contract changes` section)*
 
 If there are blockers, name them here so they're on the human's radar before the walk-through begins.
 
@@ -89,6 +90,11 @@ The verifier's full report — strengths, refactoring suggestions, and test cove
 ## Step 2 — Walk Through the Changes
 
 **a) Group the changed files by concern** — not alphabetically, but by what problem they solve together. Small changes may have only one group.
+
+**Contract changes group.** When the verifier report has a `## Contract changes` section, Contract changes is the first group, in both modes. Contract files join no other group, and contract findings (`Unagreed weakening`, `Weakening, agreement unknown`, `Recorded change missing`, `Uncovered behavior change`, `Unrecorded contract change`) are presented in this group only. Design depth shows the per-component entries as the verifier wrote them, each `Weakens:` line, then each contract finding with its input and outcomes. Full depth adds each changed contract test verbatim, and for a weakening the test at its baseline commit and now, one after the other. Dispositions:
+- **Owner Mode**, an uncovered or unrecorded finding: the Recommendation is one of add the requirement (the developer agrees a sentence, you add the bullet to the record the section's `Record:` line names, then Step 3's coder writes the contract test; with no plan the contract test alone records it), revert the behavior, or skip as no behavior change, with the reason.
+- **Owner Mode**, an unagreed weakening: fix now, restoring the test, unless the developer agrees. Agreement is recorded as a bullet in that record before the edit.
+- **Reviewer Mode**: an unagreed or unknown weakening drafts a `Blocker` comment unless the PR description or commits record the agreement. An uncovered or unrecorded finding drafts a `Suggestion` naming the input and outcomes.
 
 **b) Pick each group's depth before presenting anything.**
 
@@ -102,6 +108,8 @@ The verifier's full report — strengths, refactoring suggestions, and test cove
 If the verifier's quality rating is below 7, recommend full depth for the whole review before presenting the first group, and let the human decide. Design depth is earned by a green verifier floor; it is never a route past a red one.
 
 In the same response as the pre-flight summary, list the depth plan — one line per group: name, depth, and the trigger when full (`event dedupe — full depth: high-priority finding`). Then present the first group.
+
+The Contract changes group is first in the depth plan. When its section has no entries and no findings, it is one line in the depth plan (`Contract changes: none`), and the walk starts at the next group.
 
 **c) For each group — present ONE group per response, then stop and wait.** Open every response with a one-line mode header: `**Reviewing PR #<number>**` (Reviewer Mode) or `**Reviewing local changes**` (Owner Mode). Keep the mode anchored every turn rather than relying on the mode recorded once at the start.
 

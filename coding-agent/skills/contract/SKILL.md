@@ -107,3 +107,11 @@ Weakening a protected test needs the developer's agreement. A bullet in the slic
 - `moved from <path>:` covers deleting the test from that path's contract file when the same test lands in the bullet's component.
 
 An edit beyond what its bullet names needs agreement at a stop. Agreement given at a stop is recorded before the edit is made, by adding the agreed bullet to the authoritative record: the ADR's `### Contract changes` when the reader rule picks it, otherwise the slice entry. An agreed loosening is a `changed:` bullet whose new sentence states what the loosened test enforces.
+
+### Behavior changes
+
+Only source hunks are behavior, including configuration the code reads at runtime. Test files, contract files, docs, and development tooling never are.
+
+A hunk is a behavior change when some caller, using only the component's public surface (its exports, routes, commands, emitted events, stored data), gets a different outcome for the same input: a return value, an error, a side effect, or a Scope property such as a limit, an ordering, a timing budget, or idempotency. Adding or removing surface counts. A hunk for which no such input exists is no behavior change: renames, extractions, formatting, type-only edits, internal restructuring. Neither is a difference an unchanged sentence of the component's contract allows on both sides, such as a faster response within a stated budget. A behavior change is reported only with its input, its old outcome, and its new outcome named.
+
+A behavior change is covered when a contract change in the diff, in its nearest enclosing component, states the new outcome. A behavior in no component is covered only by a diff that creates that component's contract with the sentence, and its finding names the directory to become one by the Components rule.

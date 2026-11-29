@@ -154,6 +154,22 @@ is "used."
 ### 8. Contract Verification
 If the preloaded `contract` skill resolves this repo as `Enabled: yes`, follow the Verifier section of `contract/ledger.md`.
 
+If the preloaded `contract` skill resolves this repo as `Enabled: executable`, fill the report's `## Contract changes` section, using the skill's definitions:
+
+1. **Records**: read the authoritative Contract changes record, by the skill's reader rule, for the slice under review and for each slice whose Commit lies in the diff range. With no plan there is no record.
+2. **Protected baseline**: a contract test's baseline is its content at the diff base when it exists there. With a plan, a test an earlier slice added uses its content at that slice's Commit. A test only the slice under review adds is unprotected.
+3. **Classify** per contract file, comparing test names at the baseline and now, then reading bodies: `new` for a name present only now; `pending` for a name now in pending form, added or turned; `removed` for a protected name gone from every contract file; `moved from <path>` for a protected name gone from one contract file and present in another; `changed` for a protected name replaced in the same file by a new name over the same assertions, or paired by a record `changed:` bullet; `weakened` for a protected name kept with a body that loosens. A protected test edited without weakening is only counted.
+4. **Reconcile** each entry with the records. A tree change matches at most one bullet.
+5. **Behavior changes**: judge each source hunk by the skill's Behavior changes, and check each behavior change's coverage.
+
+Each contract finding is one Issues entry with its label first:
+- `Unagreed weakening`, blocker: an edit that weakens a protected test and that no record bullet names.
+- `Recorded change missing`, blocker: a record bullet with no matching contract change in the tree, including a pending bullet whose test isn't in pending form.
+- `Uncovered behavior change`, priority medium: a behavior change no contract change in the diff covers. Name the file and line, the component or the directory to become one, the input, and the old and new outcome.
+- `Unrecorded contract change`, priority medium: a contract change, other than a weakening, that no bullet names.
+
+With no plan, the two record kinds don't apply, and a weakening is `Weakening, agreement unknown`, priority high. On a clean pass, recompute the section over the whole diff and report its findings per the Clean Pass rules.
+
 ### 9. Kill-Matrix Check
 Run the check on every repo, per the preloaded `kill-matrix` skill: mutation testing on new or changed tests when the repo has tooling configured, the manual kill check otherwise. Check independently of anything the coder reported. Each test that kills no unique mutant goes in the report's Kill-Matrix section as a removal candidate, and only there.
 
@@ -199,6 +215,17 @@ At core tier, a gap that matches a plan-deferred mode from Step 1 is reported un
 
 ```markdown
 # Verification Report: [Slice Name]
+
+## Contract changes
+(`Enabled: executable` repos only, filled per section 8; omit the section on every other repo)
+- Record: [Slice N]: [ADR title / slice entry]   (one line per record read; or: Record: none (no plan))
+- `[component path]`
+  - [new / pending / removed / moved from <path> / changed / weakened]: [sentence] (was: [old sentence], changed only): [recorded (Slice N) / unrecorded / no record]
+    - Weakens: [old form] → [new form]   (only when the edit weakens a protected test: the matcher, expected value, or marker)
+    - Agreed by: [the bullet / unagreed / agreement unknown]   (only with a Weakens line)
+- Protected tests edited without weakening: N
+- Missing from tree: [each record bullet that matched nothing / none]
+- Uncovered behavior changes: N (entries under Issues)
 
 ## AC Verification
 - [criterion]: ✅ met / ❌ not met — [notes]
