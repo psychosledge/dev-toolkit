@@ -77,3 +77,10 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **Baselines:** 2026-11-28, 4 of 4 runs on fixtures with a confirmed required test missing from the diff reported it as a blocker naming the requirement, 3 of them with the requirement outside the slice's AC. Each found the ADR in plan.md and confirmed with a surviving mutant.
 - **Resume when:** a real verifier run approves a slice whose ADR names a required test the diff never wrote, or misses one in a hardening case above.
 - **From:** story review-catches-missing-required-tests, closed with no change at commit eaeaa05.
+
+## Autonomous sync continues after a failed copy
+
+- **File:** coding-agent/commands/auto-slice.md Boundaries, .claude/commands/sync-global.md Step 6
+- **Modes:** a copy fails, or the post-copy diff still shows drift, and the autonomous run continues to the next slice as if synced.
+- **Resume when:** a real autonomous run reports a slice synced while `~/.claude/` still differs from the repo for that slice's files.
+- **From:** story auto-runs-sync-without-per-slice-stop.
