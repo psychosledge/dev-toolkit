@@ -7,7 +7,7 @@ When this story is done, a developer on a repo still using the old Contract list
 
 ## Background
 
-The old list format stays available while one client project finishes, around 2026-12-02. After that, keeping both formats means every agent carries two sets of Contract instructions. A repo still on the old setting must never be switched to the new rules silently, because its file doesn't match them.
+The old list format stays available while one client project finishes, around 2026-12-04. After that, keeping both formats means every agent carries two sets of Contract instructions. A repo still on the old setting must never be switched to the new rules silently, because its file doesn't match them.
 
 ## What needs to happen
 
