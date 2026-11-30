@@ -42,7 +42,7 @@ Light lane steps:
 
 1. **Story:** the approved `story.md`.
 2. **Baseline test run** (test slot).
-3. **Design**, when `story.md` names two or more ways to make the change or an open question about it, or the session finds two ways to write the edit that make agents behave differently: invoke the architect subagent with `story.md` and the baseline transcript, and wait for the human's approval of its design.
+3. **Design**, when `story.md` names two or more ways to make the change or an open question about it, or the session finds two ways to write the edit that make agents behave differently: the session presents the design itself. For each choice, it names the ways, recommends one, and gives a one-sentence reason. It waits for the human's approval before step 4. The approved design lives in the conversation and is written to no file.
 4. **Edit.**
 5. **Verification test run** (test slot).
 6. **Review:** run `/code-review` with the story's directory and the `Acceptance criteria` bullets from `story.md` as its argument.
