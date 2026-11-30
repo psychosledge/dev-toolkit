@@ -187,7 +187,35 @@ Also report the count of identical files skipped.
 
 ---
 
+## Autonomous run path
+
+This path applies only when `/auto-slice` Step 4 or `/auto-story` Resuming runs this command for an autonomous run and passes the run's own commits.
+
+Run Steps 1 through 4 as usual, with one change to Step 1: diff every file in each skill's directory on both sides, and treat each differing file as its own file below. Then decide each non-identical file's eligibility.
+
+**Own commits:** the commit hashes the caller passes.
+
+**Eligible file:** a non-identical file is eligible when all of these hold:
+
+1. It is Claude config: `CLAUDE.md`, an agent, a command, or a skill file. Dotfiles and `statusline.sh` are never eligible.
+2. The repo's working-tree file equals its HEAD version. A failure here is uncommitted drift.
+3. The global copy equals the repo's version of that file at the parent of some own commit C that touched it. Absent counts as a version, so a file the run created meets this condition.
+4. Every commit touching that file from C through HEAD is an own commit.
+5. Its Step 4 Recommendation is "Copy repo → global". A Negative rating alone never makes a file ineligible.
+
+A file an own commit deleted that the global copy still has is ineligible.
+
+**Copy or stop.** When every non-identical file is eligible, skip Step 5 and run Step 6 for all of them, then report the summary. Otherwise copy nothing, the eligible files included, and report a stop.
+
+**Stop output:** each ineligible file with its Step 2 classification, the condition it failed, and its diff, then the eligible files left uncopied.
+
+**Summary:** each file copied, with its workloop-impact and genericity ratings. Mark each Negative rating with ⚠️.
+
+---
+
 ## Step 5: Human Approval Gate
+
+This step applies on every path except the Autonomous run path.
 
 **Coupled files sync as one batch, not independently.** If the cross-reference hygiene check (Step 3a, Test 4) found files that reference each other's state or lifecycle, don't present them as independently approvable rows — approving one and not the others can land the synced side in a worse, inconsistent state than either side started in (e.g. one file already treating a skill as retired while another still describes it as pending). Call this out explicitly above the summary table and recommend resolving the whole coupled set together.
 

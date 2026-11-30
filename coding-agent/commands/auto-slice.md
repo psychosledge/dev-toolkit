@@ -22,6 +22,7 @@ $ARGUMENTS
 - A plan defect where every path forward is a guess
 - The fix-loop cap reached with blockers still open
 - A coder final message opening with `## Stopped: contract test`, under the `contract` skill's executable mode. No ruling stands in for the developer's agreement. Present the coder's report as written. On agreement, record it per the skill's Protected contract tests, and resume only when the human says so.
+- A post-commit command's autonomous-run path reports a stop. Present its stop output as written.
 
 **Rulings.** Every decision that `/slice` would have asked the human gets recorded, at the moment it's made, under a `## Rulings` heading in `docs/stories/<slug>/plan.md` (create the heading on first use):
 
@@ -61,6 +62,8 @@ Invoke the **verifier** (Owner Mode). Act on its report without pausing:
 
 When the verifier reports no blockers, commit with a clear message. A commit is local and reversible; it needs no mid-run approval. Then run `/slice` Step 4 unchanged: update the slice's Status, Commit, and AC checkboxes in `plan.md`, plus the tracker row when a `tracking-config` memory exists.
 
+**Post-commit command.** When an AC names a command to run after the commit, such as a sync, and that command defines an autonomous-run path, run that path, which skips the command's human approval gate, passing it every hash in the plan's `**Commit:**` fields, all slices included. The order is: commit, then the `/slice` Step 4 plan update with that AC left unticked, then the command's autonomous-run path, then tick that AC. A stop it reports is a named stop, and the AC stays unticked.
+
 **Step 5 — End report**
 
 Present, in order:
@@ -69,6 +72,7 @@ Present, in order:
 2. Verification evidence: verifier quality score, AC met N/M, and the test command with its final output line.
 3. **Rulings**, exhaustive, in the order made.
 4. **Deferred findings** recorded this run.
-5. What's next: the next slice by name, or, when this was the plan's final slice, the walkthrough checklist. Walkthrough confirmation and release/PR prep stay with the human, following `/slice` Step 5.
+5. The post-commit command's autonomous-run summary, when Step 4 ran one.
+6. What's next: the next slice by name, or, when this was the plan's final slice, the walkthrough checklist. Walkthrough confirmation and release/PR prep stay with the human, following `/slice` Step 5.
 
 The per-group walk-through `/code-review` provides in gated mode is deferred here. Offer it: "Want the full walk-through? Run `/code-review` against this branch."
