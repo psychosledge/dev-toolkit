@@ -112,3 +112,10 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **Modes:** concurrent subagents in one job write scripts to the shared scratch directory at fixed names, and one run overwrites or runs another's script, testing the wrong working copy.
 - **Resume when:** a real run's script is overwritten by, or runs, another concurrent run's script.
 - **From:** story mutation-checks-never-borrow-run-files, Slice 1 at commit a3373a1.
+
+## Light lane limited to dev-toolkit
+
+- **File:** repo `CLAUDE.md`, light lane; coding-agent/commands/plan.md
+- **Modes:** a single-slice story in another repo runs the full planner and builder check, whose questions the repo's own tests and conventions already answer.
+- **Resume when:** a client-repo single-slice story shows the same planner and builder-check overhead, with no migration, dependency, or cross-repo change.
+- **From:** story guidance-edits-take-a-light-lane.
