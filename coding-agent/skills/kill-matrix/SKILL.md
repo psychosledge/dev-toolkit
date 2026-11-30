@@ -13,7 +13,7 @@ Every new or changed test should prove it catches something no other test catche
 
 When applying mutations by hand, follow these steps:
 
-1. Before the first mutation, run `git hash-object <file>...` without `-w` on every file you will mutate, and run `git status --porcelain`. Keep both outputs.
+1. Before the first mutation, run `git hash-object <file>...` without `-w` on every file you will mutate, and run `git status --porcelain --untracked-files=all`. Keep both outputs.
 2. Apply each mutation with one Edit call, and restore it with the inverse Edit: the same file, with the old and new text swapped. The original text in your own Edit call is the restore source. A mutation one Edit cannot express is several Edits, restored by their inverses in reverse order.
 3. Make sure each mutant is what actually runs: clear build or bytecode caches between mutations (for Python, delete `__pycache__` or set `PYTHONPYCACHEPREFIX` to a temporary directory), and confirm the original code passes again after restoring it.
 4. After the last restore, run both commands from step 1 again and compare each output with the recorded one.

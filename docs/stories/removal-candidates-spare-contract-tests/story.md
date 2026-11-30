@@ -21,7 +21,7 @@ Some contract tests describe behavior the code already had, and they can duplica
 - Applies under the executable Contract (`Enabled: executable`). A `new:` contract test the coder marks `passes: existing behavior` is the trigger case. See the `contract` skill's Protected contract tests.
 - Consumer: `/code-review`'s Kill-Matrix removal candidates consolidation, which works from the verifier's report.
 - The ordinary duplicate is usually outside the diff. Today the check looks only at new and changed tests, so naming an older test widens what it reports on.
-- Source: the Related note in `docs/stories/mutation-checks-never-borrow-run-files/story.md`. No other run log is on hand.
+- Source: the Related note in `docs/stories/mutation-checks-never-borrow-run-files/story.md` at commit 188dacf. No other run log is on hand.
 
 ## Acceptance criteria
 

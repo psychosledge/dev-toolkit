@@ -99,9 +99,16 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **Resume when:** a real run hands off, or commits, a working copy still holding a mutant from a manual kill check.
 - **From:** story mutation-checks-never-borrow-run-files, plan at commit a727d63.
 
-## Coder Differs line unrouted under autonomous runs
+## Working copy Differs line unrouted
 
-- **File:** coding-agent/commands/auto-slice.md, Step 3
-- **Modes:** a coder's `### Kill Check` reports `Working copy: Differs`, and the autonomous loop records it nowhere and does not stop. Only a mutant the new tests don't kill survives the verifier's suite run, so the leftover reaches the commit unless the diff review notices it.
-- **Resume when:** a real autonomous run commits a working copy the coder's Kill Check reported as differing.
-- **From:** story mutation-checks-never-borrow-run-files, Slice 1 design gate.
+- **File:** coding-agent/commands/auto-slice.md, Step 3; coding-agent/commands/code-review.md, Step 2e consolidation
+- **Modes:** a `Working copy:` line reporting a difference reaches no one. `/auto-slice` reads only removal candidates and `uncaught:` lines from the coder's `### Kill Check`, and `/code-review` pulls only removal candidates from the verifier's `## Kill-Matrix`. Only a mutant no test kills passes the post-restore test run, so the leftover reaches the commit unless the diff review notices it.
+- **Resume when:** a real run commits a working copy that a coder's Kill Check or a verifier's Kill-Matrix reported as differing.
+- **From:** story mutation-checks-never-borrow-run-files, Slice 1 at commit a3373a1.
+
+## Scratch scripts collide across concurrent runs
+
+- **File:** coding-agent/CLAUDE.md, Worktree-Isolated Sessions
+- **Modes:** concurrent subagents in one job write scripts to the shared scratch directory at fixed names, and one run overwrites or runs another's script, testing the wrong working copy.
+- **Resume when:** a real run's script is overwritten by, or runs, another concurrent run's script.
+- **From:** story mutation-checks-never-borrow-run-files, Slice 1 at commit a3373a1.

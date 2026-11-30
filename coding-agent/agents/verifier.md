@@ -228,7 +228,7 @@ At core tier, a gap that matches a plan-deferred mode from Step 1 is reported un
 
 ## Kill-Matrix
 - [tooling used / manual check]
-- Working copy: [holds only the intended changes, matching its state before the check, per `git hash-object <files>` and `git status --porcelain` run after the last restore / differs from its state before the check: <each file> / no file mutated by hand]   (values per the kill-matrix skill)
+- Working copy: [holds only the intended changes, matching its state before the check, per `git hash-object <files>` and `git status --porcelain --untracked-files=all` run after the last restore / differs from its state before the check: <each file> / no file mutated by hand]   (values per the kill-matrix skill)
 - [test identifier] — [mutation checked] — no unique kill
 (or: No new or changed tests; no removal candidates.)
 (Each redundant or overlapping test appears in this report once, on its line here.)
