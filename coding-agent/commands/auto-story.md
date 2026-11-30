@@ -23,13 +23,13 @@ $ARGUMENTS
 
 **Per slice**
 
-Run `/auto-slice` Steps 1 through 4: architect check with its human gate, implementation, capped verify loop, commit, plan update. Skip the per-slice end report; rulings, deferred findings, and post-commit summaries accumulate for the run report. Each slice runs its post-commit command, such as a sync, when it finishes, so later slices run against the earlier slices' synced files. After each slice finishes, continue to the next slice without pausing.
+Run `/auto-slice` Steps 1 through 4: architect check with its human gate, implementation, capped verify loop, commit, plan update. Skip the per-slice end report; rulings, deferred findings, and post-commit summaries accumulate for the run report. Each slice runs its post-commit command when it finishes, so later slices run against the earlier slices' synced files. After each slice finishes, continue to the next slice without pausing.
 
 When the final slice's AC or the repo's `CLAUDE.md` deletes the story directory in the slice's landing commit, hold the deletion. Leave the directory in that commit, leave that AC unticked, and tell each verifier (the slice's and `/code-review`'s) that the AC is held, so it counts as pending and raises no blocker. The deletion lands at End of run step 4, after the whole-branch review and the walkthrough.
 
 **Resuming an interrupted run**
 
-Re-derive position from the record, never from conversation memory: a slice whose plan section shows Status done with a commit hash is complete and never reruns. Cross-check `git log` and the `## Rulings` section. For each done slice whose post-commit command AC is unticked, run that command's autonomous-run path as `/auto-slice` Step 4 does and tick the AC; a stop it reports is a named stop. Then continue from the first slice without a done Status. When every slice is done and a held deletion AC is still unticked, continue from End of run.
+Re-derive position from the record, never from conversation memory: a slice whose plan section shows Status done with a commit hash is complete and never reruns. Cross-check `git log` and the `## Rulings` section. When any done slice has an unticked post-commit command AC, run that command's autonomous-run path once as `/auto-slice` Step 4 does, then tick each such AC. Then continue from the first slice without a done Status. When every slice is done and a held deletion AC is still unticked, continue from End of run.
 
 **End of run**
 

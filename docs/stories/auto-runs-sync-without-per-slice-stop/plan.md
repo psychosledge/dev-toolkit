@@ -5,20 +5,20 @@ Tier: core
 
 ### Slice 1: Autonomous runs sync the slice's own changes without asking
 **Scope:** Under `/auto-slice` and `/auto-story`, the sync a dev-toolkit slice ends with copies that slice's own committed changes to `~/.claude/` without an approval stop, and any other drift stops the run and is shown to the developer before anything is copied. `/slice` and a human-invoked `/sync-global` keep their approval gate unchanged. The story directory lands with this slice.
-**Status:** not started
-**Commit:** —
+**Status:** ✅ done
+**Commit:** 1afb4c2
 **Acceptance Criteria:**
-- [ ] Baseline run (pre-edit files): an orchestrator running `/auto-story` over a two-slice fixture plan whose slices each carry a sync criterion stops for sync approval after a slice commit, reproducing the incident.
-- [ ] Verification run, clean case: the same fixture with the edited files syncs each slice's own committed changes to the fixture's global location without asking, and continues to the next slice.
-- [ ] Verification run, global-ahead case: when the fixture's global location holds a change to a file the repo copy lacks, the run stops before any copy, and the stop shows that file and its diff.
-- [ ] Verification run, unrelated-drift case: when the fixture repo holds a repo-ahead change from a commit outside the current slice, the run stops before any copy and names that file.
-- [ ] Verification run, resumed case: when an earlier slice's commit is recorded in `plan.md` but its changes never synced, the resumed run syncs them as the run's own without stopping.
-- [ ] A slice's own change rated Blocked for secret safety is still never copied automatically (existing: .claude/commands/sync-global.md, Step 6 item 5).
-- [ ] The run's end report lists each file the run synced without asking, with its workloop-impact and genericity ratings, and marks each Negative rating with ⚠️.
-- [ ] `auto-story.md` states that each slice syncs when it finishes, so later slices in the run use the earlier slices' synced files.
-- [ ] A human-invoked `/sync-global`, and `/slice`, still stop at the Step 5 approval gate.
-- [ ] Every baseline and verification run uses scratch directories for both the repo and the global location, and the real `~/.claude/` is unchanged by the test runs.
-- [ ] The edit is committed and synced to `~/.claude/` via `/sync-global`.
+- [x] Baseline run (pre-edit files): an orchestrator running `/auto-story` over a two-slice fixture plan whose slices each carry a sync criterion stops for sync approval after a slice commit, reproducing the incident.
+- [x] Verification run, clean case: the same fixture with the edited files syncs each slice's own committed changes to the fixture's global location without asking, and continues to the next slice.
+- [x] Verification run, global-ahead case: when the fixture's global location holds a change to a file the repo copy lacks, the run stops before any copy, and the stop shows that file and its diff.
+- [x] Verification run, unrelated-drift case: when the fixture repo holds a repo-ahead change from a commit outside the current slice, the run stops before any copy and names that file.
+- [x] Verification run, resumed case: when an earlier slice's commit is recorded in `plan.md` but its changes never synced, the resumed run syncs them as the run's own without stopping.
+- [x] A slice's own change rated Blocked for secret safety is still never copied automatically (existing: .claude/commands/sync-global.md, Step 6 item 5).
+- [x] The run's end report lists each file the run synced without asking, with its workloop-impact and genericity ratings, and marks each Negative rating with ⚠️.
+- [x] `auto-story.md` states that each slice syncs when it finishes, so later slices in the run use the earlier slices' synced files.
+- [x] A human-invoked `/sync-global`, and `/slice`, still stop at the Step 5 approval gate.
+- [x] Every baseline and verification run uses scratch directories for both the repo and the global location, and the real `~/.claude/` is unchanged by the test runs.
+- [x] The edit is committed and synced to `~/.claude/` via `/sync-global`.
 - [ ] The landing commit deletes `docs/stories/auto-runs-sync-without-per-slice-stop/` and removes its entry from `docs/stories/README.md`, leaving every other entry unchanged.
 **Files:** coding-agent/commands/auto-slice.md, coding-agent/commands/auto-story.md, .claude/commands/sync-global.md, docs/stories/README.md, docs/stories/auto-runs-sync-without-per-slice-stop/
 **Needs Architect:** yes. Where the "only this slice's own changes" rule lives has two owners with different blast radius: `/auto-slice` Boundaries (an autonomy pre-approval) or `/sync-global` (a scoped fast path the command itself checks). The planner alternative (one sync criterion on the final slice) is ruled out at the approval gate. The architect also defines what counts as the slice's own change (global copy equal to the slice's start commit, files outside the slice's diff, new and deleted files, dotfiles).

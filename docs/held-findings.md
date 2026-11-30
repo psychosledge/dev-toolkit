@@ -83,4 +83,11 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **File:** coding-agent/commands/auto-slice.md Boundaries, .claude/commands/sync-global.md Step 6
 - **Modes:** a copy fails, or the post-copy diff still shows drift, and the autonomous run continues to the next slice as if synced.
 - **Resume when:** a real autonomous run reports a slice synced while `~/.claude/` still differs from the repo for that slice's files.
-- **From:** story auto-runs-sync-without-per-slice-stop.
+- **From:** story auto-runs-sync-without-per-slice-stop, plan at commit 4a3d2f0.
+
+## Autonomous runs leave plan.md commit timing unstated
+
+- **File:** coding-agent/commands/auto-story.md Per slice and End of run, coding-agent/commands/auto-slice.md Step 4
+- **Modes:** an autonomous run leaves `plan.md` Status, Commit, and AC updates uncommitted, or commits them separately, with no rule saying which. Outside the held deletion, nothing names when those updates get committed.
+- **Resume when:** a real run's uncommitted `plan.md` updates are lost, or block a later step such as a clean-tree check.
+- **From:** story auto-runs-sync-without-per-slice-stop, plan at commit 4a3d2f0.

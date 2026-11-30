@@ -60,9 +60,9 @@ Invoke the **verifier** (Owner Mode). Act on its report without pausing:
 
 **Step 4 — Commit and plan update**
 
-When the verifier reports no blockers, commit with a clear message. A commit is local and reversible; it needs no mid-run approval. Then run `/slice` Step 4 unchanged: update the slice's Status, Commit, and AC checkboxes in `plan.md`, plus the tracker row when a `tracking-config` memory exists.
+When the verifier reports no blockers, commit with a clear message. A commit is local and reversible; it needs no mid-run approval. Then run `/slice` Step 4: update the slice's Status, Commit, and AC checkboxes in `plan.md`, plus the tracker row when a `tracking-config` memory exists.
 
-**Post-commit command.** When an AC names a command to run after the commit, such as a sync, and that command defines an autonomous-run path, run that path, which skips the command's human approval gate, passing it every hash in the plan's `**Commit:**` fields, all slices included. The order is: commit, then the `/slice` Step 4 plan update with that AC left unticked, then the command's autonomous-run path, then tick that AC. A stop it reports is a named stop, and the AC stays unticked.
+**Post-commit command.** When an AC names a command to run after the commit, such as a sync, and that command defines an autonomous-run path, run that path. Pass it every hash in the plan's `**Commit:**` fields, all slices included. The order is: commit, then the `/slice` Step 4 plan update with that AC left unticked, then the command's autonomous-run path, then tick that AC. A stop leaves that AC unticked.
 
 **Step 5 — End report**
 
