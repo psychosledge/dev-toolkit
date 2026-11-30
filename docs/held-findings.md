@@ -133,3 +133,10 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **Modes:** `/story` step 8 offers "Run /plan" for a light-lane story, because the check is keyed to "when work starts" and the closing offer comes before it.
 - **Resume when:** a real `/story` run in this repo ends with a `/plan` offer for a story that takes the light lane.
 - **From:** story guidance-edits-take-a-light-lane, verifier review.
+
+## Gated final slice updates a deleted plan
+
+- **File:** coding-agent/commands/slice.md, Step 4 (Plan update) and Step 5 item 1
+- **Modes:** in a repo that deletes story folders, `/code-review` Step 4 deletes `docs/stories/<slug>/` on a gated final slice, then `/slice` Step 4 updates a plan.md that no longer exists and Step 5 reads the walkthrough checklist from it. The final Status never reaches history.
+- **Resume when:** a real gated `/slice` final slice in a deleting repo leaves Status not started in the last committed plan.md, or stalls on the missing file.
+- **From:** story story-records-survive-cleanup, verifier review.

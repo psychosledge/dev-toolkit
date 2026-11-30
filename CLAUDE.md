@@ -25,7 +25,7 @@ Never treat these as the same file or apply one in place of the other.
 - Behavior-shaping edits to files under `coding-agent/` or `.claude/`, or to this `CLAUDE.md`, follow the `skill-testing` skill before commit: one baseline subagent run before the edit, one verification run after. Mechanical and reference-only edits ship without a test.
 - `.claude/` holds this repo's own tooling (`/sync-global`, `skill-testing`). It is never synced to `~/.claude/`.
 - `reference/` holds vendored third-party material for study, with provenance in `reference/README.md`. It is never synced to `~/.claude/`, and its scripts are never executed.
-- `docs/stories/<slug>/` is tracked while the story is in flight. Delete the directory in the commit that lands its last slice. Under `/auto-story`, the deletion lands after the whole-branch review.
+- `docs/stories/<slug>/` is tracked while the story is in flight. Delete the directory in the commit that lands its last slice. Under `/auto-slice`, the deletion lands in its own commit after the slice's landing commit. Under `/auto-story`, it lands after the whole-branch review.
 - `docs/stories/README.md` lists the in-flight stories in order. Remove a story's entry when its directory is deleted, and delete the README with the last one.
 
 ## Light lane
@@ -45,7 +45,7 @@ Light lane steps:
 3. **Design**, when `story.md` names two or more ways to make the change or an open question about it, or the session finds two ways to write the edit that make agents behave differently: invoke the architect subagent with `story.md` and the baseline transcript, and wait for the human's approval of its design.
 4. **Edit.**
 5. **Verification test run** (test slot).
-6. **Review:** run `/code-review` with the `Acceptance criteria` bullets from `story.md` as its argument.
+6. **Review:** run `/code-review` with the story's directory and the `Acceptance criteria` bullets from `story.md` as its argument.
 7. **Commit:** `/code-review` commits on approval. That commit also deletes `docs/stories/<slug>/` and removes the story's line from `docs/stories/README.md`.
 8. **Sync:** run `/sync-global` when the commit changed a file under `coding-agent/`.
 

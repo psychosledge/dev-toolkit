@@ -1,7 +1,7 @@
 ---
 name: code-review
 description: Verify correctness, walk through changes with the human, handle fixes, and commit. Runs the verifier automatically — AC check if criteria are available, quality assessment always. Owner Mode walks at design depth by default, escalating to the full line-level walkthrough on verifier evidence or request.
-argument-hint: "[PR URL or #number for reviewer mode | acceptance criteria or base ref for owner mode (optional)]"
+argument-hint: "[PR URL or #number for reviewer mode | acceptance criteria, story directory, or base ref for owner mode (optional)]"
 ---
 
 Walk through the current code changes with the human before committing.
@@ -55,7 +55,7 @@ Confirm the branch name and that the checkout succeeded before proceeding.
 
 Check for a `CLAUDE.md` at the project root. Read it and apply project-specific context — architecture patterns, code style, domain language — so your explanations are grounded in what this project expects.
 
-Check for a story plan at `docs/stories/*/plan.md`. If found, note the story name and its one-line summary — you'll surface it at the top of the review so the human has product context before the technical walk-through begins.
+When `$ARGUMENTS` names a story directory, that directory is this story's `docs/stories/<slug>/`. Check for a story plan at `plan.md` in the named directory, or at `docs/stories/*/plan.md` when none is named. If found, note the story name and its one-line summary — you'll surface it at the top of the review so the human has product context before the technical walk-through begins.
 
 Invoke the `branching-model` skill and resolve the diff base by its rules — the nearest known ancestor among the repo's declared diff base and any release-pipeline branches, not a hardcoded `main`. State the result on one line before using it: `Diff base: <branch> (<source>)`, where the source is the repo's `CLAUDE.md`, the `workloop.integrationBranch` override, or the remote default. **Before using it, check whether HEAD itself is one of those declared branches** (trunk, integration branch, or any pipeline branch) rather than a feature branch cut from one — if so, this is likely a promotion or release audit, not a feature review. Say so and ask how to proceed instead of walking what could be a large, multi-PR diff as if it were one slice. When the repo declares `Feature branches: no` and HEAD is the trunk, the check does not apply: the review covers the unpushed commits, per the skill's "HEAD on a pipeline branch itself" section, and the fetch and merge-base diff below compute exactly that range.
 
@@ -222,7 +222,7 @@ If **no**: proceed to Step 3b.
 Before committing, settle where every deferred finding from this review goes.
 
 1. **Collect deferred findings.** Gather every finding from Step 2 (and any surfaced during the Fix Loop) whose final disposition is `defer` — recommended defer and left unfixed, or explicitly deferred by the human. Also include any comment-audit `Keep` verdict that, after pushback investigation (Step 2b), resolved to identified tech debt rather than removal or correction. Skip anything disposed as `fix now` (already handled above) or `skip` (not real debt, no record needed).
-2. **Record each one in the story.** Append it to this story's `docs/stories/<slug>/plan.md` under a `## Deferred findings` heading (create the heading if this is the first entry), with file and lines, a one-line issue, and why it's deferred: the concrete reason it's unsafe or disproportionate to fix now (blast radius wider than this slice, a design decision needing its own discussion, or a file outside this diff), never "not part of this ticket".
+2. **Record each one in the story.** Append it to this story's `docs/stories/<slug>/plan.md` under a `## Deferred findings` heading (on the first entry, create the heading, and `plan.md` too when the story has none), with file and lines, a one-line issue, and why it's deferred: the concrete reason it's unsafe or disproportionate to fix now (blast radius wider than this slice, a design decision needing its own discussion, or a file outside this diff), never "not part of this ticket".
 3. **Run the disposition pass.** With a `tracking-config` or `debt-tracking-config` memory configuring a source, match the deferred findings against the backlog or board per the `tracking` skill's `## Deferred-finding dispositions` section: one batch pass per configured source, every match and non-match presented with that section's three dispositions, drafts approved before any shared item changes, and each confirmed outcome recorded beside the finding's entry under `## Deferred findings` in that section's annotation syntax. With no configured source, ask where each finding goes: a debt file in the repo, a new ticket (created through a tracker connector only on the human's go-ahead, otherwise presented as a paste-ready title and description), or nowhere beyond the plan. Never write to a destination the human didn't choose.
 4. **Resolved items.** If a fix made during this review resolves something already recorded in the backlog or a debt file, point it out and ask whether to remove or close it.
 
@@ -248,7 +248,7 @@ Once the human is satisfied, ask for explicit commit approval:
 
 > "Approve to commit?"
 
-Commit on approval with a clear commit message describing the change.
+Commit on approval with a clear commit message describing the change. When the acceptance criteria or the repo's `CLAUDE.md` delete `docs/stories/<slug>/` in this commit, first commit that directory's uncommitted changes on their own, then make the approved commit that deletes it. Skip the first commit when `git status --porcelain docs/stories/<slug>/` prints nothing. The approval covers both commits; name both hashes. A deletion the invoking command holds is not made here.
 
 **Log it, if this project keeps an activity log.** If a `tracking-config` project memory exists with `Activity log: enabled`, append one activity-log entry (see the `activity-log` skill for format/location) per repo touched (domain inferred from the changed files, asking only if genuinely ambiguous), describing what was committed in one line, referencing the story's `plan.md` if one was found earlier, and noting the review depth: `design`, `design, N escalated: <trigger>`, or `full`.
 

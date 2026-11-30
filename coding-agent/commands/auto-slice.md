@@ -13,7 +13,7 @@ $ARGUMENTS
 
 ## Boundaries
 
-**Named stops.** These end the autonomous run immediately. Present the current state and every ruling so far, then wait for the human:
+**Named stops.** These end the autonomous run immediately. Present the current state, including any deletion Step 3 held, and every ruling so far, then wait for the human:
 
 - Any destructive or irreversible operation (deleting user data, rewriting git history, dropping a table)
 - Any effect that leaves the repo: `git push` (forbidden in every mode, per the global CLAUDE.md), publishing a package, creating tickets, posting comments, calling an external service with side effects
@@ -49,6 +49,8 @@ Same as `/slice` Step 2: invoke the **coder** (or a **general-purpose** subagent
 
 **Step 3 — Verify with a capped fix loop**
 
+When this slice's AC or the repo's `CLAUDE.md` deletes the story directory in the slice's landing commit, hold the deletion. Leave the directory in that commit, leave that AC unticked, and tell the verifier that the AC is held, so it counts as pending and raises no blocker. Step 5 lands the deletion, or End of run step 4 under `/auto-story`.
+
 Invoke the **verifier** (Owner Mode). Act on its report without pausing:
 
 - **Blockers** (unmet AC, failing suite): send each back through the coder with scoped instructions, then re-invoke the verifier focused on the changed files. This loop runs at most 3 rounds. Blockers still open at the cap are a named stop.
@@ -65,6 +67,8 @@ When the verifier reports no blockers, commit with a clear message. A commit is 
 **Post-commit command.** When an AC names a command to run after the commit, such as a sync, and that command defines an autonomous-run path, run that path. Pass it every hash in the plan's `**Commit:**` fields, all slices included. The order is: commit, then the `/slice` Step 4 plan update with that AC left unticked, then the command's autonomous-run path, then tick that AC. A stop leaves that AC unticked.
 
 **Step 5 — End report**
+
+When Step 3 held the story directory's deletion, close the story first: commit `plan.md` if it has uncommitted changes, then make a separate commit that deletes the directory and makes any index change the AC or the repo's `CLAUDE.md` names. Item 1 adds that commit's hash, and item 6 takes the walkthrough checklist from `plan.md` as last committed.
 
 Present, in order:
 
