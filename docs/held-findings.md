@@ -91,3 +91,10 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **Modes:** an autonomous run leaves `plan.md` Status, Commit, and AC updates uncommitted, or commits them separately, with no rule saying which. Outside the held deletion, nothing names when those updates get committed.
 - **Resume when:** a real run's uncommitted `plan.md` updates are lost, or block a later step such as a clean-tree check.
 - **From:** story auto-runs-sync-without-per-slice-stop, plan at commit 4a3d2f0.
+
+## Manual kill check interrupted mid-mutation
+
+- **File:** coding-agent/skills/kill-matrix/SKILL.md, manual kill check
+- **Modes:** a run ends mid-mutation (interrupted, context exhausted, fix-loop cap) and leaves a mutant in the working copy for the next step or the commit.
+- **Resume when:** a real run hands off, or commits, a working copy still holding a mutant from a manual kill check.
+- **From:** story mutation-checks-never-borrow-run-files, plan.
