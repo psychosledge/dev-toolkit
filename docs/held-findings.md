@@ -140,3 +140,11 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **Modes:** in a repo that deletes story folders, `/code-review` Step 4 deletes `docs/stories/<slug>/` on a gated final slice, then `/slice` Step 4 updates a plan.md that no longer exists and Step 5 reads the walkthrough checklist from it. The final Status never reaches history.
 - **Resume when:** a real gated `/slice` final slice in a deleting repo leaves Status not started in the last committed plan.md, or stalls on the missing file.
 - **From:** story story-records-survive-cleanup, verifier review.
+
+## Planner pre-planning questions without a recommendation
+
+- **File:** coding-agent/agents/planner.md, Step 1 tier question and Constraints "Ask, don't assume"
+- **Modes:** a question the planner asks before planning arrives with no recommended answer.
+- **Baselines:** 2026-11-30, 2 planner runs on an export story, one with a legal note conflicting with an acceptance criterion. Neither asked a question before planning.
+- **Resume when:** a real /plan run asks a pre-planning question with no recommended answer.
+- **From:** story plan-questions-come-with-recommendations.

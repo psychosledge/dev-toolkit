@@ -20,7 +20,7 @@ Invoke the **planner** subagent to decompose the story into sequenced implementa
 
 - **Answered already** by the plan, the story, or the repo: fold the answer into `plan.md`.
 - **Minor**: a reasonable implementer could settle it without changing what gets built. Settle it, write the answer into `plan.md`, and mark it as the planner's call.
-- **Theirs**: only the human can answer it, and the answer changes the plan. Hold these for the presentation below.
+- **Theirs**: only the human can answer it, and the answer changes the plan. Write your recommended answer into `plan.md` where the answer belongs, end each line it touches with `(awaiting the developer's answer)`, and hold the question for the presentation below. A question about a line the planner already marked is that line's question: list it once.
 
 Then determine the proposed feature branch before presenting anything to the human:
 
@@ -42,15 +42,21 @@ Then determine the proposed feature branch before presenting anything to the hum
 
 For anything the human chooses to include, add it as its own slice (or fold into an existing slice touching the same file, human's call) before presenting the final package. If neither source exists, or every checked source matched nothing, skip this silently — don't mention it.
 
-Present the Slice Plan, Review Focus, Walkthrough Checklist, and proposed branch as a single package, with any builder-check questions from the Theirs pile listed most important first:
+Present the Slice Plan, Review Focus, Walkthrough Checklist, and proposed branch as a single package:
 
 > **Proposed branch:** `<branch-name>` _(will be created / already exists)_
 
-Fold the human's answers to the builder-check questions into `plan.md`.
+Then list the questions only the human can answer, most important first: each call the planner marked `(awaiting the developer's answer)`, and each Theirs question. Every question takes this shape:
 
-Then ask: "Does this plan and branch look right? Approve to begin."
+> 1. **<question>** <the context the human needs to answer it>
+>    **Recommended:** <answer>
+>    **Why:** <one sentence>
 
-**Do not proceed until the human explicitly approves.** If they request changes to the plan or branch name, revise and re-present before asking again.
+With at least one question, ask: "Does this plan and branch look right? Approving accepts every recommendation you don't override. Approve to begin." With none, ask: "Does this plan and branch look right? Approve to begin."
+
+Fold the human's answers into `plan.md`. For each answered question, rewrite the plan to follow the answer when it overrides the recommendation, and remove the marker from that question's lines. On approval, remove every marker still in `plan.md`: approval accepts each recommendation the human didn't override.
+
+**Do not proceed until the human explicitly approves.** If they request changes to the plan or branch name, revise and re-present before asking again, listing only the questions still open.
 
 After approval:
 - If the branch doesn't exist: switch to the resolved diff base first (`git switch <diff-base>`, pulling latest if behind), then create the new branch from there with `git switch -c <branch-name>`.

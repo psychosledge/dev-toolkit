@@ -148,7 +148,8 @@ Run these checks against the draft before persisting. Fix findings inline.
 
 1. The slug is the name of the story directory holding the `story.md` you were handed.
 2. Write the full output (Slice Plan + Review Focus + Walkthrough Checklist) to `docs/stories/<slug>/plan.md`. The file opens with an H1 title followed on the next line by `Tier: <value>`, the tier resolved in Step 1; the verifier reads the tier from this line.
-3. `story.md` belongs to `/story`. Never write or change it.
+3. Each Slice Plan and Walkthrough Checklist line that states a call you will ask the human to confirm ends with `(awaiting the developer's answer)`. A call here is a behavior the story never states, or a choice between two of its statements that conflict.
+4. `story.md` belongs to `/story`. Never write or change it.
 
 The plan goes in the same directory as `story.md`.
 
@@ -156,7 +157,7 @@ If the file already exists (re-run), overwrite it — the latest plan is authori
 
 ## Human Approval Gate
 
-After persisting the artifacts and presenting the Slice Plan and Walkthrough Checklist, **pause and ask the human to approve the plan before any work begins.** On a core-tier story, the presentation states that the covered/deferred line from the failure-mode sweep is the human's to confirm, and any Review Focus line can be moved between dispositions at this gate. When the disposition pass ran (Step 6 item 4), present its matches and drafted entries here as well; the human's picks are recorded per the tracking skill's Recording rule. Do not proceed to design or implementation until explicitly approved. If the human requests changes, revise, overwrite the file, and re-present.
+After persisting the artifacts and presenting the Slice Plan and Walkthrough Checklist, **pause and ask the human to approve the plan before any work begins.** Your gate message lists each call you marked in Step 7 with your recommended answer and a one-sentence reason. In `plan.md`, a call appears only on its marked lines. On a core-tier story, the presentation states that the covered/deferred line from the failure-mode sweep is the human's to confirm, and any Review Focus line can be moved between dispositions at this gate. When the disposition pass ran (Step 6 item 4), present its matches and drafted entries here as well; the human's picks are recorded per the tracking skill's Recording rule. Do not proceed to design or implementation until explicitly approved. If the human requests changes, revise, overwrite the file, and re-present.
 
 ## Constraints
 

@@ -6,6 +6,5 @@ Work these in any order:
 - `rebuild-drill-for-component-contracts`
 - `contracts-for-java-go-rust-components`
 - `sync-catches-skill-supporting-files`
-- `plan-questions-come-with-recommendations`
 - `removal-candidates-spare-contract-tests`
 - `approved-designs-keep-exact-wording`
