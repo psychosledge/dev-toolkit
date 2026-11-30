@@ -27,3 +27,12 @@ Never treat these as the same file or apply one in place of the other.
 - `reference/` holds vendored third-party material for study, with provenance in `reference/README.md`. It is never synced to `~/.claude/`, and its scripts are never executed.
 - `docs/stories/<slug>/` is tracked while the story is in flight. Delete the directory in the commit that lands its last slice. Under `/auto-story`, the deletion lands after the whole-branch review.
 - `docs/stories/README.md` lists the in-flight stories in order. Remove a story's entry when its directory is deleted, and delete the README with the last one.
+
+## Failure-mode sweep findings
+
+The planner's failure-mode sweep routes each `deferred: hardening story` mode by one question: does the guidance, as this plan leaves it, state a step that produces the failure when an agent follows it literally?
+
+- **Yes:** the mode goes to the hardening story as `planner.md` describes.
+- **No, the guidance is silent on it:** the mode is held. Append `(held: docs/held-findings.md)` to its Review Focus line and add it to `docs/held-findings.md`. An entry there is a `##` title, then **File:** (file and section), **Modes:**, **Resume when:** (the run behavior that would show the mode), and **From:** (the story slug). A held mode goes in no hardening story.
+
+When every deferred mode is held, write no `hardening-story.md`. A held finding becomes a story after a real run exhibits it or a `skill-testing` baseline reproduces it.
