@@ -1,6 +1,6 @@
 # Held findings
 
-Failure modes no real run has shown yet. A held finding becomes a story after a real run exhibits it or a `skill-testing` baseline reproduces it.
+Failure modes no real run has shown yet. A held finding becomes a story after a real run exhibits it or a `skill-testing` baseline reproduces it. Entries from a gap report also carry **Proposed fix:** and **Baselines:**, so a resumed finding starts from that record.
 
 ## Docstring rule edge cases
 
@@ -13,3 +13,67 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
   - A trim verdict that does not show the surviving text, and a `/code-review` `fix now` that deletes the whole docstring.
 - **Resume when:** a real review gives one docstring different verdicts across runs, or deletes a docstring an AC requires.
 - **From:** story docstring-rule-edge-cases, plan at commit 24bb123.
+
+## Verifier lint check
+
+- **File:** coding-agent/agents/verifier.md, Review Process Step 4
+- **Modes:** the verifier skips the repo's lint script, or reports pre-existing lint errors as new.
+- **Proposed fix:** when the repo defines a lint script, run it on changed files and report new errors relative to the diff base as a finding, not a blocker.
+- **Baselines:** 2026-11-22, 3 of 3 runs on a fixture listed `npm run lint` unprompted. npm was unavailable, so runs only wrote "WOULD RUN" lines, and no run compared errors against the diff base.
+- **Resume when:** a real verifier run skips lint or reports pre-existing lint errors as new. Baseline in that repo at the pre-incident commit with lint actually executing.
+- **From:** gap report, your-turn-indicator /code-review. Test-file splits copied `(_props: unknown) => null` mocks and raised `eslint src` errors from 25 to 73. Lint is not in that repo's CI.
+
+## "Assertions unchanged" read as byte-for-byte test lines (planner half)
+
+- **File:** coding-agent/agents/planner.md, Step 3 acceptance criteria
+- **Modes:** a planner writes "assertions unchanged" or "tests unchanged" undefined in a refactor AC, and the architect takes the strict reading.
+- **Proposed fix:** the planner phrases refactor ACs as "same expectations, matchers and expected values unchanged; moves, imports, and access paths to state may change." The architect half shipped in architect.md Independent Design Principle.
+- **Baselines:** 2026-11-22, 5 runs each on a room.ts fixture with 30 tests casting into private fields. Planner 0/5: every run rewrote private-state tests to the public API first, and none wrote "assertions unchanged". Architect: all 5 asked the AC reading question, 3 recommended the intent reading conditionally, 2 defaulted to the strict reading, none picked public fields on Room.
+- **Resume when:** a planner emits "assertions unchanged" or "tests unchanged" undefined in a refactor AC, or an architect picks the verbatim-preserving option without asking. Baseline with that session's real plan and code.
+- **From:** gap report, online-bot-seat-labels Slice 3 (split room.ts). The architect took the strict reading and picked public fields on Room over a RoomState object it named as better.
+
+## Orchestrator relays the unwritten-requirements answer to the architect
+
+- **File:** coding-agent/commands/slice.md Step 1 and coding-agent/commands/auto-slice.md Step 1
+- **Modes:** the human's answer to the architect's unwritten-requirements question never reaches the architect, so the coder reads the "Candidates awaiting confirmation." marker and rejected rows.
+- **Proposed fix:** in both Step 1s, "When the human's reply answers the architect's unwritten-requirements question, resume the architect with that answer so it revises the ADR before Step 2."
+- **Baselines:** 2026-11-27, 4 of 4 orchestrator runs (3 slice.md, 1 auto-slice.md) relayed the answer before Step 2, cued by the ADR marker and architect.md.
+- **Resume when:** a real run reaches the coder with the marker or rejected candidates still in the ADR. Baseline with that session's plan.
+- **From:** gap report, review of architect.md Unwritten Requirements.
+
+## Clarifying-answer fold-in wording
+
+- **File:** coding-agent/agents/architect.md, Unwritten Requirements, the unclear-candidate and fold-in paragraphs
+- **Modes:**
+  - A "none" or silent clarifying answer replaces kept or recorded rows with `None.`.
+  - The "keeps some" clause misses "the first one maybe".
+  - An unmatched reference is treated as a new requirement.
+  - "Ask once per design" or "Ask nothing further" suppresses the clarifying question.
+- **Baselines:** 2026-11-27, one run each. "keep the first" then "nothing else" kept row 1. "the new one maybe" then "ok, go ahead" kept rows 1-2 and put #3 on `Offered, not reviewed:`. "keep the caching one" asked about both and invited a missing requirement.
+- **Resume when:** a real run wipes a kept row, skips the clarifying question, or treats an unmatched reference as a new requirement.
+- **From:** gap report, review of architect.md Unwritten Requirements.
+
+## Verifier cannot run the base-branch suite from an isolated worktree
+
+- **File:** coding-agent/agents/verifier.md, Step 2 and Step 4
+- **Modes:** a verifier skips a base comparison, or silently substitutes a weaker one, after a checkout is refused.
+- **Proposed fix:** when no second checkout is possible, compare against the diff base statically (`git show <base>:<file>`, grep test titles) and say so.
+- **Baselines:** none. In the incident the verifier already compared titles statically and noted the substitution, which is the proposed behavior.
+- **Resume when:** a verifier skips a base comparison, or silently substitutes a weaker one, after a checkout is refused.
+- **From:** gap report, online-bot-seat-labels Slice 3, where `git worktree add` was refused.
+
+## Planner `(existing:)` annotation needs a named test
+
+- **File:** coding-agent/agents/planner.md Existing-code rule, coding-agent/commands/plan.md Builder check
+- **Modes:** an `(existing:)` criterion names no test file, and the builder check misses the gap.
+- **Baselines:** 2026-11-22, 6 fixture runs never reproduced it. Planners listed the page test file, and builder-check sorters found the missing test and added it.
+- **Resume when:** a real plan ships an `(existing:)` criterion with no named test that no builder check catches.
+- **From:** gap report.
+
+## Verifier checks the ADR's Required tests table
+
+- **File:** coding-agent/agents/verifier.md, no explicit step
+- **Modes:** a verifier approves a slice whose ADR names a required test the diff never wrote. Hardening cases: renamed tests, whole-branch ADRs, a durable ADR location, `Candidates awaiting confirmation`, tests already on the base.
+- **Baselines:** 2026-11-28, 4 of 4 runs on fixtures with a confirmed required test missing from the diff reported it as a blocker naming the requirement, 3 of them with the requirement outside the slice's AC. Each found the ADR in plan.md and confirmed with a surviving mutant.
+- **Resume when:** a real verifier run approves a slice whose ADR names a required test the diff never wrote, or misses one in a hardening case above.
+- **From:** story review-catches-missing-required-tests, closed with no change at commit eaeaa05.
