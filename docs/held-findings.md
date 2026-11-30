@@ -119,3 +119,10 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **Modes:** a single-slice story in another repo runs the full planner and builder check, whose questions the repo's own tests and conventions already answer.
 - **Resume when:** a client-repo single-slice story shows the same planner and builder-check overhead, with no migration, dependency, or cross-repo change.
 - **From:** story guidance-edits-take-a-light-lane.
+
+## Light lane edit outgrows the lane
+
+- **File:** repo `CLAUDE.md`, light lane
+- **Modes:** a lane story's baseline shows a second failure, or its edit needs a second change, and the lane carries it to commit with no move to the full workloop.
+- **Resume when:** a real lane run commits more than one behavior change, or a cross-cutting edit, without returning to `/plan`.
+- **From:** story guidance-edits-take-a-light-lane, plan at commit <sha>.
