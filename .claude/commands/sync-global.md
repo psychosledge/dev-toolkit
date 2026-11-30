@@ -57,11 +57,11 @@ If a repo root was passed as an argument, use that path instead of the current d
 
 **Claude config:** List all `.md` files in the four flat directories (`agents/`, `commands/`, both locations), plus `CLAUDE.md` at the repo and global roots. Build a complete matrix of every unique filename across all locations.
 
-**Skills are a separate shape.** `skills/` holds one subdirectory per skill (`skills/<name>/SKILL.md`, possibly with supporting files alongside), not flat `.md` files. List subdirectory names in `coding-agent/skills/` and `~/.claude/skills/`, and diff each pair's `SKILL.md` the same way as an agent/command file. Treat a skill that exists in only one location as **Repo only** / **Global only**, same as any other orphaned file — do not decide whether it "belongs" in the repo (e.g. because it looks project-specific or personal rather than part of the core workloop); surface it and let the human make that call in Step 5. If a skill directory has supporting files beyond `SKILL.md`, note their presence but diff only `SKILL.md` unless the human asks to look closer.
+**Skills are a separate shape.** `skills/` holds one subdirectory per skill (`skills/<name>/SKILL.md`, possibly with supporting files alongside), not flat `.md` files. List subdirectory names in `coding-agent/skills/` and `~/.claude/skills/`. For each skill present in both, diff every file in its directory, `SKILL.md` and supporting files alike: `diff -rq -x .DS_Store` on the two directories lists the differing files, then `diff` each one. A file present in only one side's copy of the skill counts as a differing file. When `diff -rq` reports a subdirectory present on only one side, list the files inside it with `find <subdirectory> -type f ! -name .DS_Store` and treat each as a one-sided file. Treat a skill that exists in only one location as **Repo only** / **Global only**, same as any other orphaned file — do not decide whether it "belongs" in the repo (e.g. because it looks project-specific or personal rather than part of the core workloop); surface it and let the human make that call in Step 5.
 
 **Dotfiles:** Use the declared pairs from the Locations table above — no scanning needed. Also list any file directly inside `dotfiles/` that has no declared pairing, and any file in `dotfiles/` not present at all in the table; surface these to the human in Step 5 as "needs a pairing decision" rather than guessing a home path.
 
-**Cross-reference index.** For every agent/command/skill found **Repo only** or **Global only** in this pass (an orphan — freshly added or freshly deleted on one side), grep every other Claude config file in whichever location it's missing from for mentions of its name. A hit means some other file still talks about something that no longer exists there — feed this into Step 3a's cross-reference hygiene check regardless of whether the referencing file itself shows up as non-identical.
+**Cross-reference index.** For every agent/command/skill found **Repo only** or **Global only** in this pass (an orphan — freshly added or freshly deleted on one side), grep every other Claude config file in whichever location it's missing from for mentions of its name. Do the same for every one-sided file inside a skill, grepping for its file name (for example `measurements.md`) and including the skill's own other files. A hit means some other file still talks about something that no longer exists there — feed this into Step 3a's cross-reference hygiene check regardless of whether the referencing file itself shows up as non-identical.
 
 ---
 
@@ -76,11 +76,13 @@ For each filename (or dotfile pair), run `diff` between the global/live version 
 - **Repo only** — exists in repo but not in global
 - **Global only** — exists in global but not in repo
 
+**Skills classify as a whole.** A skill present in both locations is Identical only when every file in its directory is identical. Otherwise classify each differing file. A file in only one copy is labelled repo only or global only. A repo only file is repo-ahead. A global only file is repo-ahead when the repo's git log shows the path, and global-ahead when the repo never had it. The skill is Repo ahead or Global ahead when all its differing files point that way, and Diverged when they point different ways.
+
 **`gitconfig` exception:** ignore the `[user] email` line before diffing — it's excluded from sync (see Locations above). A diff that's non-empty only on that line is Identical for classification purposes.
 
 **Windows path note:** Use forward-slash paths (e.g., `C:/Users/psych/.claude/...`) in diff commands. Backslash paths in bash cause `\$` to escape the dollar sign, silently breaking variable expansion and producing empty output that looks like "no differences."
 
-**Sanity check:** After completing comparisons, run `ls -la` on each file pair and confirm the sizes match your classification. If sizes differ but you reported "IDENTICAL", the comparison failed — re-run that file's diff individually before proceeding.
+**Sanity check:** After completing comparisons, run `ls -la` on each file pair, including each file pair inside a skill's directory, and confirm the sizes match your classification. If sizes differ but you reported "IDENTICAL", the comparison failed — re-run that file's diff individually before proceeding.
 
 ---
 
@@ -177,6 +179,8 @@ Present findings using this structure for each non-identical or orphaned file. U
 
 ---
 
+For a skill, the heading and the summary table row name `skills/<name>/`, and **What changed** first lists each differing file with its own direction, then summarizes each file's diff. An identical skill counts once among the identical files skipped.
+
 After all files, present a summary table:
 
 | File | Direction | Impact/Portability | Genericity/Secret Safety | Recommendation |
@@ -191,7 +195,7 @@ Also report the count of identical files skipped.
 
 This path applies only when `/auto-slice` Step 4 or `/auto-story` Resuming runs this command for an autonomous run and passes the run's own commits.
 
-Run Steps 1 through 4 as usual, with one change to Step 1: diff every file in each skill's directory on both sides, and treat each differing file as its own file below. Then decide each non-identical file's eligibility.
+Run Steps 1 through 4 as usual, and treat each differing file in a skill's directory as its own file below. Then decide each non-identical file's eligibility.
 
 **Own commits:** the commit hashes the caller passes.
 
@@ -232,18 +236,20 @@ For each approved action:
 1. **Copy repo → global**: copy the repo file to the global location, overwriting the global version
    - For `CLAUDE.md`: `coding-agent/CLAUDE.md` → `~/.claude/CLAUDE.md`
    - For agents/commands: `coding-agent/<dir>/<file>` → `~/.claude/<dir>/<file>`
-   - For skills: `coding-agent/skills/<name>/` → `~/.claude/skills/<name>/` (whole directory)
+   - For skills: `coding-agent/skills/<name>/` → `~/.claude/skills/<name>/` (whole directory, deleting nothing at the destination)
    - For dotfiles: `dotfiles/<file>` → the paired live path from the Locations table
 2. **Copy global → repo**: copy the global file to the repo location, overwriting the repo version
    - A global-ahead change to behavior-shaping text in a Claude config file shipped untested. Before copying it, run the `skill-testing` cycle: the repo version is the baseline, the global version is the candidate, and the scenario is the incident from the gap report that prompted the change (ask the human for it). If the candidate fails verification, stop on that file and report the result. The human picks fixing the wording here, copying repo → global to revert it, or keeping it as is.
    - For `CLAUDE.md`: `~/.claude/CLAUDE.md` → `coding-agent/CLAUDE.md`
    - For agents/commands: `~/.claude/<dir>/<file>` → `coding-agent/<dir>/<file>`
-   - For skills: `~/.claude/skills/<name>/` → `coding-agent/skills/<name>/` (whole directory)
+   - For skills: `~/.claude/skills/<name>/` → `coding-agent/skills/<name>/` (whole directory, deleting nothing at the destination)
    - For dotfiles: the paired live path → `dotfiles/<file>`
 3. **Manual merge**: show both versions side-by-side, work through the merge interactively with the human before writing anything
 4. Confirm each write with the exact source → destination path
 5. Never execute a "Remove secret before sync" item automatically — that always requires the human to rotate/remove the secret and confirm before any copy happens.
 
-After all copies are complete, re-run `diff` on every changed pair to confirm no remaining drift on the synced files.
+A skill copy leaves in place each destination file the source copy lacks. The confirmation names each one as leftover drift for the human to delete.
+
+After all copies are complete, re-run `diff` on every changed pair to confirm the only remaining drift on the synced files is those leftover files.
 
 Dotfile copies to `~/.zshrc`, `~/.zprofile`, or the PowerShell profile don't take effect in already-open shells — mention that a new terminal (or `source`) is needed, but don't run it yourself.

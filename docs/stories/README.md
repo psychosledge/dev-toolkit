@@ -5,6 +5,5 @@ Work these in any order:
 - `retire-the-ledger-contract-format`: not before the client project on `Enabled: yes` ends, around 2026-12-04
 - `rebuild-drill-for-component-contracts`
 - `contracts-for-java-go-rust-components`
-- `sync-catches-skill-supporting-files`
 - `removal-candidates-spare-contract-tests`
 - `approved-designs-keep-exact-wording`
