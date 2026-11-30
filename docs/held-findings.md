@@ -97,4 +97,11 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **File:** coding-agent/skills/kill-matrix/SKILL.md, manual kill check
 - **Modes:** a run ends mid-mutation (interrupted, context exhausted, fix-loop cap) and leaves a mutant in the working copy for the next step or the commit.
 - **Resume when:** a real run hands off, or commits, a working copy still holding a mutant from a manual kill check.
-- **From:** story mutation-checks-never-borrow-run-files, plan.
+- **From:** story mutation-checks-never-borrow-run-files, plan at commit a727d63.
+
+## Coder Differs line unrouted under autonomous runs
+
+- **File:** coding-agent/commands/auto-slice.md, Step 3
+- **Modes:** a coder's `### Kill Check` reports `Working copy: Differs`, and the autonomous loop records it nowhere and does not stop. Only a mutant the new tests don't kill survives the verifier's suite run, so the leftover reaches the commit unless the diff review notices it.
+- **Resume when:** a real autonomous run commits a working copy the coder's Kill Check reported as differing.
+- **From:** story mutation-checks-never-borrow-run-files, Slice 1 design gate.

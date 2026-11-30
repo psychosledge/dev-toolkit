@@ -11,7 +11,16 @@ Every new or changed test should prove it catches something no other test catche
 
 **When no such tooling exists**, the common case on a repo you don't control the toolchain for: do a manual kill check instead. For each new test, name the specific mutation it's supposed to catch (a flipped comparison, a dropped branch, an off-by-one), and confirm by inspection that the test would actually fail under that exact mutation. This is an approximation, not a replacement for real mutation testing, so say so when reporting it.
 
-When applying mutations by hand, make sure each mutant is what actually runs: clear build or bytecode caches between mutations (for Python, delete `__pycache__` or set `PYTHONPYCACHEPREFIX` to a temporary directory), and confirm the original code passes again after restoring it.
+When applying mutations by hand, follow these steps:
+
+1. Before the first mutation, run `git hash-object <file>...` without `-w` on every file you will mutate, and run `git status --porcelain`. Keep both outputs.
+2. Apply each mutation with one Edit call, and restore it with the inverse Edit: the same file, with the old and new text swapped. The original text in your own Edit call is the restore source. A mutation one Edit cannot express is several Edits, restored by their inverses in reverse order.
+3. Make sure each mutant is what actually runs: clear build or bytecode caches between mutations (for Python, delete `__pycache__` or set `PYTHONPYCACHEPREFIX` to a temporary directory), and confirm the original code passes again after restoring it.
+4. After the last restore, run both commands from step 1 again and compare each output with the recorded one.
+5. Report the result as the `Working copy:` line in the Kill-Matrix section, with one of these values:
+   - **Matches:** both outputs equal the recorded ones. The line states the working copy holds only the intended changes, matching its state before the check, and names the two commands run after the last restore.
+   - **Differs:** an output still differs. When a file still holds your own mutated text, apply that mutation's inverse Edit and run both commands again. Leave any difference that remains in place. The line names each differing file and states it differs from its state before the check. It never states a match.
+   - **No file mutated by hand:** the check was inspection-only, mutation tooling ran, or there were no new or changed tests. The line states that no file was mutated by hand and cites no command.
 
 ## Reporting the outcome
 
