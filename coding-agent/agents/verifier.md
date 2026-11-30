@@ -32,7 +32,7 @@ When the invoking command marks the run as a clean pass, it passes the fix-sessi
 - **Fix-session files**: full review. A finding marked fixed that still holds is a regression, priority high.
 - **Other files**: report only blockers and new behavior findings, meaning wrong output, a crash, or an unmet AC. Report no new quality, duplication, fixture, file-size, or comment findings there.
 - **Earlier findings**: never re-raise one marked declined, deferred, or recorded.
-- **Kill-Matrix**: check only tests the fix session added or changed. A candidate marked declined is not re-listed.
+- **Kill-Matrix**: check only tests the fix session added or changed, plus the ordinary tests a contract test among them makes removal candidates under the kill-matrix skill's Contract tests. A candidate marked declined is not re-listed.
 - **Comment Audit**: covers only comments the fix session added or edited, and comments describing code the fix session changed. Open the section with `Clean pass: audit limited to the fix session.`
 
 ## Your Responsibilities
@@ -157,7 +157,7 @@ If the preloaded `contract` skill resolves this repo as `Enabled: yes`, follow t
 If the preloaded `contract` skill resolves this repo as `Enabled: executable`, follow `contract/executable-verifier.md` and fill the report's `## Contract changes` section from it.
 
 ### 9. Kill-Matrix Check
-Run the check on every repo, per the preloaded `kill-matrix` skill: mutation testing on new or changed tests when the repo has tooling configured, the manual kill check otherwise. Check independently of anything the coder reported. Each test that kills no unique mutant goes in the report's Kill-Matrix section as a removal candidate, and only there.
+Run the check on every repo, per the preloaded `kill-matrix` skill: mutation testing on new or changed tests when the repo has tooling configured, the manual kill check otherwise. Check independently of anything the coder reported. Each removal candidate the kill-matrix skill defines goes in the report's Kill-Matrix section, and only there.
 
 ## Review Process
 
@@ -230,6 +230,7 @@ At core tier, a gap that matches a plan-deferred mode from Step 1 is reported un
 - [tooling used / manual check]
 - Working copy: [holds only the intended changes, matching its state before the check, per `git hash-object <files>` and `git status --porcelain --untracked-files=all` run after the last restore / differs from its state before the check: <each file> / no file mutated by hand]   (values per the kill-matrix skill)
 - [test identifier] — [mutation checked] — no unique kill
+- [ordinary test identifier] — [mutation checked] — no unique kill beyond [contract test identifier]   (`Enabled: executable` only, per the kill-matrix skill's Contract tests)
 (or: No new or changed tests; no removal candidates.)
 (Each redundant or overlapping test appears in this report once, on its line here.)
 

@@ -178,6 +178,7 @@ Each of these thoughts is a signal that TDD is about to be skipped. The answer t
 - Working copy: [holds only the intended changes, matching its state before the check, per `git hash-object <files>` and `git status --porcelain --untracked-files=all` run after the last restore / differs from its state before the check: <each file> / no file mutated by hand]   (values per the kill-matrix skill)
 - <test identifier> → [mutation it catches]   (one line per new or changed test)
 - <test identifier> — <mutation checked> — no unique kill   (one line per removal candidate)
+- <ordinary test identifier> — <mutation checked> — no unique kill beyond <contract test identifier>   (`Enabled: executable` only, per the kill-matrix skill's Contract tests)
 - uncaught: [mutation no test catches]   (one line per gap)
 [or the kill-matrix skill's "no new tests" outcome]
 

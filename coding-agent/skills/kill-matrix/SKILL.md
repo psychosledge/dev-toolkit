@@ -32,6 +32,12 @@ A test that kills no unique mutant is a removal candidate. Report it in the repo
 
 That line is the whole report of a removal candidate. The finding is advisory: it goes in the Kill-Matrix section only, and stays out of Issues, Refactoring Suggestions, the quality rating, and the approval status. The test stays in the code until the human calls it out for removal.
 
+**Contract tests.** When the `contract` skill resolves the repo as `Enabled: executable`, a test in a contract file is never a removal candidate. When a new or changed contract test kills every mutant an ordinary test kills, that ordinary test is the removal candidate, even when the diff does not touch it. Its line names that contract test:
+
+```
+- <ordinary test identifier> — <mutation checked> — no unique kill beyond <contract test identifier>
+```
+
 Every observation that a test duplicates, overlaps, or adds no coverage beyond another test is this same finding, whatever severity it seems to deserve. It is reported once, as the Kill-Matrix line. A mutation table or reasoning may sit above the line in the Kill-Matrix section.
 
 | Rationalization | Reality |
