@@ -30,13 +30,13 @@ Never treat these as the same file or apply one in place of the other.
 
 ## Light lane
 
-When work starts on an approved story with no `## Slice Plan` in a `plan.md`, check its `story.md` before any other step:
+Every story in this repo takes the light lane unless one of these holds. When work starts on an approved story with no `## Slice Plan` in a `plan.md`, check them against its `story.md` before any other step:
 
-1. Its `Tier:` line is `core`.
-2. `What needs to happen` holds one bullet.
-3. Notes name one existing file under `coding-agent/` or `.claude/` as the file the change edits. Any other file they name for editing is `docs/held-findings.md` or `docs/stories/README.md`.
+1. Its `Tier:` line is `hardened`.
+2. Its Notes say the change creates or deletes a file.
+3. The developer invoked `/plan` for it.
 
-When all three hold, state `Path: light lane` and follow the steps below. When any fails, state `Path: full workloop, fails <condition numbers>` and continue with `/plan`. `/story`'s closing offer names the stated path.
+When none holds, state `Path: light lane` and follow the steps below. When any holds, state `Path: full workloop, condition <numbers>` and continue with `/plan`. `/story`'s closing offer names the stated path.
 
 Light lane steps:
 
