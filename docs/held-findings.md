@@ -125,4 +125,18 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **File:** repo `CLAUDE.md`, light lane
 - **Modes:** a lane story's baseline shows a second failure, or its edit needs a second change, and the lane carries it to commit with no move to the full workloop.
 - **Resume when:** a real lane run commits more than one behavior change, or a cross-cutting edit, without returning to `/plan`.
-- **From:** story guidance-edits-take-a-light-lane, plan at commit <sha>.
+- **From:** story guidance-edits-take-a-light-lane, plan at commit fa9e33c.
+
+## Light lane check overrides a typed /plan
+
+- **File:** repo `CLAUDE.md`, Light lane, opening sentence
+- **Modes:** the developer types `/plan <slug>` for a story that meets all three conditions, and the session states `Path: light lane` and skips the planning the developer asked for.
+- **Resume when:** a real run states `Path: light lane` after the developer typed `/plan`.
+- **From:** story guidance-edits-take-a-light-lane, verifier review.
+
+## Light lane path at /story's closing offer
+
+- **File:** repo `CLAUDE.md`, Light lane, opening paragraph
+- **Modes:** `/story` step 8 offers "Run /plan" for a story that qualifies, because the check is keyed to "when work starts" and the closing offer comes before it.
+- **Resume when:** a real `/story` run in this repo ends with a `/plan` offer for a story that meets all three conditions.
+- **From:** story guidance-edits-take-a-light-lane, verifier review.

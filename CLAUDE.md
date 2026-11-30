@@ -28,6 +28,31 @@ Never treat these as the same file or apply one in place of the other.
 - `docs/stories/<slug>/` is tracked while the story is in flight. Delete the directory in the commit that lands its last slice. Under `/auto-story`, the deletion lands after the whole-branch review.
 - `docs/stories/README.md` lists the in-flight stories in order. Remove a story's entry when its directory is deleted, and delete the README with the last one.
 
+## Light lane
+
+When work starts on an approved story with no `## Slice Plan` in a `plan.md`, check its `story.md` before any other step:
+
+1. Its `Tier:` line is `core`.
+2. `What needs to happen` holds one bullet.
+3. Notes name one existing file under `coding-agent/` or `.claude/` as the file the change edits. Any other file they name for editing is `docs/held-findings.md` or `docs/stories/README.md`.
+
+When all three hold, state `Path: light lane` and follow the steps below. When any fails, state `Path: full workloop, fails <condition numbers>` and continue with `/plan`. `/story`'s closing offer names the stated path.
+
+Light lane steps:
+
+1. **Story:** the approved `story.md`.
+2. **Baseline test run** (test slot).
+3. **Design**, when `story.md` names two or more ways to make the change or an open question about it, or the session finds two ways to write the edit that make agents behave differently: invoke the architect subagent with `story.md` and the baseline transcript, and wait for the human's approval of its design.
+4. **Edit.**
+5. **Verification test run** (test slot).
+6. **Review:** run `/code-review` with the `Acceptance criteria` bullets from `story.md` as its argument.
+7. **Commit:** `/code-review` commits on approval. That commit also deletes `docs/stories/<slug>/` and removes the story's line from `docs/stories/README.md`.
+8. **Sync:** run `/sync-global` when the commit changed a file under `coding-agent/`.
+
+The test slot is filled in this repo by the `skill-testing` skill. Steps 2 and 5 run as its Cycle describes when its "Does This Edit Need a Test?" section says the edit needs a test, and are skipped when it ships the edit untested.
+
+The lane has no `/plan`, builder check, or walkthrough step, and writes no walkthrough checklist.
+
 ## Failure-mode sweep findings
 
 The planner's failure-mode sweep routes each `deferred: hardening story` mode by one question: does the guidance, as this plan leaves it, state a step that produces the failure when an agent follows it literally?

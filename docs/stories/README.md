@@ -8,4 +8,3 @@ Work these in any order:
 - `sync-catches-skill-supporting-files`
 - `plan-questions-come-with-recommendations`
 - `removal-candidates-spare-contract-tests`
-- `guidance-edits-take-a-light-lane`
