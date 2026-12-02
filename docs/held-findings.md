@@ -162,3 +162,15 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **Modes:** an interrupted drill leaves its scratch copy behind, and a later drill on the same component collides with it.
 - **Resume when:** a real drill run leaves a scratch copy after it ends, or fails on one a previous run left.
 - **From:** story rebuild-drill-for-component-contracts.
+
+## Rebuild drill on real repo layouts
+
+- **File:** coding-agent/commands/rebuild-drill.md, Steps 2 through 4 and the Report's not-scored statements
+- **Modes:**
+  - The scratch copy's tests cannot run (missing dependencies, absent environment file), so the drill reports no gaps, which reads as a complete contract.
+  - A nested component inside the drilled one is classed as its source, hidden from the rebuild and replaced, and its gaps are reported against the outer component.
+  - A test helper inside the component with no test, fixture, or mock word in its name is rebuilt as source and can produce false gaps.
+  - A file outside the component that the import trace misses, or a caller the contract file imports, is absent from the rebuild, and the drill reports the contract unsatisfiable.
+  - A module loaded by a framework or a package entry point is treated as internal, so its tests are set aside and its gaps go unreported.
+- **Resume when:** the first real drill on a repo on `Enabled: executable` shows one of these modes.
+- **From:** story rebuild-drill-handles-real-repo-layouts, from the rebuild-drill-for-component-contracts failure-mode sweep.
