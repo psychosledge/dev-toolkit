@@ -174,3 +174,10 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
   - A module loaded by a framework or a package entry point is treated as internal, so its tests are set aside and its gaps go unreported.
 - **Resume when:** the first real drill on a repo on `Enabled: executable` shows one of these modes.
 - **From:** story rebuild-drill-handles-real-repo-layouts, from the rebuild-drill-for-component-contracts failure-mode sweep.
+
+## Contracts for Java, Go, and Rust components
+
+- **File:** coding-agent/skills/contract/SKILL.md, Contract tests
+- **Modes:** a team on `Enabled: executable` in a Java, Go, or Rust repo has no contract file name or test name rule, and Maven, Gradle, and Cargo do not find tests in a component's own directory by default.
+- **Resume when:** a Java, Go, or Rust repo adopts `Enabled: executable`. Design against that repo's layout and build tool.
+- **From:** story contracts-for-java-go-rust-components, closed with no change.
