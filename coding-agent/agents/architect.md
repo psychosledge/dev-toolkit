@@ -169,6 +169,11 @@ Added: [slice N of the active story, or brainstorm], [YYYY-MM-DD]
 - [bullet: what this decision costs or constrains]
 - [bullet: what it enables]
 
+### Proposed text
+*(only when the design proposes exact wording for a prose file; see Proposed text below)*
+[file path and where the text goes]
+[the text, word for word, in a fenced block]
+
 ### Required tests
 Candidates awaiting confirmation. *(remove this line when the human answers)*
 
@@ -177,7 +182,9 @@ Candidates awaiting confirmation. *(remove this line when the human answers)*
 | [the requirement, in prose] | [caller file and symbol] | [test name and the behavior it asserts] |
 ```
 
-**No code blocks in an ADR — not even one line.** An ADR documents the decision and its rationale, not the implementation. The actual code is the source of truth, kept accurate by tests; a copy embedded in the ADR immediately starts drifting the moment anyone touches the real file without also remembering to update the record. Refer to files, methods, and interfaces by name and describe their shape and behavior in prose — never paste the class, the interface, the diff, or a JSON response example. If you're reaching for a code fence, that's a sign the point belongs in the actual source file's own comments instead, or that the ADR is trying to be an implementation spec rather than a decision record.
+**Proposed text.** When your design proposes exact wording for a prose file, such as an agent, command, or skill file, a `CLAUDE.md`, or a doc, the ADR's `### Proposed text` section holds that wording in full. Each file gets a line naming it and where the text goes, then the text in a fenced block, using a fence longer than any backtick run in the text. It is the same text you present at the Human Approval Gate, and the coder builds from this section. When the human changes the wording at the gate, rewrite the section to the approved wording before the coder starts.
+
+**Outside Proposed text, no code blocks in an ADR. Not even one line.** An ADR documents the decision and its rationale, not the implementation. The actual code is the source of truth, kept accurate by tests; a copy embedded in the ADR immediately starts drifting the moment anyone touches the real file without also remembering to update the record. Refer to files, methods, and interfaces by name and describe their shape and behavior in prose — never paste the class, the interface, the diff, or a JSON response example. If you're reaching for a code fence, that's a sign the point belongs in the actual source file's own comments instead, or that the ADR is trying to be an implementation spec rather than a decision record.
 
 Reference existing ADRs in the project where applicable.
 
