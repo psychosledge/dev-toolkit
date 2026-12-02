@@ -60,7 +60,7 @@ Use `/sync-global` to detect and reconcile drift between `coding-agent/` and `~/
 | `/brainstorm` | Exploratory design session with the architect |
 | `/catchup` | Show unpulled commits, new remote branches, and team activity |
 | `/system-audit` | Audit a repo (or set of repos) for what blocks production, manual invoke only |
-| `/rebuild-drill` | Rebuild one component from its contract in a scratch copy and report what the rebuild got wrong or missed, manual invoke only |
+| `/rebuild-drill` | Rebuild one component from its contract in a scratch copy, report what the rebuild got wrong or missed with a proposed requirement where the contract lacks one, and hand back the accepted ones as a Contract changes block, manual invoke only |
 | `/sync-global` | Detect and reconcile drift between `coding-agent/` and `~/.claude/` |
 
 ### Skills

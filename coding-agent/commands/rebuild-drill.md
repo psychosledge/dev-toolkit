@@ -1,6 +1,6 @@
 ---
 name: rebuild-drill
-description: Rebuild one component from the repo's contract files and design records in a scratch copy, then report each behavior the rebuild got wrong or missed for inputs the repo's own tests supply. For repos on the executable contract. Run only when explicitly called.
+description: Rebuild one component from the repo's contract files and design records in a scratch copy, then report each behavior the rebuild got wrong or missed for inputs the repo's own tests supply, with a proposed requirement where the contract lacks one. For repos on the executable contract. Run only when explicitly called.
 argument-hint: "<component path>"
 disable-model-invocation: true
 ---
@@ -9,7 +9,7 @@ Run a rebuild drill on one component. This command is invoked only by the develo
 
 Component: $ARGUMENTS
 
-A fresh agent rebuilds the component from the repo's contract files and design records alone. The drill then runs the repo's tests against the original and the rebuild and reports each difference a test's input reaches as a gap. Terms come from the Executable contract section of `~/.claude/skills/contract/SKILL.md`: a component is a directory holding a contract file, a contract file's basename matches `*.contract.test.*` or `test_*_contract.py`, and Behavior changes defines the public surface.
+A fresh agent rebuilds the component from the repo's contract files and design records alone. The drill then runs the repo's tests against the original and the rebuild and reports each difference a test's input reaches as a gap. Where the contract lacks a requirement for a gap, the drill proposes one, and it hands back the proposals the developer accepts. Terms come from the Executable contract section of `~/.claude/skills/contract/SKILL.md`: a component is a directory holding a contract file, a contract file's basename matches `*.contract.test.*` or `test_*_contract.py`, Behavior changes defines the public surface, Contract tests defines a requirement sentence, and Contract changes defines the hand-back's shape.
 
 ## Where the drill writes
 
@@ -60,8 +60,8 @@ Files written: <every file you wrote, as absolute paths>
 Contract tests: <the runner's summary line from your last run>
 ```
 
-7. When the agent's `Files read` line names a file outside its inputs, the rebuild is not scored. Go to Step 5.
-8. Run the contract test command in `<root>/rebuild` yourself. When the contract file fails to load or any contract test fails, the rebuild could not satisfy the contract and is not scored. Go to Step 5.
+7. When the agent's `Files read` line names a file outside its inputs, the rebuild is not scored. Go to Step 6.
+8. Run the contract test command in `<root>/rebuild` yourself. When the contract file fails to load or any contract test fails, the rebuild could not satisfy the contract and is not scored. Go to Step 6.
 
 ## Step 4: Score
 
@@ -73,11 +73,45 @@ Contract tests: <the runner's summary line from your last run>
 6. Compare each test that passed in `original-plain.json`, other than set-aside tests and the drilled component's own contract tests. Pair its recorded calls on the two sides in order. A pair whose arguments or outcome differ is a gap, and so is a call recorded on one side only, with `no call` as the other side's outcome. When a test file failed to load in `<root>/scored`, each call its non-set-aside tests recorded in `<root>/original` is a gap with the load error as the rebuilt outcome.
 7. A test that passed in `original-plain.json`, failed in `<root>/scored`, and produced no gap in item 6 goes in the report's Result changed with no recorded difference section.
 
-## Step 5: Confirm the checkout and clean up
+## Step 5: Propose a requirement for each gap
+
+1. List the sentences of the drilled component's contract file in `<root>/original`: each Jest/Vitest test title, or each pytest function name without `test_` and with underscores as spaces. Each listed sentence ends with a period.
+2. For each gap, write one requirement sentence for the drilled component, including for a gap whose input came through a caller's test. It states the behavior the original outcome shows for the gap's input, in the present tense, with the component or a named input as its subject, and never uses "should".
+3. Compare the sentence with each listed sentence and take the first case that holds:
+   - A listed sentence that, read word for word, covers the gap's input and requires an outcome other than the original outcome: the proposal is `changed: <new sentence> (was: <listed sentence>)`. The new sentence keeps the listed sentence's requirement for every other input. When whether a listed sentence covers the gap's input turns on a reading the sentence does not settle, this case does not hold for that sentence.
+   - A listed sentence that states the same requirement as the new sentence, or requires the original outcome for the gap's input: the gap has no proposal, and its Proposal line names that listed sentence.
+   - Neither: the proposal is `new: <sentence>`.
+4. A proposal carries its gap's number.
+5. A gap whose proposal is the same as an earlier gap's gets no proposal of its own.
+6. A gap whose item 3 result is a `changed:` proposal with the same `was:` sentence as an earlier gap's `changed:` proposal gets no proposal of its own. The drill revises that earlier proposal's new sentence so it states the original outcome for the input of every gap it carries, this gap included, and keeps the listed sentence's requirement for every other input.
+7. A gap with no proposal of its own under item 5 or 6 has the Proposal line `Proposal: same as <n>.`, where `<n>` is the number of the earlier gap that carries the proposal. That line is unnumbered and is never offered.
+
+## Step 6: Confirm the checkout and clean up
 
 1. Run `<root>/snapshot.sh <root>/after.txt` and compare it with `<root>/before.txt` using `diff`. Each differing line goes in the report's Checkout section.
 2. Delete the scratch root, then confirm its path no longer exists.
-3. Present the report.
+3. Present the report, ending the message as Step 7, item 1 says.
+
+## Step 7: Hand back the accepted proposals
+
+1. When the report holds at least one numbered proposal, the message that presents it ends with this line after the Checkout section:
+
+   `Reply with accept or reject for each proposal, such as: Accept <a>. Reject <b>.`
+
+   `<a>` and `<b>` are the report's two lowest proposal numbers, so a report offering proposals 1 and 3 shows `Accept 1. Reject 3.`. When the report offers one proposal, the example is `Accept <a>.` with that proposal's number.
+
+   When the report holds no numbered proposal, the report is the drill's last output and the drill asks nothing. A rebuild that was not scored, a Gaps section of `None.`, and gaps that all have no proposal are this case.
+2. When the developer's reply accepts or rejects at least one of the report's numbered proposals and names no number the report does not offer, the drill's response is one fenced code block and nothing else. The block holds the accepted proposals in the Contract changes shape:
+
+   ```
+   **Contract changes:**
+   - `<component path>`
+     - <accepted proposal>
+   ```
+
+   Each nested bullet is one accepted proposal's text after `Proposal <n>: ` in the report, word for word, in proposal-number order. A proposal the reply does not accept is left out of the block. When the reply accepts no proposal, the block holds `**Contract changes:** none`.
+3. When the reply accepts or rejects none of the report's numbered proposals, such as a question, or names a number the report does not offer, the drill answers the reply without a code block, names the proposal numbers the report offers, and ends its response with the line from item 1.
+4. The hand-back writes no file and needs nothing from the scratch root.
 
 ## Report
 
@@ -103,6 +137,7 @@ This drill finds only differences that some test in this repo reaches with its i
    Input: <the recorded call with its arguments, plus the caller call the test makes when it reaches the component through a caller>
    Original outcome: <return value, or error name and message>
    Rebuilt outcome: <return value, error name and message, the load error, or no call>
+   <Proposal <n>: new: <sentence> | Proposal <n>: changed: <new sentence> (was: <listed sentence>) | Proposal: none. Already stated by "<listed sentence>", whose contract test passes on the rebuild. | Proposal: same as <earlier gap number>.>
 
 ### Set aside: tests that reach into internals
 
