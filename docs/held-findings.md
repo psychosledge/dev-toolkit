@@ -148,3 +148,17 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **Baselines:** 2026-11-30, 2 planner runs on an export story, one with a legal note conflicting with an acceptance criterion. Neither asked a question before planning.
 - **Resume when:** a real /plan run asks a pre-planning question with no recommended answer.
 - **From:** story plan-questions-come-with-recommendations.
+
+## Rebuild drill on a path that is not a component
+
+- **File:** coding-agent/commands/rebuild-drill.md, input handling
+- **Modes:** the drill runs on a path with no contract file, or in a repo not on `Enabled: executable`, and rebuilds from nothing.
+- **Resume when:** a real drill run starts on a path with no contract file or in a repo not on `Enabled: executable`.
+- **From:** story rebuild-drill-for-component-contracts.
+
+## Rebuild drill leftovers after an interrupted run
+
+- **File:** coding-agent/commands/rebuild-drill.md, scratch copy and cleanup
+- **Modes:** an interrupted drill leaves its scratch copy behind, and a later drill on the same component collides with it.
+- **Resume when:** a real drill run leaves a scratch copy after it ends, or fails on one a previous run left.
+- **From:** story rebuild-drill-for-component-contracts.

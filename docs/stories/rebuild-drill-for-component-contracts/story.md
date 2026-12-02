@@ -11,7 +11,7 @@ A contract is complete when the component can be rebuilt from it. Running that r
 
 ## What needs to happen
 
-- A command rebuilds one component in an isolated copy of the repo, using only its contract and design records. It then runs the contract tests and reports the gaps.
+- A command rebuilds one component in an isolated copy of the repo, using only the repo's contracts and design records. The rebuild must pass its own contract tests. The drill then compares how the rebuild and the original behave for callers and reports each difference as a gap.
 - Each gap comes with a proposed new requirement for the developer to accept or reject.
 - The drill never changes the developer's real code.
 
