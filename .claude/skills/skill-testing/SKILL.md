@@ -28,11 +28,16 @@ Under a competing incentive, agents negotiate with prohibitions; a recipe leaves
 
 ## The Cycle
 
-**Baseline first.** Before writing the guidance, run the tempting scenario on a fresh subagent without it. Capture what the agent does and says, verbatim. If the baseline doesn't exhibit the failure, there is nothing to fix: stop without writing the guidance.
+**Baseline first.** Before writing the guidance, run the tempting scenario on a fresh subagent without it. Capture what the agent does and says, verbatim. The baseline exhibits the failure when either holds, whatever else the run did:
+
+- Its outcome is wrong.
+- It flags the gap under test, or says its instructions don't cover the case. A correct outcome reached this way is improvised, and the run is a failure.
+
+When neither holds, there is nothing to fix: stop without writing the guidance.
 
 **Write minimal guidance** addressing the failures the baseline actually produced, in the form the table above picks.
 
-**Re-run the same scenario** with the guidance in place. The agent should now behave correctly and, for discipline rules, cite the guidance when tempted.
+**Re-run the same scenario** with the guidance in place. The run passes when all of these hold: the outcome is correct, the agent neither flags the gap under test nor says its instructions don't cover the case, and for a discipline rule the agent cites the guidance when tempted. A run with a correct outcome that still flags the gap, or says its instructions don't cover the case, has not passed. The guidance is incomplete: extend it to the file the flag names, or to the file under test when it names none, then re-run.
 
 **Close loopholes.** A new rationalization in the re-run gets an explicit counter (a rationalization-table row, a red-flag entry), then another re-run. Repeat until no new loopholes appear.
 
