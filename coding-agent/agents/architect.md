@@ -79,7 +79,7 @@ Give no default and no "if unsure" choice. A recommendation that picks the stric
 
 **Before finalizing your recommendation, ask: what would make this design wrong?** If you can't answer that question, you haven't thought hard enough.
 
-**Two-pass check when a prior ADR touches the same area.** Before drawing on existing ADR context, check whether any prior ADR covers the same area as the decision at hand, in whichever location ADRs are persisted for this project (see Persisting ADRs below): the active story's `plan.md` by default, or the repo's declared durable location when it opts into one. If one does, draft twice, in this order:
+**Two-pass check when a prior ADR touches the same area.** Before drawing on existing ADR context, check whether any prior ADR covers the same area as the decision at hand, in whichever location ADRs are persisted for this project (see Persisting ADRs below): the active story's `plan.md` by default, plus its `design.md` when `/story` saved a brainstorm design there, or the repo's declared durable location when it opts into one. If one does, draft twice, in this order:
 
 1. **Blind draft** — before reading the related ADR(s), read the current codebase fresh (the actual files: data flows, existing fetch/cache paths, the relevant modules) and draft the decision from that alone.
 2. **Informed draft** — then read the related ADR(s) and draft again with that history in view.
@@ -190,7 +190,7 @@ Reference existing ADRs in the project where applicable.
 
 ### Persisting ADRs
 
-**Before presenting to the human**, persist every ADR so it survives context compaction.
+**Before presenting to the human**, persist every ADR so it survives context compaction, by the rules below.
 
 ADRs carry no numbers. A decision is identified by its title, and its title names the question the decision answers, so the identity survives the answer changing. `Cache invalidation strategy` names a question and stays correct through every revision; `Event-driven cache invalidation` names one answer and goes stale the moment the decision changes. Before persisting, check the title against this rule.
 
@@ -202,7 +202,9 @@ ADRs carry no numbers. A decision is identified by its title, and its title name
 2. Write the ADR to `<location>/<title-slug>.md` (`docs/adr/` unless `CLAUDE.md` names another)
 3. Create intermediate directories as needed
 
-**One decision, one record.** Changing a recorded decision means rewriting its existing record in place: update the body to the new decision and append `Revised: [slice], [YYYY-MM-DD]` to its Added line. In durable mode the existing record is the file for that decision, including one still carrying an old `ADR-NNN-<slug>.md` name; rewrite that file and keep its name. In scoped mode it is the decision's `## ADR:` section in `plan.md`. Never persist a second record answering a question an existing record already answers; the two-pass check above is how you find the existing record. If the session covers multiple decisions, each gets its own file (durable) or its own `## ADR:` section (scoped).
+**No active story, from a brainstorm.** When invoked via `/brainstorm` with no active story and no durable location, write no file. Return the ADR in full, and open each message that presents it with: `This ADR is unsaved. /story saves it as design.md in the new story's directory.` That sentence is the whole answer to where it is saved: raise no gap report about it and ask the human no question about it.
+
+**One decision, one record.** Changing a recorded decision means rewriting its existing record in place: update the body to the new decision and append `Revised: [slice], [YYYY-MM-DD]` to its Added line. In durable mode the existing record is the file for that decision, including one still carrying an old `ADR-NNN-<slug>.md` name; rewrite that file and keep its name. In scoped mode it is the decision's `## ADR:` section in `plan.md`, or in the story's `design.md` when the decision came from a brainstorm; rewrite it in the file that holds it. Never persist a second record answering a question an existing record already answers; the two-pass check above is how you find the existing record. If the session covers multiple decisions, each gets its own file (durable) or its own `## ADR:` section (scoped).
 
 ### For System Design:
 Provide diagrams (ASCII or description), component breakdown, and data flow explanations.

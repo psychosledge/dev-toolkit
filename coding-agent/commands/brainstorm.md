@@ -22,3 +22,6 @@ Think out loud together. No structure required. No output format expected. The a
 When you're ready to turn the thinking into something concrete, say so — "let's formalize this" or similar. The architect will then produce a formal design spec or ADR and follow the standard approval workflow.
 
 There is no automatic transition. You decide if and when the session produces a formal output.
+
+**After Formalize, with no active story**
+The architect returns the design unsaved. When the developer approves it, the session tells them the design is not saved yet and offers `/story` to draft the story that follows. `/story` saves the design as that story's `design.md`. The session keeps the architect's full ADR text, with every approved revision, for `/story` to save.

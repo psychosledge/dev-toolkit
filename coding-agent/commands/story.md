@@ -24,6 +24,7 @@ The input's shape picks the mode:
 2. One line per authoring principle below (epic test, product framing, PM-legible prose, outcome-level acceptance criteria): ✅ when it passes; ❌ plus the specific problem when it doesn't.
 3. For each ❌, the replacement text for that part of the ticket, paste-ready in a fenced block, for the human to apply in the tracker. An epic gets a proposed split instead: each piece as a full card (Story structure below) in its own fenced block, paste-ready as a new ticket.
 4. The tier question (Process step 6).
+5. When a brainstorm design is pending (Process step 5), the line saying where it is saved.
 
 ---
 
@@ -63,11 +64,12 @@ The input's shape picks the mode:
 2. Check the input against the epic test above. If it describes multiple independently-valuable outcomes, say so and propose splitting into N separate story cards instead of one. Draft each independently (full Story structure per card), present the set together, and let the human approve the split — don't default to bundling just because the input arrived as one request.
 3. If the input is ambiguous, ask focused clarifying questions before drafting — not a list.
 4. Draft the story using the structure above.
-5. Present the draft and ask what to adjust.
+5. Present the draft and ask what to adjust. When the conversation holds an ADR the architect returned as unsaved, and no `/story` run in this conversation has saved it yet, a brainstorm design is pending: the draft's Notes carry the line ``Design: `design.md` in this directory.``, and the presentation says the design is saved as that story's `design.md` on approval. When the input splits into several cards, the design goes with the card whose outcome it most directly decides, and the presentation names that card.
 6. Iterate until the human approves. Approval covers the tier: confirm `core` or `hardened` with the human explicitly before finalizing, and record the confirmed value on the card.
 7. When approved, write `docs/stories/<slug>/story.md` for each approved story (a different docs location named in the repo's `CLAUDE.md` wins). The slug comes from the story title: lowercase, hyphen-separated, at most 40 characters. The file opens with an H1 title and, on the next line, `Tier: <value>` with the confirmed tier. Then:
    - **Draft mode:** the approved card text.
    - **Confirm mode:** a pointer: `Ticket: <KEY> (<link>)`, with the parenthetical omitted when no link is known. It never restates ticket content; the ticket stays the source of truth, including any changes the human pastes into it.
+   - **Pending brainstorm design (step 5):** write each pending ADR's latest version, with every revision the human approved, unchanged to `design.md` in the same directory as that card's `story.md`, one `## ADR:` section per ADR in the order the architect returned them. In confirm mode, add ``Design: `design.md` in this directory.`` on the line after `Ticket:`.
 
-   Present the final card(s) cleanly, or in confirm mode the confirmed ticket key and tier, and the story.md path. Do not create or edit a ticket in any sprint tool; that is the human's step. If a `tracking-config` project memory exists, add each approved story to the live tracker README per the `tracking` skill's workloop checkpoints.
+   Present the final card(s) cleanly, or in confirm mode the confirmed ticket key and tier, and the story.md path, plus the design.md path when one was written. Do not create or edit a ticket in any sprint tool; that is the human's step. If a `tracking-config` project memory exists, add each approved story to the live tracker README per the `tracking` skill's workloop checkpoints.
 8. After approval, offer: "Ready to decompose this into technical slices? Run /plan with this story." If the input was split into multiple cards, offer this per card, and let the human pick which one to start with rather than assuming an order.
