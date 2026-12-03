@@ -113,14 +113,20 @@ The Contract changes group is first in the depth plan. When its section has no e
 
 **c) For each group — present ONE group per response, then stop and wait.** Open every response with a one-line mode header: `**Reviewing PR #<number>**` (Reviewer Mode) or `**Reviewing local changes**` (Owner Mode). Keep the mode anchored every turn rather than relying on the mode recorded once at the start.
 
+**Fix-now queue (Owner Mode).** No fix runs during the walk. The fix-now queue is one numbered list built across every group, and Step 3 runs it once, after consolidation. An item joins it when a design-depth group queues it by default (design-depth item 5) or when the human calls out a fix at any group at either depth, or by number at consolidation.
+
+- When the human's reply queues fixes, open the next response with one line per item, such as `Queued #4: honor Retry-After in handleRetry (src/http/retry.ts:40–58)`, then present the next group in that same response.
+- When a group shows code a queued item will change, say so in one line before that code or finding, such as `Queued #3 changes handleRetry (lines 40–58).`, and describe or show the code as it stands now, with no fix applied.
+- A finding that a queued item makes moot joins the queue as `covered by #3`. A finding that still applies keeps its usual disposition, and is marked `overlaps #3` when it joins the queue.
+
 **Design depth** (Owner Mode default):
 
 1. Name the group and its purpose in one sentence.
 2. State the behavior delta — what observably changed for a user or a calling system, mapped to the AC it implements where one applies.
 3. Trace **one concrete example** through the change: a representative input or scenario with real values, followed step by step to its outcome. Skip only for groups with no runtime behavior (renames, comments, formatting, config-value changes).
 4. Give the design narrative: the shape of the solution, the invariants it adds or relies on, the ADR it executes (when the plan has one), the alternative that was rejected, and what would make this design wrong.
-5. Present the group's findings as a queue, not a per-finding walkthrough: one line each for low-priority issues, and the comment audit as counts (`Comment audit: 2 remove — weak, 1 keep`). Every `Remove` verdict and every low-priority finding on a line this diff touches is queued as an approved `fix now` for Step 3 by default — say so in one line instead of asking per item. A finding that genuinely warrants `defer` or `skip` gets a full-depth-style Recommendation line instead of silently joining the queue. Kill-Matrix removal candidates never join the queue; they wait for the consolidation.
-6. No code blocks in a design-depth response — the code is pull, not push. Close with: "Continue? ('show me X' pastes the code; 'go deep' re-presents this group at full depth.)" and wait. On the last group, close with Step 2d's last-group question instead. On "show me X", paste that code verbatim (exact file path and line range, 10–40 lines, actual file contents) and re-ask. On "go deep", re-present the group at full depth. Pushback on a comment-audit `Keep` verdict triggers the same comment-quality investigation as full-depth step 10. Handle any called-out fix immediately via Step 3 before the next group.
+5. Present the group's findings as a queue, not a per-finding walkthrough: one line each for low-priority issues, and the comment audit as counts (`Comment audit: 2 remove — weak, 1 keep`). Every `Remove` verdict and every low-priority finding on a line this diff touches is queued as an approved `fix now` for Step 3 by default — say so in one line, with each item's queue number, instead of asking per item. A finding that genuinely warrants `defer` or `skip` gets a full-depth-style Recommendation line instead of silently joining the queue. Kill-Matrix removal candidates are never queued by default; they wait for the consolidation.
+6. No code blocks in a design-depth response — the code is pull, not push. Close with: "Continue? ('show me X' pastes the code; 'go deep' re-presents this group at full depth.)" and wait. On the last group, close with Step 2d's last-group question instead. On "show me X", paste that code verbatim (exact file path and line range, 10–40 lines, actual file contents) and re-ask. On "go deep", re-present the group at full depth. Pushback on a comment-audit `Keep` verdict triggers the same comment-quality investigation as full-depth step 10. A fix the human calls out joins the fix-now queue.
 
 **Full depth** (every Reviewer Mode group; an Owner Mode group that met an escalation trigger — restate the trigger under the group's title):
 
@@ -150,7 +156,7 @@ The Contract changes group is first in the depth plan. When its section has no e
 
    For comment-audit findings specifically, Reviewer Mode disposition depends on the verdict. `Remove — wrong` always becomes a proposed comment (Suggestion or Blocker depending on how misleading the claim is) — a false comment is a correctness risk for whoever maintains that code next, regardless of who wrote it. `Remove — weak` does not become a proposed comment by default: note it happened and move on, since raising a stranger's stylistic nit costs them a round-trip for something with no functional effect. Track weak-comment counts across the whole review; if the same weakness recurs three or more times, raise one bundled `Suggestion` in Step 2c's consolidation instead of one `Nit` per instance. `Keep` needs no comment at all.
 
-10. **Owner Mode:** If any findings were surfaced (steps 6–8): ask "Want to fix any of these now, or continue?" Wait for an explicit answer — do not move on or start fixes without one. If the human calls out a fix, handle it immediately via Step 3 before proceeding to the next group. If the human pushes back on a `Keep` verdict specifically, that's not a fix request, it's a request to investigate: invoke the `comment-quality` skill and dig until the disposition resolves to one of removed, corrected, or identified tech debt (folds into Step 3b). This exploration is opt-in, triggered only by an explicit pushback — never run it automatically just because a comment was defended. If no findings: "Ready to move on?" On the last group, close with Step 2d's last-group question instead.
+10. **Owner Mode:** If any findings were surfaced (steps 6–8): ask "Queue any of these, or continue?" Wait for an explicit answer. A fix the human calls out joins the fix-now queue. If the human pushes back on a `Keep` verdict specifically, that's not a fix request, it's a request to investigate: invoke the `comment-quality` skill and dig until the disposition resolves to one of removed, corrected, or identified tech debt (folds into Step 3b). This exploration is opt-in, triggered only by an explicit pushback — never run it automatically just because a comment was defended. If no findings: "Ready to move on?" On the last group, close with Step 2d's last-group question instead.
 
    **Reviewer Mode:** If any comments were proposed: ask "Do you agree with these, or any questions/concerns?" Use the answer to refine, merge, or drop drafts — this is not a posting decision, so don't frame it as one ("post", "approve", etc.). Findings may need rephrasing or grouping once later groups are in, so keep everything as drafts until Step 2c. Pushback on a `Keep` verdict triggers the same investigation described above, resolving to removed, corrected, or noted as tech debt — Reviewer Mode records no deferred findings of its own, so a tech-debt outcome here becomes a proposed comment instead. If no findings: "Ready to move on?"
 
@@ -159,25 +165,25 @@ The Contract changes group is first in the depth plan. When its section has no e
 **d) Quiz offer (Owner Mode only, folded into the last group's closing question):** The last group's response ends with one question that carries the group's own options and the quiz offer. Step 2d never takes a response of its own.
 
 - Design depth: "That's the last group. Ask me how any part of this change works, or say 'continue' to consolidate. ('show me X' pastes the code; 'go deep' re-presents this group at full depth.)"
-- Full depth with findings: "That's the last group. Want to fix any of these now? Otherwise, ask me how any part of this change works, or say 'continue' to consolidate."
+- Full depth with findings: "That's the last group. Queue any of these? Otherwise, ask me how any part of this change works, or say 'continue' to consolidate."
 - Full depth without findings: "That's the last group. Ask me how any part of this change works, or say 'continue' to consolidate."
 
-Every re-ask on the last group (after "show me X", "go deep", a fix, or a `Keep` investigation) closes with the same question. Answer every probe by reading the actual files, and paste the code that backs the explanation. An explanation that turns out wrong, or that you can't back with code you've read, is a finding. Give it a Recommendation line like any other. Close each answer with "More questions, or 'continue' to consolidate?" On "continue", consolidate in the next response.
+Every re-ask on the last group (after "show me X", "go deep", a queued fix, or a `Keep` investigation) closes with the same question. Answer every probe by reading the actual files, and paste the code that backs the explanation. An explanation that turns out wrong, or that you can't back with code you've read, is a finding. Give it a Recommendation line like any other. Close each answer with "More questions, or 'continue' to consolidate?" On "continue", consolidate in the next response.
 
 **e) After all groups, consolidate:**
 - 2–3 sentence summary of the full change
 - Any remaining issues not already addressed during the walk-through:
   - **Blockers** (failing tests, unmet AC)
-  - **Owner Mode:** the fix-now queue from design-depth groups, one line per item — this is the human's one look at the batch before Step 3 runs it
+  - **Owner Mode:** the fix-now queue, numbered as built during the walk, one line per item with any `covered by` or `overlaps` mark. This is the human's one look at the batch before Step 3 runs it. Recommended fixes and Kill-Matrix removal candidates continue its numbering.
   - **Owner Mode:** Recommended fixes (quality issues, verifier refactoring suggestions, test coverage gaps) and optional improvements
-  - **Kill-Matrix removal candidates**, from the verifier's `## Kill-Matrix` section, one numbered line each under their own heading. **Owner Mode:** a candidate never joins the fix-now queue, and its test is removed only when the human calls out its number. **Reviewer Mode:** each candidate is a draft `Suggestion` comment.
+  - **Kill-Matrix removal candidates**, from the verifier's `## Kill-Matrix` section, one numbered line each under their own heading. **Owner Mode:** a candidate joins the fix-now queue only when the human calls out its number. **Reviewer Mode:** each candidate is a draft `Suggestion` comment.
   - Comment audit tally: comments removed (wrong), removed (weak), kept. **Reviewer Mode:** plus any bundled `Suggestion` raised here for a weak-comment pattern that recurred three or more times across the review.
   - If nothing remains: "No outstanding issues — the implementation looks clean."
 
 **Owner Mode:** The consolidation question depends on the fix-now queue. It never mentions committing. "Approve to commit?" is asked only in Step 4.
 
-- Fix-now queue has items: "Anything else to address? Call out by number to change an item's disposition, or say 'fix' to run the fix-now queue." On "fix", Step 3 starts.
-- Fix-now queue is empty: "Anything else to address? Call out by number, or say 'continue'." A called-out fix goes through Step 3. On "continue", skip Step 3 and go to Step 3b.
+- Fix-now queue has items: "Anything else to address? Call out by number to queue an item or change an item's disposition, or say 'fix' to run the fix-now queue." On "fix", Step 3 starts.
+- Fix-now queue is empty: "Anything else to address? Call out by number, or say 'continue'." A called-out item joins the fix-now queue, and the question becomes the one above. On "continue", skip Step 3 and go to Step 3b.
 
 **Reviewer Mode:** Ask: "Any comments to add or edit? Call out by number, or say 'continue' to move to per-comment wording review." This is a scope check, not a posting decision — Step 3 still walks each comment individually for exact wording before anything posts. Never use the word "post" in this question; it is reserved for Step 3's own gate.
 
@@ -187,20 +193,13 @@ Every re-ask on the last group (after "show me X", "go deep", a fix, or a `Keep`
 
 Keep a running list of files changed during this fix session.
 
-The fix-now queue from design-depth groups counts as approved once the human answers "fix" at consolidation; run it first, then any fixes the human called out.
+The fix-now queue counts as approved once the human answers "fix" at consolidation. It holds every fix queued during the walk and every item called out at consolidation.
 
 **The fix-now queue runs as one batch, in one response:**
-1. Invoke the **coder** subagent once with every queue item, each with its exact file and issue.
-2. After the coder finishes, do one combined re-walk: for each item, show the updated code and say what changed in one line.
+1. Invoke the **coder** subagent once with every queue item, each with its exact file and issue. A `covered by #N` item goes in as context on #N. An `overlaps #N` item is listed next to #N.
+2. After the coder finishes, do one combined re-walk: for each item, show the updated code and say what changed in one line. A `covered by #N` item names the change in #N that resolved it.
 3. Add the changed files to the fix session list.
-4. Ask once: "Good? Anything else to adjust?"
-
-**Each fix the human called out runs on its own:**
-1. Invoke the **coder** subagent with specific, scoped instructions — reference the exact file and issue
-2. After the coder finishes, do a targeted re-walk: show the updated code, explain what changed. Keep it brief — context is already established.
-3. Add the changed files to the fix session list.
-4. Ask: "Good? Anything else to adjust?"
-5. Repeat for remaining fixes.
+4. Ask once: "Good? Anything else to adjust?" Adjustments the human asks for run as another batch through these four steps.
 
 Once all requested fixes are done, ask with your recommendation on its own line:
 
@@ -213,7 +212,7 @@ The label must be `yes` or `no`, keyed to what the fix session changed:
 
 If **yes**: recompute the fingerprint and compare it to the verifier baseline from Step 1. If it is unchanged (no commits and no working-tree edits since the last verifier run), the full verifier report is still valid — skip re-invoking the verifier and proceed directly to the targeted re-walk below. If it changed, re-invoke the **verifier** subagent as a clean pass, passing it the list of files changed during this fix session and every finding from this review's earlier verifier runs with its disposition (fixed, declined, deferred, recorded). The verifier's Clean Pass section sets the scope. Update the verifier baseline.
 
-Either way, walk through the files changed during this fix session using the same per-group format from Step 2 (show code, explain, surface verifier findings, give recommendations). If new issues come up, go through the per-group decision point and fix as needed, then offer another clean pass. Repeat until the human is satisfied or declines.
+Either way, walk through the files changed during this fix session using the same per-group format from Step 2 (show code, explain, surface verifier findings, give recommendations). If new issues come up, handle them at the per-group decision point, which queues fixes as in Step 2c. After the last file, consolidate the new queue per Step 2e, and on "fix" run it through the four steps above, then offer another clean pass. Repeat until the human is satisfied or declines.
 
 If **no**: proceed to Step 3b.
 
