@@ -6,3 +6,4 @@
 - `implied-scope-for-every-story`: after `explicit-scope-boundary-on-stories`
 - `demo-notes-show-scope-and-rough-edges`: after `explicit-scope-boundary-on-stories`
 - `improvised-baselines-count-as-failures`
+- `blind-drafts-stay-blind`

@@ -181,3 +181,12 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **Modes:** a team on `Enabled: executable` in a Java, Go, or Rust repo has no contract file name or test name rule, and Maven, Gradle, and Cargo do not find tests in a component's own directory by default.
 - **Resume when:** a Java, Go, or Rust repo adopts `Enabled: executable`. Design against that repo's layout and build tool.
 - **From:** story contracts-for-java-go-rust-components, closed with no change.
+
+## No step adds a story's line to the stories README
+
+- **File:** repo `CLAUDE.md`, Working in this repo, the `docs/stories/README.md` bullet; coding-agent/commands/story.md, Process step 7
+- **Modes:** `/story` writes `story.md` but no instruction says which step adds the story's line to `docs/stories/README.md`, or creates the README when absent. A run skips the line or stops to ask.
+- **Proposed fix:** "`/story` adds each approved story's line when it writes `story.md`, creating the README when it is absent."
+- **Baselines:** 2026-12-03, 4 `/story` fixture runs with an empty `docs/` mirror created the README and added a line on their own call. One stopped to ask and raised a gap report. Real runs in this repo, where the README exists, have added their lines without flagging.
+- **Resume when:** a real `/story` run asks where the README line goes, or skips it.
+- **From:** gap report, brainstorm-designs-persist-to-story verification run E.
