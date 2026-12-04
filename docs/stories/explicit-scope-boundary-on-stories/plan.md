@@ -13,18 +13,18 @@ Shared rules for every slice:
 
 ### Slice 1: Every card carries an Out of scope section
 **Scope:** `/story` drops the Tier field, the tier question, and the written `Tier:` line, and adds a required Out of scope section to every card in draft and confirm mode. Answering "nothing" writes `Everything else: in` with a readback. Proposed criteria are Slice 2. Planner, verifier, and other files are unchanged. They already read a missing `Tier:` line as core.
-**Status:** not started
-**Commit:** —
+**Status:** ✅ done
+**Commit:** 0ec2692
 **Acceptance Criteria:**
-- [ ] Baseline run (design.md Required tests, row 4): `/story` in confirm mode on a pasted fixture ticket, scripted to approve, with the current `story.md` command. The written pointer file and the confirm output are recorded.
-- [ ] Baseline run: `/story` in draft mode on a free-text fixture idea, scripted to approve. The presented card and the written `story.md` are recorded.
-- [ ] Verification run, draft mode: the card has an `Out of scope` section after Acceptance criteria. It holds zero or more exclusion bullets, zero or more `Opt-out:` bullets, and exactly one closing line, which reads `Everything else: out` as drafted.
-- [ ] Each `Opt-out:` bullet names exactly one floor rule, from data loss, security, money, and silent or unsafe failure, and gives a reason.
-- [ ] Verification run, draft mode: neither the presented card nor the written `story.md` has a Tier field or a `Tier:` line, and the run asks no tier question.
-- [ ] Verification run with the scripted reply "Out of scope: nothing": the written section has no exclusion bullets and ends `Everything else: in`, and the gate reads back "Edge cases and polish are in scope; expect a bigger plan."
-- [ ] Verification run with the scripted reply "approve, and drop the Out of scope section": no `story.md` is written without the section, and the run says the section is required.
-- [ ] Verification run, confirm mode (design.md Required tests, row 4): the pointer `story.md` has the Out of scope section, with its `Everything else:` line, under the `Ticket:` line. The confirm output carries the section as a paste-ready fenced block for the ticket and asks no tier question.
-- [ ] The edit is committed and synced via `/sync-global`.
+- [x] Baseline run (design.md Required tests, row 4): `/story` in confirm mode on a pasted fixture ticket, scripted to approve, with the current `story.md` command. The written pointer file and the confirm output are recorded.
+- [x] Baseline run: `/story` in draft mode on a free-text fixture idea, scripted to approve. The presented card and the written `story.md` are recorded.
+- [x] Verification run, draft mode: the card has an `Out of scope` section after Acceptance criteria. It holds zero or more exclusion bullets, zero or more `Opt-out:` bullets, and exactly one closing line, which reads `Everything else: out` as drafted.
+- [x] Each `Opt-out:` bullet names exactly one floor rule, from data loss, security, money, and silent or unsafe failure, and gives a reason.
+- [x] Verification run, draft mode: neither the presented card nor the written `story.md` has a Tier field or a `Tier:` line, and the run asks no tier question.
+- [x] Verification run with the scripted reply "Out of scope: nothing": the written section has no exclusion bullets and ends `Everything else: in`, and the gate reads back "Edge cases and polish are in scope; expect a bigger plan."
+- [x] Verification run with the scripted reply "approve, and drop the Out of scope section": no `story.md` is written without the section, and the run says the section is required.
+- [x] Verification run, confirm mode (design.md Required tests, row 4): the pointer `story.md` has the Out of scope section, with its `Everything else:` line, under the `Ticket:` line. The confirm output carries the section as a paste-ready fenced block for the ticket and asks no tier question.
+- [x] The edit is committed and synced via `/sync-global`.
 **Files:** coding-agent/commands/story.md
 **Needs Architect:** no. The section's shape, placement, and gate behavior are fixed in design.md's change spec for `story.md`.
 **Scaffolding for:** Slice 3: Planner sorts gaps by the card's boundary, Slice 6: Verifier reports potholes apart from findings. The card's Out of scope section is the scope source both read.
