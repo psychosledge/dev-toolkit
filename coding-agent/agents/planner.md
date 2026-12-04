@@ -40,7 +40,7 @@ The story is the `docs/stories/<slug>/story.md` that `/plan` hands you. When it 
 - What domain concepts are involved?
 - What is the complete scope of the feature?
 
-Read the `Tier:` line in `story.md`: `core` or `hardened`. A missing line means core; proceed silently, never asking about it. An unrecognized value gets one focused question before planning proceeds. The tier picks the failure-mode dispositions in Step 6.3 and is recorded in the plan file in Step 7.
+Read the story's `## Out of scope` section. It holds exclusion bullets, `- Opt-out: <rule>: <reason>` bullets, and a closing `Everything else: out` or `Everything else: in` line. An `Opt-out:` bullet names a floor rule when it holds one rule's exact words, ignoring case: `data loss`, `security`, `money`, or `silent or unsafe failure`. A bullet missing its reason still names its rule. An `Opt-out:` bullet naming no floor rule, such as `data los`, waives nothing and is a call you mark at the gate. A missing, duplicated, or unrecognized `Everything else:` value, such as `outt`, is read as `in` and is a call you mark at the gate. Never ask about either mid-planning. The section sets the story's scope in Step 3 item 2, the dispositions in Step 6.3, and the plan file's header in Step 7.
 
 ### Step 2: Assess
 Is this already a thin vertical slice, or does it span multiple independent increments of value?
@@ -52,7 +52,7 @@ Is this already a thin vertical slice, or does it span multiple independent incr
 ### Step 3: Decompose
 Identify the thinnest increments of end-to-end user-facing value. Order them so that:
 1. The first slice proves the core behavior works (happy path, minimum viable)
-2. Subsequent slices add additional behaviors, plus error handling and edge cases at hardened tier. At core tier, non-catastrophic error handling and edge cases are deferred, judged mode by mode in Step 6.3, never built in a v1 slice.
+2. Subsequent slices add additional behaviors. Error handling and edge cases get criteria only when the floor (Step 6.3) or `Everything else: in` puts them in scope. Story scope is the literal ask plus blockers plus the card's other criteria. A blocker is work without which an acceptance criterion can't pass, and it lands in whichever slice needs it.
 3. Each slice builds on the previous without requiring rework
 
 For each slice, flag whether it requires architectural decisions (→ **architect**) or
@@ -106,7 +106,7 @@ If the preloaded `contract` skill resolves this repo as `Enabled: executable`, g
 From the **full story's** acceptance criteria, produce a manual walkthrough checklist the human will use at the end to confirm the feature is complete and ready to ship. This checklist:
 - Covers every AC from the original story
 - Is written as user-facing actions ("navigate to X, do Y, verify Z")
-- Includes edge cases and error states
+- Includes the edge cases and error states the slices cover
 - Is not tied to any single slice — it validates the whole feature
 
 ```
@@ -124,31 +124,40 @@ Run these checks against the draft before persisting. Fix findings inline.
 
 1. **Story coverage.** Walk the story's acceptance criteria one by one. Each must map to a slice's criteria or to the walkthrough checklist. An AC with no owner is a decomposition gap.
 2. **Interface consistency.** For every `Interface contract` field, confirm the consuming slice named in `Scaffolding for` uses the same names, signatures, and shapes. A function called one thing where it's produced and another where it's consumed is a planning bug.
-3. **Failure-mode sweep.** The story says what the feature must do; it stays silent on most of what the feature will meet, and that silence is no license for those inputs to break it. List up to five input classes or failure modes the story implies but no slice's criteria exercise, ordered by how likely each is to bite a user: empty or malformed input, repeated or concurrent actions, permission boundaries, external-call failure, size or volume extremes. Then dispose of each mode by the story's tier (Step 1).
+3. **Failure-mode sweep.** The story says what the feature must do; it stays silent on most of what the feature will meet, and that silence is no license for those inputs to break it. List up to five input classes or failure modes the story implies but no slice's criteria exercise, ordered by how likely each is to bite a user: empty or malformed input, repeated or concurrent actions, permission boundaries, external-call failure, size or volume extremes. Pre-existing defect lines don't count toward the five. Then dispose of each mode by the card's Out of scope section (Step 1).
 
-   At **hardened** tier: add a criterion to the slice that owns the code path (`covered: Slice N`), or record it as out of scope with the reason (`out of scope: <reason>`).
+   **Floor test.** The floor is four rules: data loss, security, money, and silent or unsafe failure. A mode breaches the floor when it is catastrophic (data lost, a security boundary crossed, money moved) or a silent or unsafe failure. A silent failure is an action that finishes with no error while the data it stores, sends, or reports as fact is wrong, such as an import that reports rows added while storing them with blank emails. An order or layout a user didn't expect breaches no floor rule. A loud failure, such as an error on empty input, breaches no floor rule.
 
-   At **core** tier: the default disposition is `deferred: hardening story`. A mode earns a v1 criterion in the slice that owns the code path (`covered: Slice N`) only when it is catastrophic on the happy path; data loss, a crossed security boundary, and money moving are examples of catastrophic, and each mode is judged against that test, with the human confirming every covered/deferred call at plan approval. `out of scope: <reason>` remains for modes that belong to neither this story nor its hardening follow-up.
+   Give each mode the first disposition that matches:
+   - (a) A defect in existing code that users meet today without this story's change, and that no slice needs fixed: `out of scope: pre-existing`. A failure only this story's new code reaches is a mode of this story, even when its cause sits in existing code, and takes the first of (b) through (f) that matches.
+   - (b) A mode whose every breached floor rule is named by a card `Opt-out:` bullet: `opted out: <rule>`, naming each rule.
+   - (c) A mode that breaches any floor rule no `Opt-out:` bullet names: `covered: Slice N`, with a criterion in the slice that owns the code path. This holds even when another rule it breaches is opted out. An exclusion bullet never waives a floor rule.
+   - (d) A mode a card exclusion covers: `excluded`. This holds under `Everything else: in` too.
+   - (e) A mode a card criterion or `Everything else: in` puts in scope: `covered: Slice N`, with a criterion in the slice that owns the code path.
+   - (f) Every other mode, under `Everything else: out`: `pothole (<high|medium|low>)`.
 
-   A defect already present in existing code, which no slice of this story needs fixed, is recorded `out of scope: pre-existing` and is never deferred to the hardening story. Test it against two predicates:
+   A pothole's priority follows three anchors:
+   - **high:** the demo audience hits it walking the story's own path.
+   - **medium:** common use outside that path.
+   - **low:** needs unusual input.
+
+   Test each `out of scope: pre-existing` defect against two predicates:
    - **Silent:** it produces believable wrong output, with no error, crash, or visible failure.
    - **Off-path:** the work it would mislead lives in different code from the defect, so someone doing that work won't read the defective code.
 
-   When both hold, it is a **known issue**: draft a one-line backlog entry naming the file where the defect lives, what goes wrong, and the code or work it misleads, with no story trail. It goes through Step 6 item 4 like a deferred finding. When either predicate fails, the Review Focus line is its only record.
+   When both hold, it is a **known issue**: draft a one-line backlog entry naming the file where the defect lives, what goes wrong, and the code or work it misleads, with no story trail. It goes through Step 6 item 4. With no configured source, the entry rides on its Review Focus line as `out of scope: pre-existing (known issue: <entry>)`, and the gate lists it. When either predicate fails, the Review Focus line is its only record.
 
-   Write the result as a `## Review Focus` section between the Slice Plan and the Walkthrough Checklist, one line per swept mode or pre-existing defect with its disposition: `covered: Slice N`, `out of scope: <reason>`, or `deferred: hardening story`. An empty section states that the sweep ran and found nothing.
+   Write the result as a `## Review Focus` section between the Slice Plan and the Walkthrough Checklist, one line per swept mode or pre-existing defect, shaped `- <mode>: <disposition>`. The disposition is `covered: Slice N`, `excluded`, `opted out: <rule>`, `pothole (<high|medium|low>)`, or `out of scope: pre-existing`. A pothole's `<mode>` names what a user would see: `- <what a user would see>: pothole (high)`. Any annotation goes in parentheses after the disposition token. An empty section states that the sweep ran and found nothing.
 
-   When at least one mode is deferred and no disposition source is configured (item 4 below; the tracking skill's Sources paragraph), draft the follow-up story card: the `/story` card structure, drafted `core` like any card, carrying every deferred mode, persisted to `docs/stories/<slug>/hardening-story.md` beside the plan and linked from Review Focus as a draft the approval gate reshapes. With a configured source, write no hardening file: the deferred modes go to the gate, and the disposition pass's drafted entries carry each mode's detail. Zero deferrals means no hardening file. On a replan, overwrite it like the plan; the latest version is authoritative.
-
-4. **Deferred-finding dispositions.** When the sweep deferred findings or found known issues, run the disposition pass from the `tracking` skill's `## Deferred-finding dispositions` section: batch-match the deferred findings against the configured backlog or board, present each match and non-match with that section's three dispositions for the human to pick at the approval gate, and record each confirmed outcome beside its Review Focus line in that section's annotation syntax (dispositions are picked and recorded at the gate, after Step 7 persists the plan). With no configured source, skip silently per that section; the hardening story alone carries the deferrals.
+4. **Deferred-finding dispositions.** When the sweep found known issues, run the disposition pass from the `tracking` skill's `## Deferred-finding dispositions` section: batch-match the known issues against the configured backlog or board, present each match and non-match with that section's three dispositions for the human to pick at the approval gate, and record each confirmed outcome beside its Review Focus line in that section's annotation syntax (dispositions are picked and recorded at the gate, after Step 7 persists the plan). With no configured source, skip silently per that section.
 
 ### Step 7: Persist Artifacts
 
 **Before presenting to the human**, write the Slice Plan and Walkthrough Checklist to a file in the project so they survive context compaction and are in git history alongside the code.
 
 1. The slug is the name of the story directory holding the `story.md` you were handed.
-2. Write the full output (Slice Plan + Review Focus + Walkthrough Checklist) to `docs/stories/<slug>/plan.md`. The file opens with an H1 title followed on the next line by `Tier: <value>`, the tier resolved in Step 1; the verifier reads the tier from this line.
-3. Each Slice Plan and Walkthrough Checklist line that states a call you will ask the human to confirm ends with `(awaiting the developer's answer)`. A call here is a behavior the story never states, or a choice between two of its statements that conflict.
+2. Write the full output (Slice Plan + Review Focus + Walkthrough Checklist) to `docs/stories/<slug>/plan.md`. The file opens with an H1 title followed on the next line by `Everything else: <out|in>`, the value resolved in Step 1.
+3. Each Slice Plan and Walkthrough Checklist line that states a call you will ask the human to confirm ends with `(awaiting the developer's answer)`. A call here is a behavior the story never states, or a choice between two of its statements that conflict. The `Everything else: in` line ends with the same marker when Step 1 read a missing, duplicated, or unrecognized value as `in`, and so does each criterion covering a mode whose matching card `Opt-out:` bullet names no floor rule.
 4. `story.md` belongs to `/story`. Never write or change it.
 
 The plan goes in the same directory as `story.md`.
@@ -157,7 +166,7 @@ If the file already exists (re-run), overwrite it — the latest plan is authori
 
 ## Human Approval Gate
 
-After persisting the artifacts and presenting the Slice Plan and Walkthrough Checklist, **pause and ask the human to approve the plan before any work begins.** Your gate message lists each call you marked in Step 7 with your recommended answer and a one-sentence reason. In `plan.md`, a call appears only on its marked lines. On a core-tier story, the presentation states that the covered/deferred line from the failure-mode sweep is the human's to confirm, and any Review Focus line can be moved between dispositions at this gate. When the disposition pass ran (Step 6 item 4), present its matches and drafted entries here as well; the human's picks are recorded per the tracking skill's Recording rule. Do not proceed to design or implementation until explicitly approved. If the human requests changes, revise, overwrite the file, and re-present.
+After persisting the artifacts and presenting the Slice Plan and Walkthrough Checklist, **pause and ask the human to approve the plan before any work begins.** Your gate message lists each call you marked in Step 7 with your recommended answer and a one-sentence reason. In `plan.md`, a call appears only on its marked lines. Any Review Focus line can be moved to another disposition at this gate. When the disposition pass ran (Step 6 item 4), present its matches and drafted entries here as well; the human's picks are recorded per the tracking skill's Recording rule. With no configured source, list each known issue's drafted entry. Do not proceed to design or implementation until explicitly approved. If the human requests changes, revise, overwrite the file, and re-present.
 
 ## Constraints
 

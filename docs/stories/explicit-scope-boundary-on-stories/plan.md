@@ -282,3 +282,29 @@ Failure-mode sweep, core tier. The developer confirms each covered/deferred call
 - [ ] Run `/auto-slice` on an `Everything else: out` story whose code leaves an edge case unhandled. The gap is in `plan.md` under Potholes and in the end report, with no fix attempt.
 - [ ] Run `/code-review` on that branch. Quality problems in written code get `fix now`, and an out-of-scope completeness gap gets `pothole`, worded as what a user would see, with a size. One merged list is sent before commit, with no per-item questions.
 - [ ] Open `docs/stories/retire-the-ledger-contract-format/story.md`. It ends `Everything else: out` and has no `Tier:` line. `docs/held-findings.md` has none of the four light-lane-era entries.
+
+## Rulings
+
+> Ruling (Slice 3): The orchestrator dispatches the baseline and verification planner runs, and the coder writes the `planner.md` edit from the baseline evidence and design.md. Why: a subagent can't spawn the fresh per-run subagents `skill-testing` requires. Cost if wrong: none to the file. Only who dispatches the runs changes.
+
+> Ruling (Slice 3): Each run reads the planner file under test from a path as its first action. Why: the run gets the full text that way, and eight runs don't repeat 180 lines. Cost if wrong: low. A run could skim the file, which the read-in-full instruction and the output check guard against.
+
+> Ruling (Slice 3): Fixture story A's Notes name each code-path mode (zero-byte file, same-email overwrite, `E-mail` header, Windows-1252 file, `count()` defect), and the fixture code has each one. Why: the sweep picks up to five modes by judgment, and the ACs grade dispositions. Cost if wrong: low. Discovery of unstated modes goes untested in this slice, and this slice doesn't change it.
+
+> Ruling (Slice 3): Fix round 1 adds two rules beyond design.md's planner change spec: a known issue with no configured source rides on its Review Focus line as `(known issue: <entry>)`, and the walkthrough includes only the edge cases the slices cover. Why: every verification run flagged the dropped known-issue entry, and run E flagged the walkthrough conflict, and a flagged gap fails a `skill-testing` run. Cost if wrong: low. Two sentences in `planner.md` that Slice 5 or a later story can reword.
+
+> Ruling (Slice 3): Fix round 1 narrows disposition (a) to defects users meet today without this story's change, makes (b) require every breached floor rule to be opted out, and defines a silent failure by wrong stored, sent, or reported data, with ordering and layout outside the floor. Why: four of six import runs filed story A's zero-byte crash as pre-existing, runs A and C found the multi-rule waiver, and run G pulled sort order into the floor. design.md leaves all three unspecified. Cost if wrong: medium. The verifier's floor wording in Slice 6 must match these words.
+
+> Ruling (Slice 3): Round 2 re-ran stories A, B, C, E, and G. D's marker and F's slice count stand on their round 1 runs. Why: the fix round changed only the disposition rules, the floor definition, the known-issue line, the cap, and the walkthrough bullet, none of which decides D's header marker or F's slice count. Cost if wrong: low. Each could regress only through dispositions, and those are graded on A, B, C, and E.
+
+> Ruling (Slice 3): A run note about planner behavior this slice didn't change (sweep reach, Step 7.3 call breadth, cap counting for excluded modes, priority of merged modes) fails no run and goes to Deferred findings. Why: `skill-testing` fails a run on the gap under test, and these are pre-existing rules outside the disposition change. Cost if wrong: low. Each is recorded for a later story.
+
+## Deferred findings
+
+- (Slice 3) `coding-agent/agents/planner.md:129, :145`: the floor test's silent-failure definition and the known-issue **Silent** predicate give "silent" two meanings in one step. Ruling: waits for Slice 6, which copies the floor wording and can rename the predicate in the same pass. Low.
+- (Slice 3) `coding-agent/agents/planner.md:43, :160`: an `Opt-out:` naming no floor rule that matches no swept mode leaves no marked line, so the gate never shows the typo. Ruling: waits for Slice 4, which owns the gate presentation. Low.
+- (Slice 3) `coding-agent/agents/planner.md:129`: "unsafe failure" is undefined while "silent" is defined. Ruling: waits for Slice 6, so the planner and verifier define it in the same words. Low.
+- (Slice 3) `coding-agent/agents/planner.md:55`: Step 3 item 2's "only when the floor or `Everything else: in`" omits card criteria, which disposition (e) includes. Ruling: design.md's wording, and the next sentence reconciles it. Waits for a reword with card 2's implied-rule clause. Low.
+- (Slice 3) Test evidence: round 2 gate messages were not saved, so "the run doesn't mention a hardening story" and the gate's known-issue listing were graded from the run reports only. Ruling: the reports were read in full in this session, and none mentions a hardening story. Low.
+- (Slice 3) Unexercised rules (verifier Kill-Matrix, coder `uncaught:`): an `Opt-out:` with no reason, a missing or duplicated `Everything else:` value, (b) with two opted-out rules (separator unspecified), an exclusion matching a floor-breaching mode, the **high** pothole anchor, Step 6.4 with a configured source, and the coder's note that "matching" an opt-out to a mode is left to judgment. Ruling: each is a reading of one stated rule that no fixture hit. Waits for a real run or a later slice's fixtures. Low.
+- (Slice 3) Run notes on rules this slice didn't change: sweep reach for pre-existing defects (run G), Step 7.3 call-marker breadth under `Everything else: in` (runs C, F), whether excluded modes count toward the five-mode cap, and the priority of a merged mode (run B). Ruling: pre-existing planner rules outside the disposition change. Low.
