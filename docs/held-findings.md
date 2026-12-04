@@ -190,3 +190,12 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **Baselines:** 2026-12-03, 4 `/story` fixture runs with an empty `docs/` mirror created the README and added a line on their own call. One stopped to ask and raised a gap report. Real runs in this repo, where the README exists, have added their lines without flagging.
 - **Resume when:** a real `/story` run asks where the README line goes, or skips it.
 - **From:** gap report, brainstorm-designs-persist-to-story verification run E.
+
+## A design-gate ruling that contradicts the story
+
+- **File:** coding-agent/commands/slice.md, Step 1; coding-agent/agents/architect.md, Human Approval Gate
+- **Modes:** the human's message at the architect's invocation changes a decision that `story.md` acceptance criteria, its Notes, or the slice entry's Files line still state. The architect lists the edits those lines need and leaves `story.md` alone, but no step says who applies them before the coder starts, so the verifier later checks the slice against stale criteria.
+- **Proposed fix:** the architect lists each contradicted line with replacement wording at the gate, and `/slice` applies the approved wording to `story.md` and `plan.md` before Step 2.
+- **Baselines:** 2026-12-04, 2 architect fixture runs whose prompt carried a change of mind contradicting `story.md`. Both listed the stale lines, and one raised a gap report.
+- **Resume when:** a real `/slice` run reaches the coder or verifier with acceptance criteria the approved design contradicts.
+- **From:** gap report, blind-drafts-stay-blind verification runs.
