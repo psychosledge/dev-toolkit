@@ -4,3 +4,4 @@
 - `explicit-scope-boundary-on-stories`
 - `implied-scope-for-every-story`: after `explicit-scope-boundary-on-stories`
 - `demo-notes-show-scope-and-rough-edges`: after `explicit-scope-boundary-on-stories`
+- `test-runs-leave-a-checkable-record`
