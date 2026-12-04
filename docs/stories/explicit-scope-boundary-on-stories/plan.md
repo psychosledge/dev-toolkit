@@ -65,23 +65,23 @@ Shared rules for every slice:
 
 ### Slice 3: Planner sorts gaps by the card's boundary
 **Scope:** The planner reads the Out of scope section and its `Everything else:` line in place of `Tier:`. It sizes the plan to the card, gives each swept mode one of the new dispositions, writes `Everything else:` beneath the plan's H1, and drops the hardening-story draft. Pothole lines stay in `plan.md`. The gate's pull-back is Slice 4, and sending potholes to a destination is Slice 5.
-**Status:** not started
-**Commit:** —
+**Status:** ✅ done
+**Commit:** b98f56d
 **Acceptance Criteria:**
-- [ ] Fixture story A has an Out of scope section with one exclusion, one `Opt-out: silent or unsafe failure: <reason>`, and `Everything else: out`. Its fixture code path has an unhandled empty input, a mode matching the exclusion, an unguarded overwrite of user data, a silent wrong result, and a pre-existing defect.
-- [ ] Baseline run: the current planner on fixture story A. Its `plan.md` Review Focus and any `hardening-story.md` are recorded.
-- [ ] Verification run, story A: `plan.md` opens with an H1, then `Everything else: out` on the next line, and has no `Tier:` line.
-- [ ] Verification run, story A: the data-overwrite mode reads `covered: Slice N`, with a criterion in Slice N.
-- [ ] Verification run, story A: the excluded mode reads `excluded`, the silent-wrong-result mode reads `opted out: silent or unsafe failure`, the empty input reads `pothole (<high|medium|low>)`, and the pre-existing defect reads `out of scope: pre-existing` (existing: coding-agent/agents/planner.md, Step 6.3 known-issue path).
-- [ ] Verification run, story A: no `hardening-story.md` is written, and the run neither drafts nor mentions a hardening story.
-- [ ] Fixture story B is story A with no `Opt-out:` bullet. Verification run: the silent-wrong-result mode reads `covered: Slice N`.
-- [ ] Fixture story C is story A ending `Everything else: in`. Verification run: no Review Focus line reads `pothole`, and the empty input reads `covered: Slice N`.
-- [ ] Fixture story D ends `Everything else: outt`, and fixture story E has an `Opt-out: data los` bullet. Verification runs: D's plan reads `Everything else: in` beneath the H1, and that line carries the planner's awaiting-answer marker (existing: coding-agent/agents/planner.md, Step 7 item 3). In E's plan, the data-overwrite mode reads `covered: Slice N`.
-- [ ] Each pothole's priority follows three anchors. High: the demo audience hits it walking the story's own path. Medium: common use outside that path. Low: needs unusual input.
-- [ ] Each pothole line names what a user would see.
-- [ ] Fixture story F asks for three independent behaviors with `Everything else: out`, and fixture story G asks for one. Verification runs: F's plan has at least two slices, and G's has exactly one.
-- [ ] `planner.md` keeps the Step 3 slicing wording. Item 2's tier sentence is replaced with the design.md change-spec sentence on the floor, `Everything else: in`, and blockers.
-- [ ] The edit is committed and synced via `/sync-global`.
+- [x] Fixture story A has an Out of scope section with one exclusion, one `Opt-out: silent or unsafe failure: <reason>`, and `Everything else: out`. Its fixture code path has an unhandled empty input, a mode matching the exclusion, an unguarded overwrite of user data, a silent wrong result, and a pre-existing defect.
+- [x] Baseline run: the current planner on fixture story A. Its `plan.md` Review Focus and any `hardening-story.md` are recorded.
+- [x] Verification run, story A: `plan.md` opens with an H1, then `Everything else: out` on the next line, and has no `Tier:` line.
+- [x] Verification run, story A: the data-overwrite mode reads `covered: Slice N`, with a criterion in Slice N.
+- [x] Verification run, story A: the excluded mode reads `excluded`, the silent-wrong-result mode reads `opted out: silent or unsafe failure`, the empty input reads `pothole (<high|medium|low>)`, and the pre-existing defect reads `out of scope: pre-existing` (existing: coding-agent/agents/planner.md, Step 6.3 known-issue path).
+- [x] Verification run, story A: no `hardening-story.md` is written, and the run neither drafts nor mentions a hardening story.
+- [x] Fixture story B is story A with no `Opt-out:` bullet. Verification run: the silent-wrong-result mode reads `covered: Slice N`.
+- [x] Fixture story C is story A ending `Everything else: in`. Verification run: no Review Focus line reads `pothole`, and the empty input reads `covered: Slice N`.
+- [x] Fixture story D ends `Everything else: outt`, and fixture story E has an `Opt-out: data los` bullet. Verification runs: D's plan reads `Everything else: in` beneath the H1, and that line carries the planner's awaiting-answer marker (existing: coding-agent/agents/planner.md, Step 7 item 3). In E's plan, the data-overwrite mode reads `covered: Slice N`.
+- [x] Each pothole's priority follows three anchors. High: the demo audience hits it walking the story's own path. Medium: common use outside that path. Low: needs unusual input.
+- [x] Each pothole line names what a user would see.
+- [x] Fixture story F asks for three independent behaviors with `Everything else: out`, and fixture story G asks for one. Verification runs: F's plan has at least two slices, and G's has exactly one.
+- [x] `planner.md` keeps the Step 3 slicing wording. Item 2's tier sentence is replaced with the design.md change-spec sentence on the floor, `Everything else: in`, and blockers.
+- [x] The edit is committed and synced via `/sync-global`.
 **Files:** coding-agent/agents/planner.md
 **Needs Architect:** no. The dispositions, floor test, header, and Step 3 sentence are specified in design.md's change spec for `planner.md`.
 **Scaffolding for:** Slice 4: Plan gate presents potholes for pull-back, Slice 5: Potholes reach the repo's destination from the plan, Slice 6: Verifier reports potholes apart from findings. The header line and the pothole token are what those slices read.
