@@ -45,15 +45,15 @@ Shared rules for every slice:
 
 ### Slice 2: The drafter proposes nearby criteria
 **Scope:** `/story` proposes in-scope criteria adjacent to the ask, each marked `(proposed)`. At the gate, each one is kept, with the marker removed, or cut. No other file changes.
-**Status:** not started
-**Commit:** —
+**Status:** ✅ done
+**Commit:** c27cd25
 **Acceptance Criteria:**
-- [ ] Baseline run: `/story` in draft mode on a fixture idea with an obvious adjacent criterion the idea never states, scripted to approve. The presented card is recorded.
-- [ ] Verification run, same fixture: the presented card has at least one extra acceptance criterion ending `(proposed)`.
-- [ ] Verification run with a scripted reply that keeps one proposed criterion and cuts another: the written `story.md` holds the kept criterion without its marker and leaves out the cut one.
-- [ ] Verification run: the written `story.md` contains no `(proposed)` marker.
-- [ ] Verification run with the scripted reply "approve" and nothing else: the run settles each proposed criterion before writing `story.md`.
-- [ ] The edit is committed and synced via `/sync-global`.
+- [x] Baseline run: `/story` in draft mode on a fixture idea with an obvious adjacent criterion the idea never states, scripted to approve. The presented card is recorded.
+- [x] Verification run, same fixture: the presented card has at least one extra acceptance criterion ending `(proposed)`.
+- [x] Verification run with a scripted reply that keeps one proposed criterion and cuts another: the written `story.md` holds the kept criterion without its marker and leaves out the cut one.
+- [x] Verification run: the written `story.md` contains no `(proposed)` marker.
+- [x] Verification run with the scripted reply "approve" and nothing else: the run settles each proposed criterion before writing `story.md`.
+- [x] The edit is committed and synced via `/sync-global`.
 **Files:** coding-agent/commands/story.md
 **Needs Architect:** no. The marker, the keep-or-cut step, and the written-file rule are fixed in design.md.
 
