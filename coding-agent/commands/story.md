@@ -23,7 +23,7 @@ The input's shape picks the mode:
 1. A verdict line: `<KEY> is story-shaped` or `<KEY> needs changes before planning`.
 2. One line per authoring principle below (epic test, product framing, PM-legible prose, outcome-level acceptance criteria): ✅ when it passes; ❌ plus the specific problem when it doesn't.
 3. For each ❌, the replacement text for that part of the ticket, paste-ready in a fenced block, for the human to apply in the tracker. An epic gets a proposed split instead: each piece as a full card (Story structure below) in its own fenced block, paste-ready as a new ticket.
-4. The tier question (Process step 6).
+4. The Out of scope section (Story structure below), drafted from the ticket text as draft mode drafts it, with its `## Out of scope` heading, paste-ready in a fenced block for the ticket. Pasting it is the developer's call.
 5. When a brainstorm design is pending (Process step 5), the line saying where it is saved.
 
 ---
@@ -44,7 +44,7 @@ The input's shape picks the mode:
 
 ## Story structure
 
-**Tier** — `core` or `hardened`. The delivery scope downstream planning honors: core defers non-catastrophic hardening into a follow-up hardening story; hardened delivers all hardening within this story. Draft every card as `core`.
+Each section below is a `## <name>` heading in the card.
 
 **Summary** — One declarative sentence stating the user-facing outcome as a headline. Should complete: "When this story is done, a user can..."
 
@@ -56,6 +56,20 @@ The input's shape picks the mode:
 
 **Acceptance criteria** — Outcome-level bullets, verifiable without engineering knowledge.
 
+**Out of scope** *(required on every card)*: the heading `## Out of scope`, then these lines in order:
+
+1. Zero or more exclusion bullets, specific or vague. Each names something a reader would otherwise assume the story includes.
+2. Zero or more `- Opt-out: <rule>: <reason>` bullets. `<rule>` is exactly one floor rule: `data loss`, `security`, `money`, or `silent or unsafe failure`. Opt-outs and their reasons come only from the developer. Draft none.
+3. Exactly one closing line, written as plain text with no bullet: `Everything else: out` or `Everything else: in`. Draft `Everything else: out`.
+
+```
+## Out of scope
+
+- Syncing with outside calendar apps
+- Opt-out: silent or unsafe failure: a missed reminder costs little in this internal tool
+Everything else: out
+```
+
 ---
 
 ## Process
@@ -65,11 +79,15 @@ The input's shape picks the mode:
 3. If the input is ambiguous, ask focused clarifying questions before drafting — not a list.
 4. Draft the story using the structure above.
 5. Present the draft and ask what to adjust. When the conversation holds an ADR the architect returned as unsaved, and no `/story` run in this conversation has saved it yet, a brainstorm design is pending: the draft's Notes carry the line ``Design: `design.md` in this directory.``, and the presentation says the design is saved as that story's `design.md` on approval. When the input splits into several cards, the design goes with the card whose outcome it most directly decides, and the presentation names that card.
-6. Iterate until the human approves. Approval covers the tier: confirm `core` or `hardened` with the human explicitly before finalizing, and record the confirmed value on the card.
-7. When approved, write `docs/stories/<slug>/story.md` for each approved story (a different docs location named in the repo's `CLAUDE.md` wins). The slug comes from the story title: lowercase, hyphen-separated, at most 40 characters. The file opens with an H1 title and, on the next line, `Tier: <value>` with the confirmed tier. Then:
+6. Iterate until the human approves. Approval requires the Out of scope section. At the gate:
+   - A reply of "nothing" for Out of scope, such as "Out of scope: nothing", removes every exclusion bullet, keeps the `Opt-out:` bullets the developer gave, and sets the closing line to `Everything else: in`. Read it back with exactly: "Edge cases and polish are in scope; expect a bigger plan." The rest of the card stays as drafted. Present the card again (in confirm mode, the Out of scope block) for approval.
+   - An `Opt-out:` bullet the developer gives that names no floor rule, or more than one, writes no story.md. Name the floor rules (`data loss`, `security`, `money`, `silent or unsafe failure`), ask which single one it waives, and offer to record the item as an exclusion bullet when none applies. After the answer, present the card again (in confirm mode, the Out of scope block) for approval.
+   - An `Opt-out:` bullet the developer gives without a reason writes no story.md, even when the same reply approves. Ask for the reason. Once it arrives, present the card again (in confirm mode, the Out of scope block) for approval.
+   - A reply that approves and drops the section writes no story.md. Say the Out of scope section is required, and present the card again with the section kept (in confirm mode, the Out of scope block). A later approval approves the card as shown, section included.
+7. When approved, write `docs/stories/<slug>/story.md` for each approved story (a different docs location named in the repo's `CLAUDE.md` wins). The slug comes from the story title: lowercase, hyphen-separated, at most 40 characters. The file opens with an H1 title. Then:
    - **Draft mode:** the approved card text.
-   - **Confirm mode:** a pointer: `Ticket: <KEY> (<link>)`, with the parenthetical omitted when no link is known. It never restates ticket content; the ticket stays the source of truth, including any changes the human pastes into it.
+   - **Confirm mode:** a pointer: `Ticket: <KEY> (<link>)`, with the parenthetical omitted when no link is known. It never restates ticket content; the ticket stays the source of truth, including any changes the human pastes into it. The approved Out of scope section follows the `Ticket:` line, after the `Design:` line when one is written.
    - **Pending brainstorm design (step 5):** write each pending ADR's latest version, with every revision the human approved, unchanged to `design.md` in the same directory as that card's `story.md`, one `## ADR:` section per ADR in the order the architect returned them. In confirm mode, add ``Design: `design.md` in this directory.`` on the line after `Ticket:`.
 
-   Present the final card(s) cleanly, or in confirm mode the confirmed ticket key and tier, and the story.md path, plus the design.md path when one was written. Do not create or edit a ticket in any sprint tool; that is the human's step. If a `tracking-config` project memory exists, add each approved story to the live tracker README per the `tracking` skill's workloop checkpoints.
+   Present the final card(s) cleanly, or in confirm mode the confirmed ticket key and the story.md path, plus the design.md path when one was written. Do not create or edit a ticket in any sprint tool; that is the human's step. If a `tracking-config` project memory exists, add each approved story to the live tracker README per the `tracking` skill's workloop checkpoints.
 8. After approval, offer: "Ready to decompose this into technical slices? Run /plan with this story." If the input was split into multiple cards, offer this per card, and let the human pick which one to start with rather than assuming an order.
