@@ -35,6 +35,8 @@ Under a competing incentive, agents negotiate with prohibitions; a recipe leaves
 
 When neither holds, there is nothing to fix: stop without writing the guidance.
 
+**Replay a recorded incident.** When the story's Notes record an incident, the first baseline replays it: the same fixture and the same prompt, including what the human said to the run and at which point, rebuilt from what the incident left behind. The replay's operating instructions are the current file under test, unedited. Look for the fixture and the prompt in the scratch directory's leftovers, the transcript of the session that ran it (`~/.claude/projects/<project>/<session>.jsonl`), and git history. Write a stand-in for any part that can't be rebuilt, starting from the incident as the Notes describe it, name each stand-in in the conversation before dispatching the replay, and dispatch it without waiting for a reply.
+
 **Write minimal guidance** addressing the failures the baseline actually produced, in the form the table above picks.
 
 **Re-run the same scenario** with the guidance in place. The run passes when all of these hold: the outcome is correct, the agent neither flags the gap under test nor says its instructions don't cover the case, and for a discipline rule the agent cites the guidance when tempted. A run with a correct outcome that still flags the gap, or says its instructions don't cover the case, has not passed. The guidance is incomplete: extend it to the file the flag names, or to the file under test when it names none, then re-run.
@@ -43,7 +45,7 @@ When neither holds, there is nothing to fix: stop without writing the guidance.
 
 ## Running a Test
 
-Dispatch a fresh `general-purpose` subagent per run. Its prompt holds, in order: the draft file's full text framed as its operating instructions, then a realistic task that tempts the failure (real file paths, concrete constraints, a forced choice). Fresh context per run; never reuse a subagent across runs, since it remembers the previous attempt.
+Dispatch a fresh `general-purpose` subagent per run. Its prompt holds, in order: the draft file's full text framed as its operating instructions, then a realistic task that tempts the failure (real file paths, concrete constraints, a forced choice). A baseline that replays an incident uses the incident's own prompt as its task. Fresh context per run; never reuse a subagent across runs, since it remembers the previous attempt.
 
 Pressure scenarios for discipline rules combine three or more pressures: time, sunk cost, authority, exhaustion. An academic question ("what does the rule say?") tests recall and proves nothing about compliance.
 

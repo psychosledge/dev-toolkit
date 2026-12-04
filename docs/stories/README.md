@@ -1,6 +1,5 @@
 # In-flight stories
 
-- `recorded-incidents-set-the-baseline`
 - `saved-designs-wait-for-your-pick`
 - `retire-the-ledger-contract-format`: not before the client project on `Enabled: yes` ends, around 2026-12-04
 - `explicit-scope-boundary-on-stories`

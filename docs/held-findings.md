@@ -199,3 +199,52 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **Baselines:** 2026-12-04, 2 architect fixture runs whose prompt carried a change of mind contradicting `story.md`. Both listed the stale lines, and one raised a gap report.
 - **Resume when:** a real `/slice` run reaches the coder or verifier with acceptance criteria the approved design contradicts.
 - **From:** gap report, blind-drafts-stay-blind verification runs.
+
+## Observing a test run's read order
+
+- **File:** .claude/skills/skill-testing/SKILL.md, Running a Test
+- **Modes:** a failure graded on the order a subagent reads files has only the subagent's self-reported list to go on, and asking for that list can make the run attend to ordering more than a real run would.
+- **Resume when:** a baseline or verification grade turns on read order and the self-reported list disagrees with the subagent's transcript.
+- **From:** story recorded-incidents-set-the-baseline, baseline 3.
+
+## One baseline for a story with several acceptance criteria
+
+- **File:** .claude/skills/skill-testing/SKILL.md, The Floor
+- **Modes:** a story whose criteria cover distinct cases (an ADR in `design.md` and an ADR in `plan.md`) gets one baseline scenario, and the untested case ships unverified.
+- **Resume when:** a fix verified on one scenario fails in a real run on a case its story named and no test run covered.
+- **From:** story recorded-incidents-set-the-baseline, baselines 2 and 3.
+
+## Test fixtures without a git repository
+
+- **File:** .claude/skills/skill-testing/SKILL.md, Running a Test
+- **Modes:** a fixture or repo mirror built without `git init` leaves steps that read history or commit unable to run, and the run skips or improvises them.
+- **Resume when:** a test run's grade depends on a git step the fixture couldn't support.
+- **From:** story recorded-incidents-set-the-baseline, baseline 3.
+
+## Inlined agent loses its frontmatter skills
+
+- **File:** .claude/skills/skill-testing/SKILL.md, Running a Test
+- **Modes:** a test run inlines an agent file whose frontmatter preloads skills (`skills: contract`) into a `general-purpose` subagent, which never receives those skills, so the run tests different behavior than the real agent.
+- **Resume when:** a test run's outcome differs from a real run of the same agent because a preloaded skill was missing.
+- **From:** story recorded-incidents-set-the-baseline, verification 3.
+
+## Test fixtures rewritten in place
+
+- **File:** .claude/skills/skill-testing/SKILL.md, Running a Test
+- **Modes:** a tested agent edits its fixture in place and no untouched copy is kept, so a later replay of that run can't tell the original fixture from the run's output and must reconstruct it.
+- **Resume when:** a replay's grade depends on a fixture file that only survives in its post-run state.
+- **From:** story recorded-incidents-set-the-baseline, verification 4.
+
+## Incidents outside a story's Notes
+
+- **File:** .claude/commands/sync-global.md, the global-ahead fold-in test; coding-agent/commands/story.md, Notes
+- **Modes:** the replay rule keys on a story's Notes, so a `/sync-global` fold-in tested against "the incident from the gap report" has no story to trigger it, and a story drafted from a gap report triggers it only when the drafter copies the incident into Notes.
+- **Resume when:** a fold-in test or a gap-report story's first baseline runs a made-up scenario while the incident was recoverable.
+- **From:** story recorded-incidents-set-the-baseline, verifier review.
+
+## Replaying a human message given partway through a run
+
+- **File:** .claude/skills/skill-testing/SKILL.md, Running a Test
+- **Modes:** an incident's human message arrived partway through the run, but Running a Test covers only the opening prompt, so a replay moves the message to the start and changes what the agent saw when it acted.
+- **Resume when:** a replay's incident carries a human message given partway through, and the replay can't reproduce the failure with that message moved to the opening prompt.
+- **From:** story recorded-incidents-set-the-baseline, verifier clean pass.
