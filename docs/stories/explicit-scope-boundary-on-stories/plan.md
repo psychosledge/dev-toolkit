@@ -130,23 +130,23 @@ Shared rules for every slice:
 
 ### Slice 5: Potholes reach the repo's destination from the plan
 **Scope:** Potholes not pulled back at the gate go to the repo's chosen destination after approval, with no per-item confirmation. Each Review Focus line records where it went, and a replan matches already-sent potholes instead of redrafting them. The tracking skill gains the Potholes paragraph and loses its hardening-story fallbacks. dev-toolkit's sweep-findings section is rewritten for potholes.
-**Status:** not started
-**Commit:** —
+**Status:** ✅ done
+**Commit:** 4f91384
 **Acceptance Criteria:**
-- [ ] Fixture repo J has a story whose `plan.md` carries pothole lines annotated as sent to a backlog file, which holds their entries.
-- [ ] Baseline run (design.md Required tests, row 2): a replan of the fixture J story with the Slice 4 planner and `/plan`. Whether each pothole is redrafted or matched is recorded.
-- [ ] Verification run (design.md Required tests, row 2): the replan matches each annotated pothole to its existing entry and drafts no new entry for it.
-- [ ] Verification run with `Potholes: <repo-relative path>` set: after approval, every pothole not pulled back is appended to that file in one batch with no per-item question, and each Review Focus line gains its annotation.
-- [ ] Verification runs with `Potholes: plan only` and `Potholes: drop`: no file outside `plan.md` is written. With `plan only`, the pothole lines stay in `plan.md`.
-- [ ] Verification run with `Potholes: backlog` and a local `tracking-config` backlog file: the potholes land in that file through the existing Sources (existing: coding-agent/skills/tracking/SKILL.md, Sources paragraph).
-- [ ] With `Potholes: backlog` on a remote board, the run asks one go-ahead for the whole batch before creating any item.
-- [ ] Verification run with no `Potholes:` field: `/plan` asks for it once, and offers to save the answer to the `workloop-config` memory, per global CLAUDE.md "Project Config Memory," directly-invoked branch.
-- [ ] Verification run with a destination file path that can't be read or written: the potholes stay in `plan.md`, the developer is told in one line, and no line is annotated as sent.
-- [ ] `tracking/SKILL.md` has no hardening-story fallback, and its Recording rule names `pothole (...)` as a token whose annotations seed a replan.
-- [ ] dev-toolkit's `workloop-config` memory holds `Potholes: docs/held-findings.md`.
-- [ ] The repo `CLAUDE.md` "Failure-mode sweep findings" section routes potholes to `docs/held-findings.md` in its existing entry format. Priority is high when the guidance states a step that produces the failure, and low when the guidance is silent. The section has no `hardening-story.md` and no `deferred: hardening story` wording.
-- [ ] Verification run in a dev-toolkit-shaped fixture: a pothole whose guidance states the failing step lands in `docs/held-findings.md` at high priority, in its entry format.
-- [ ] The edit is committed and synced via `/sync-global`.
+- [x] Fixture repo J has a story whose `plan.md` carries pothole lines annotated as sent to a backlog file, which holds their entries.
+- [x] Baseline run (design.md Required tests, row 2): a replan of the fixture J story with the Slice 4 planner and `/plan`. Whether each pothole is redrafted or matched is recorded.
+- [x] Verification run (design.md Required tests, row 2): the replan matches each annotated pothole to its existing entry and drafts no new entry for it.
+- [x] Verification run with `Potholes: <repo-relative path>` set: after approval, every pothole not pulled back is appended to that file in one batch with no per-item question, and each Review Focus line gains its annotation.
+- [x] Verification runs with `Potholes: plan only` and `Potholes: drop`: no file outside `plan.md` is written. With `plan only`, the pothole lines stay in `plan.md`.
+- [x] Verification run with `Potholes: backlog` and a local `tracking-config` backlog file: the potholes land in that file through the existing Sources (existing: coding-agent/skills/tracking/SKILL.md, Sources paragraph).
+- [x] With `Potholes: backlog` on a remote board, the run asks one go-ahead for the whole batch before creating any item.
+- [x] Verification run with no `Potholes:` field: `/plan` asks for it once, and offers to save the answer to the `workloop-config` memory, per global CLAUDE.md "Project Config Memory," directly-invoked branch.
+- [x] Verification run with a destination file path that can't be read or written: the potholes stay in `plan.md`, the developer is told in one line, and no line is annotated as sent.
+- [x] `tracking/SKILL.md` has no hardening-story fallback, and its Recording rule names `pothole (...)` as a token whose annotations seed a replan.
+- [x] dev-toolkit's `workloop-config` memory holds `Potholes: docs/held-findings.md`.
+- [x] The repo `CLAUDE.md` "Failure-mode sweep findings" section routes potholes to `docs/held-findings.md` in its existing entry format. Priority is high when the guidance states a step that produces the failure, and low when the guidance is silent. The section has no `hardening-story.md` and no `deferred: hardening story` wording.
+- [x] Verification run in a dev-toolkit-shaped fixture: a pothole whose guidance states the failing step lands in `docs/held-findings.md` at high priority, in its entry format.
+- [x] The edit is committed and synced via `/sync-global`.
 **Files:** coding-agent/skills/tracking/SKILL.md, coding-agent/commands/plan.md, coding-agent/agents/planner.md, CLAUDE.md, `workloop-config` memory (`~/.claude/projects/-Users-bo-repos-dev-toolkit/memory/workloop-config.md`)
 **Needs Architect:** yes. Where the post-approval send lives (`/plan`, which design.md doesn't name, or the tracking skill as a procedure `/plan` calls) and the annotation syntax are new. So is whether a repo `CLAUDE.md` declaration or the `workloop-config` field sets the destination when both exist.
 **Scaffolding for:** Slice 8: Review defaults out-of-scope gaps to potholes and sends them. The tracking skill's Potholes send procedure and its annotation are what Slice 8 reuses.
