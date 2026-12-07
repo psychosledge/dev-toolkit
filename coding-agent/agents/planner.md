@@ -143,6 +143,8 @@ Run these checks against the draft before persisting. Fix findings inline.
    - **medium:** common use outside that path.
    - **low:** needs unusual input.
 
+   When the repo's `CLAUDE.md` states a pothole priority rule, it replaces these anchors.
+
    Test each `out of scope: pre-existing` defect against two predicates:
    - **Silent:** it produces believable wrong output, with no error, crash, or visible failure.
    - **Off-path:** the work it would mislead lives in different code from the defect, so someone doing that work won't read the defective code.
@@ -164,11 +166,11 @@ Run these checks against the draft before persisting. Fix findings inline.
 
 The plan goes in the same directory as `story.md`.
 
-If the file already exists (re-run), overwrite it. The latest plan is authoritative. Preserve any existing `## Rulings` and `## Deferred findings` sections: those are execution records, and a replan doesn't erase them. Preserve its `## Out of scope` section while `story.md` has none of its own. When `story.md` has one, the overwrite drops the section from `plan.md`.
+If the file already exists (re-run), overwrite it. The latest plan is authoritative. Preserve any existing `## Rulings` and `## Deferred findings` sections: those are execution records, and a replan doesn't erase them. Preserve its `## Out of scope` section while `story.md` has none of its own. When `story.md` has one, the overwrite drops the section from `plan.md`. Before overwriting, read every Review Focus line that carries a `(sent: <reference>)` annotation or an annotation after its `pothole (<priority>)` token, per the `tracking` skill's Recording rule. A swept mode describing the same failure a user would see takes that line's annotation verbatim, after its own disposition token. A covered mode keeps it too, as `covered: Slice N (sent: <reference>)`. An annotated pothole line no swept mode matches is carried into Review Focus unchanged. An unmatched `covered:` line is dropped, since its entry already sits at the destination. Carried lines don't count toward the five modes.
 
 ## Human Approval Gate
 
-After persisting the artifacts, **return the plan for approval before any work begins.** Your gate message lists each call you marked in Step 7 with your recommended answer and a one-sentence reason. In `plan.md`, a call appears only on its marked lines. `/plan` presents the plan, lists the potholes for pull-back, runs the disposition pass, and folds the developer's answers into `plan.md`. Do not proceed to design or implementation until explicitly approved. If the developer requests changes, revise, overwrite the file, and return it again.
+After persisting the artifacts, **return the plan for approval before any work begins.** Your gate message lists each call you marked in Step 7 with your recommended answer and a one-sentence reason. In `plan.md`, a call appears only on its marked lines. `/plan` presents the plan, lists the potholes for pull-back, runs the disposition pass, folds the developer's answers into `plan.md`, and sends the remaining potholes after approval. Do not proceed to design or implementation until explicitly approved. If the developer requests changes, revise, overwrite the file, and return it again.
 
 ## Constraints
 

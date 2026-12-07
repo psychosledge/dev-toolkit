@@ -316,6 +316,20 @@ Failure-mode sweep, core tier. The developer confirms each covered/deferred call
 
 > Ruling (Slice 4): Runs that died on API timeouts were rebuilt on fresh fixtures and redispatched, and count only from the redispatch. Why: a timed-out run produced no gate. Cost if wrong: none.
 
+> Ruling (Slice 5): The slice ran in a worktree under `.claude/worktrees/`, against `workloop-config`'s `Checkout: in place`. Why: the background-job harness refuses edits in the shared checkout. Cost if wrong: none. `main` fast-forwards from the worktree branch.
+
+> Ruling (Slice 5): The coder's edit adds one sentence beyond the ADR's Proposed text: `/plan`'s tech-debt scan skips entries a `(sent: <reference>)` annotation names. Why: the fixture J baseline listed the story's own sent potholes as related tech debt. Cost if wrong: low. One sentence in `/plan`.
+
+> Ruling (Slice 5): Fix round 1 adds six rules beyond the ADR: Sending potholes step 3 returns `(sent: <reference>)` and matches by meaning, an entry's title is the pothole line's text copied verbatim, a pothole pulled to the backlog drafts in the Pothole entries shape, the gate names what `backlog` resolves to, the gate warns when a destination file doesn't exist, and the field question offers `backlog` only with a configured source. Why: round 1 runs flagged each, and `v-missing` flagged the gap under test. Cost if wrong: low. One sentence each in `/plan` or the tracking skill.
+
+> Ruling (Slice 5): AC 9 ran with a missing destination file only. Why: step 5 handles a missing, unreadable, and unwritable file in one sentence, and a missing file is the case a mistyped path produces. Cost if wrong: low.
+
+> Ruling (Slice 5): Round 2 re-ran `v-missing`, `v-path`, `v-J`, and `v-nofield`. The other nine runs stand on round 1. Why: fix round 1 changed only the gate wording, the field question, the entry title, the step 3 match, and the backlog pull-back draft, none of which those nine grade. Cost if wrong: low.
+
+> Ruling (Slice 5): Baseline outcomes. `base-J` matched all three sent potholes by copying their `(sent:)` annotations and drafted no entry, and it flagged that its instructions don't define `sent:` or say whether to keep it. It also listed the sent entries again as related tech debt and left its new pothole unsent. `base-P-path` wrote nothing to `docs/potholes.md` and flagged that no instruction reads `Potholes:`. Why: AC 2 records whether the baseline replan redrafted or matched. Cost if wrong: none.
+
+> Ruling (Slice 5): The code review adds seven rules beyond the ADR and fix round 1: Recording drops its "instead of" clause, the gate warns for `backlog` with no configured source and shows `backlog` alone then, a sent pothole pulled to `backlog` skips the disposition pass, the replan read covers any `(sent: <reference>)` line, an unmatched `covered:` line is dropped on a replan, and the tech-debt line loses its em dash. Items in `/plan` and `planner.md` shipped on the verifier's clean pass with no `skill-testing` run. Why: each narrows a rule a run already passed, by one clause. Cost if wrong: low. The ADR's Proposed text predates these clauses.
+
 ## Deferred findings
 
 - (Slice 3) `coding-agent/agents/planner.md:129, :145`: the floor test's silent-failure definition and the known-issue **Silent** predicate give "silent" two meanings in one step. Ruling: waits for Slice 6, which copies the floor wording and can rename the predicate in the same pass. Low.
@@ -330,6 +344,14 @@ Failure-mode sweep, core tier. The developer confirms each covered/deferred call
 - (Slice 4) Run notes on rules this slice didn't change: the `Proposed branch` line and post-approval branch wording under `Feature branches: no`; no marker text for the builder check's planner's-call answers and whether approval strips them; the five-mode cap leaving out a gate-added or card exclusion; a separate replan re-marking calls an earlier run settled (planner Step 7.3); the tech-debt scan matching by file alone and surfacing the same entry the disposition pass later matches; the shape of the message after approval. Ruling: pre-existing `/plan` and planner rules outside the gate change. Low.
 - (Slice 4) Run notes Slice 5 owns: which backlog section a pothole entry lands in, and whether it carries the `Deferred from story` trail. Ruling: tracking skill text Slice 5 rewrites. Low.
 - (Slice 4) Test harness: one agent plays `/plan`, the planner, and the builder check, so the builder check isn't independent in tests. Ruling: recorded in the Slice 4 ruling; a real `/plan` run dispatches separate subagents. Low.
+- (Slice 5) Pothole entries written to a file destination at plan time reach no commit until a slice commit includes them; the landing commit deletes the story directory. Ruling: depends on `/slice`'s commit step, outside Slice 5's files. Waits for a later story. Low.
+- (Slice 5) `coding-agent/agents/planner.md`, Step 7 re-run paragraph: a sent pothole the code has since fixed is carried forward unchanged, and its entry stays open (run `v-J2`). Ruling: a new disposition, outside the ADR's carry rule. Waits for a real run. Low.
+- (Slice 5) `coding-agent/skills/tracking/SKILL.md`, Sending potholes step 2: how much of each entry the board go-ahead lists is unspecified (run `v-board-decline`). Ruling: both runs listed the batch in one message, which is what the AC checks. Low.
+- (Slice 5) `coding-agent/skills/tracking/SKILL.md`, Pothole entries: a title holding parentheses nests them inside the `(sent: ...)` annotation (run `v-backlog`). Ruling: the match is by meaning, so nothing parses the reference today. Low.
+- (Slice 5) `coding-agent/commands/plan.md`, Potholes block: `plan only` and `drop` show the same gate text and leave the same lines in `plan.md` (run `v-drop`). Ruling: the ADR's no-annotation decision makes them differ only in intent. Waits for card 3's demo-prep reading of `plan.md`. Low.
+- (Slice 5) Run notes on rules this slice didn't change: planner Step 6.3 (a) when the story's feature code already exists (every run), the closing-question choice when the pull-back is the only question, the `Proposed branch` line under `Feature branches: no`, and the tracker README step with no tracking root. Ruling: pre-existing `/plan` and planner rules outside the send. Low.
+- (Slice 5) `coding-agent/skills/tracking/SKILL.md`: the file is past 300 lines with the pothole paragraphs. Ruling: move `## Deferred-finding dispositions` into `tracking/dispositions.md` after Slice 8 lands, since every caller cites that section by name and Slice 8 adds another. Medium.
+- (Slice 5) `coding-agent/skills/tracking/SKILL.md`, Potholes and Sending potholes: a `## Potholes` line in Slice 6's shape (`- <what a user would see> (priority: ...)`) carries no `pothole (<priority>)` token for step 4 to append after. Ruling: Slice 7 writes those lines first and aligns the shapes. Low.
 
 ## ADR: Which file owns the plan gate's pothole pull-back
 
@@ -628,3 +650,266 @@ One rule replaces a conditional one, and the call reaches the gate through the e
 - Story E from Slice 3 now shows its call on the Review Focus line. Its criterion (`covered: Slice N`) is unchanged.
 
 Proposed text and Required tests: in "Which file owns the plan gate's pothole pull-back".
+
+## ADR: How potholes reach their destination after the plan gate
+
+Added: Slice 5, 2026-12-07
+
+### Context
+
+After Slice 4, pothole lines nobody pulls back stay in `plan.md`. The story requires them sent to the repo's chosen destination with no per-item question. The destination is the `workloop-config` `Potholes:` field. `/plan` sends them after approval, and Slice 8's `/code-review` sends a merged list before commit through the same procedure. A replan and Slice 8's merge both need to recognize a pothole already sent. dev-toolkit's destination, `docs/held-findings.md`, has an entry format and a priority rule its repo `CLAUDE.md` owns.
+
+### Decision: Where the send lives
+
+| Option | Summary | Key cost |
+|--------|---------|----------|
+| A: tracking-skill procedure | The tracking skill's Potholes paragraphs define destination resolution, entry format, and one send procedure. `/plan` and `/code-review` call it. | The tracking skill grows a fourth job beside sources, pass, and recording |
+| B: `/plan` owns it | `/plan` holds the send. Slice 8 points `/code-review` at `/plan`'s text. | One command's text becomes another command's dependency. A `/plan` reword can change review behavior. |
+| C: dedicated skill (greenfield) | A new `potholes` skill holds the field, format, send, and match key | A new file outside Slice 5's list, and it still reads the tracking skill's Sources and Recording rules |
+
+**Option A: tracking-skill procedure.** The send reuses the Sources paragraph for `backlog`, the Backlog entries format for a file, and the Recording rule for annotations, all in one skill. Both callers already read that section for the disposition pass. The Interface contract's shape fits: lines and a resolved destination in, one annotation per line out, the caller writes the annotations.
+
+**Option B: `/plan` owns it.** The send sits next to the gate it follows. `/code-review` would cite a section of another command, and the destination rules would split between `/plan` and the tracking skill's Sources.
+
+**Option C: dedicated skill.** Built fresh, potholes would get their own reference skill, since they are no deferred finding. Every rule it needs except the field and the match key already lives in the tracking skill, so the new skill would mostly point back there.
+
+### ✅ Recommendation: Option A, a tracking-skill procedure
+
+It keeps every rule about where recorded work lands in one section that both callers already read, and Slice 8 calls it unchanged. A is wrong if potholes gain rules unrelated to the backlog, such as demo-prep reading or rollover. C is then the better home.
+
+### Decision: Sent annotation and match key
+
+| Option | Summary | Key cost |
+|--------|---------|----------|
+| A: `(sent: <reference>)`, meaning match | The reference is a ticket key or `<path>: <title>`. A replan or merge matches by the failure a user would see and copies the annotation. | Matching stays a judgment call, so a reworded mode could be missed |
+| B: reuse `(new entry: <reference>)` | The pass's existing outcome word marks a sent pothole too | A known issue's `(new entry: <place>)` means nothing was written, so the word stops meaning "written" |
+| C: stable IDs (greenfield) | Each pothole gets an ID on its line and in its entry. Matching compares IDs. | An ID scheme, an ID field in every destination, and verifier and review potholes still arrive without IDs |
+
+**Option A: `(sent: <reference>)`.** A sent line reads `- <what a user would see>: pothole (low) (sent: docs/held-findings.md: Empty import file crashes)`. The verb is distinct from the pass outcomes (`covered as-is:`, `tweak drafted:`, `new entry:`), so the send skips every annotated line and a backlog pull-back is never sent twice. The match key is the failure a user would see, compared by meaning within one story. The reference names the existing entry. A matched mode takes the annotation verbatim after its own disposition token.
+
+**Option B: reuse `(new entry: ...)`.** One vocabulary for every recorded outcome. The Slice 4 known-issue placement writes `(new entry: <place>)` with no write, so a reader can't tell a filed entry from a named place.
+
+**Option C: stable IDs.** Exact matching across rewording on both sides. Slice 8's verifier potholes have no ID, so the first match is still by meaning, and every destination format gains a field.
+
+### ✅ Recommendation: Option A, `(sent: <reference>)` matched by meaning
+
+It follows the Recording rule's existing shape and seeds a replan the way ticket references already do. A is wrong if replans or merges send duplicates because rewording defeats the match. C's IDs are then the fix.
+
+### Decision: What `plan only` and `drop` write
+
+| Option | Summary | Key cost |
+|--------|---------|----------|
+| A: no annotation | The line stays unannotated. The send writes nothing and says in one line where the potholes stay. | An unannotated line goes out if the field later changes to a real destination |
+| B: a marker | `(kept: plan only)` or `(dropped)` on each line | A third annotation kind the skip rule and a replan must handle, recording no entry anywhere |
+
+**Option A: no annotation.** An annotation means an entry exists somewhere, and under these values none does. A later switch to a real destination sends lines that were never sent, which matches the developer's new choice.
+
+**Option B: a marker.** The line records the decision. A later destination change would need a rule for whether marked lines are sent.
+
+### ✅ Recommendation: Option A, no annotation
+
+An unannotated line reads truthfully as unsent. A is wrong if developers expect a `drop` to stay dropped after changing the field. B's marker then earns its place.
+
+### Decision: Entry format for a file destination
+
+| Option | Summary | Key cost |
+|--------|---------|----------|
+| A: Backlog entries, repo override | Default to the tracking skill's Backlog entries parts plus a Priority line and a story trail. A repo `CLAUDE.md` stating a format for that file wins. | A short pothole fills Affected code and Evidence from the sweep, which may be thin |
+| B: one line per pothole | `- (<priority>) <what a user would see> (from <slug>)` | A second entry shape beside Backlog entries. `backlog` and a path then write different shapes. |
+| C: declaration required | No default. The first send to a file asks for a format. | A question on every new destination, against the no-per-item-question goal |
+
+**Option A: Backlog entries with a repo override.** The Title is what a user would see, then `Priority: <p>`, Affected code, Evidence (the mode as swept), and the trail `Pothole from story <slug> (docs/stories/<slug>/plan.md)`. `backlog` and a path write the same shape. dev-toolkit's `CLAUDE.md` states its own format for `docs/held-findings.md`: `##` title, **File:**, **Priority:**, **Modes:**, **Resume when:**, **From:**. The override applies to the path that section names.
+
+**Option B: one line per pothole.** Cheapest to write and scan. demo-prep (card 3) and the match key both need a title and a story, which the line carries, but Affected code is lost.
+
+**Option C: declaration required.** Every file gets the format its owner wants. The first send blocks on a question.
+
+### ✅ Recommendation: Option A, Backlog entries with a repo override
+
+One shape for every local destination, and dev-toolkit keeps its format through the override. A is wrong if pothole files fill with thin Evidence lines nobody reads. B's one-liner is then enough.
+
+### Decision: Field and repo `CLAUDE.md` precedence
+
+| Option | Summary | Key cost |
+|--------|---------|----------|
+| A: field wins, `CLAUDE.md` pre-fills | The field always sets the destination. A missing field is asked, with the repo `CLAUDE.md`'s potholes file as the pre-fill. `CLAUDE.md` owns format and priority. | A team repo can't impose a destination on a developer |
+| B: `CLAUDE.md` wins | A repo declaration sets the destination, and the field is the fallback | Contradicts the plan Decision that the field holds the destination for dev-toolkit too |
+| C: field only | Ignore any `CLAUDE.md` mention for the destination | A developer in dev-toolkit with no field answers a question the repo already answers |
+
+**Option A: field wins, `CLAUDE.md` pre-fills.** Matches design.md's choice of personal memory over client `CLAUDE.md` files and the plan Decision. Global Project Config Memory already allows a pre-fill from similar facts. The entry-format override follows the resolved path, and the priority rule applies to the repo's sweep whatever the destination.
+
+**Option B: `CLAUDE.md` wins.** Team-shared destinations become possible. It overturns an approved plan Decision.
+
+**Option C: field only.** Simplest rule. It drops a free pre-fill.
+
+### ✅ Recommendation: Option A, the field wins and `CLAUDE.md` pre-fills
+
+The destination stays personal, the repo keeps format and priority, and the pre-fill costs one sentence. A is wrong if a team wants its potholes in one shared place. B then needs its own story.
+
+### Decision: Remote-board go-ahead and a failed destination
+
+| Option | Summary | Key cost |
+|--------|---------|----------|
+| A: inside the procedure | The procedure asks one batch go-ahead before creating any board item, and handles every failure the same way: nothing written, no annotation, one line | Approval at the plan gate takes one more exchange for a board |
+| B: folded into the gate | The gate's pothole block says approval creates N board items, and approval is the go-ahead | The batch isn't final until pull-backs fold, and Slice 8 would need its own go-ahead wording |
+| C: caller decides | Each caller asks its own go-ahead and handles failures | Two copies of the same rule, against the Interface contract's "Slice 8 calls this procedure unchanged" |
+
+**Option A: inside the procedure.** The go-ahead lists the final batch, so pull-backs are already applied. A decline creates nothing. A missing or unreadable file, an unwritable file, a board with no connector, and `backlog` with no configured source all fail the same way. A missing file is a failure so a mistyped path is visible. When a board accepts some items and rejects others, only the created items return annotations.
+
+**Option B: folded into the gate.** Saves one exchange. Approval would bundle plan consent with creating shared tickets, on a list that changes after the reply.
+
+**Option C: caller decides.** Each command words its own question. The rule drifts between two files.
+
+### ✅ Recommendation: Option A, inside the procedure
+
+Both callers get the same go-ahead and the same failure behavior from one text. A is wrong if board users find the extra exchange routinely redundant. B is then worth its bundling.
+
+### Consequences
+
+- The tracking skill gains three paragraphs (Potholes, Pothole entries, Sending potholes) and loses both hardening-story fallbacks. Its Known issues and Recording paragraphs name `/plan` as presenter and recorder.
+- `/plan` resolves the destination before the gate, asks for a missing or unrecognized field as a numbered question, and sends after approval once the branch is confirmed.
+- A replan carries every annotated pothole line, matched or not. Carried lines don't count toward the five modes. A sent pothole the replan now covers keeps its annotation, and `/plan` says in one line that its entry stays at the destination.
+- dev-toolkit's sweep section drops the `(held: ...)` annotation, the hardening story, and the deferred routing. Every pothole goes to `docs/held-findings.md` at high or low.
+- dev-toolkit's `workloop-config` memory gains `- Potholes: docs/held-findings.md`.
+- A file destination's new entries sit uncommitted next to `plan.md` until a commit picks them up.
+- Slice 8 reuses the procedure, the reference syntax, and the meaning match as written here.
+
+### Proposed text
+
+Each passage below replaces or adds to the file at the named place.
+
+`coding-agent/skills/tracking/SKILL.md`, `## Deferred-finding dispositions`: replaces the opening paragraph that begins "Shared by `/plan` (the planner".
+
+```
+Shared by `/plan`, for known issues and for potholes pulled back to the backlog at its gate, and `/code-review` Step 3b. Matches deferred findings against the project's recorded work once per run, so deferral lands somewhere the team can see, without duplicates. Potholes nobody pulls back go out through Sending potholes at the end of this section.
+```
+
+`coding-agent/skills/tracking/SKILL.md`, Sources paragraph: replaces the sentence that begins "With no config at all, or every source `disabled`".
+
+```
+With no config at all, or every source `disabled`, the pass is skipped and each caller's own fallback governs: `/plan` lists known issues at its gate for the developer to place, and `/code-review` Step 3b asks where each finding goes.
+```
+
+`coding-agent/skills/tracking/SKILL.md`, The pass paragraph: replaces the sentence that begins "A failed source read".
+
+```
+A failed source read (a board search that errors, or a configured backlog file that is missing or unreadable) is stated to the human in one line, and each item's record stays unannotated; a failure is never reported as "no match".
+```
+
+`coding-agent/skills/tracking/SKILL.md`: replaces the Known issues paragraph in full.
+
+```
+**Known issues.** The planner's sweep drafts known issues: pre-existing defects that are silent and off-path (planner Step 6.3). `/plan` sends them through this pass. They match and dispose like deferred findings, with two differences. A no-match draft is the planner's one-line entry with no `Deferred from story` trail. A local backlog file with a `## Known issues` section takes the entry there, unranked. With no configured source, `/plan` presents the drafted line at its gate for the human to place, and records the place the same way.
+```
+
+`coding-agent/skills/tracking/SKILL.md`: replaces the Recording paragraph in full.
+
+```
+**Recording.** Record each outcome in parentheses beside the finding's own record. `/plan` appends it after the intact Review Focus token on the item's line, as `pothole (high) (covered as-is: PROJ-123)`, `(tweak drafted: PROJ-45)`, or `(new entry: <ref or path>)`. `/code-review` appends the outcome to the finding's entry under the plan's `## Deferred findings` heading. A finding's outcome never lands on a line it doesn't own. `pothole (<priority>)` is a token whose annotations seed a replan: an outcome from this pass, or a `(sent: <reference>)` from Sending potholes. On a replan or repeat review, read the prior run's annotations before overwriting and seed the match with those references, alongside the story slug in the search, so already-ticketed findings and already-sent potholes match their own entries instead of accumulating duplicates.
+```
+
+`coding-agent/skills/tracking/SKILL.md`: three new paragraphs after the Recording paragraph, before `## Archiving a story`.
+
+```
+**Potholes.** A pothole is a Review Focus line whose disposition is `pothole (<high|medium|low>)`, or a line under `plan.md`'s `## Potholes`. The ones nobody pulls back go to the destination in the `workloop-config` project memory's `Potholes:` field:
+
+- `backlog`: the destination for deferred findings under Sources above.
+- A repo-relative path: that file in this repo.
+- `plan only`: the lines stay in `plan.md`, and nothing is written elsewhere.
+- `drop`: nothing is written beyond the run's own output.
+
+A missing or unrecognized value is asked once by the caller, only when it has a pothole to send, per the directly-invoked branch of Project Config Memory in the global `CLAUDE.md`. When the repo's `CLAUDE.md` names a file for potholes, offer that path as the pre-fill. A set field always wins. A pothole matches an annotated pothole line when both describe the same failure a user would see, within one story. The match takes the annotated line's annotation verbatim, and its reference names the existing entry.
+
+**Pothole entries.** When the repo's `CLAUDE.md` states an entry format for the destination file, entries take that format. Otherwise each entry follows Backlog entries above: the Title is what a user would see, a `Priority: <high|medium|low>` line follows it, Affected code is the code path the mode lives in, Evidence is the mode as swept, and the trail is `Pothole from story <slug> (docs/stories/<slug>/plan.md)`. A local file with a `## Potholes` section takes the entries at that section's end, and any other file takes them at its end. A board item carries the same parts in its own fields. Every entry names its story's slug: in the trail, or in the repo format's own field for the story. An entry's reference is its ticket key on a board, and `<path>: <title>` in a file, where the title is the entry's heading or bold Title.
+
+**Sending potholes.** `/plan` and `/code-review` call this procedure with a list of pothole lines and the resolved destination. It skips every line already carrying an annotation, from this pass or from an earlier send. For the rest, with no per-item question:
+
+1. `plan only` or `drop`: write nothing and return no annotation. Say in one line that the potholes stay in `plan.md`.
+2. A remote board: list the batch in one message and ask one go-ahead for the whole batch before creating any item. A decline creates nothing and returns no annotation.
+3. A local file: read it whole first. A pothole whose title and story trail are already there is already sent. Return its reference and write no entry for it.
+4. Write every remaining entry in one batch. Return `(sent: <reference>)` for each one written. The caller appends it after the line's intact token, as `- <what a user would see>: pothole (low) (sent: docs/held-findings.md: Empty import file crashes)`.
+5. A destination file that is missing, can't be read, or can't be written, a board with no connector, or `backlog` with no configured source fails the send. Write nothing, return no annotation, and tell the developer in one line, naming the destination. The lines stay where they are. When a board creates some items and rejects others, return annotations for the created items only and name the rest in the same line.
+
+Report the result in one line: how many potholes were sent, and where.
+```
+
+`coding-agent/agents/planner.md`, Step 6 item 3: new sentence directly after the three priority anchors (the bullet list ending "**low:** needs unusual input.").
+
+```
+   When the repo's `CLAUDE.md` states a pothole priority rule, it replaces these anchors.
+```
+
+`coding-agent/agents/planner.md`, Step 7: replaces the paragraph that begins "If the file already exists (re-run)".
+
+```
+If the file already exists (re-run), overwrite it. The latest plan is authoritative. Preserve any existing `## Rulings` and `## Deferred findings` sections: those are execution records, and a replan doesn't erase them. Preserve its `## Out of scope` section while `story.md` has none of its own. When `story.md` has one, the overwrite drops the section from `plan.md`. Before overwriting, read every Review Focus line that carries an annotation after its `pothole (<priority>)` token, per the `tracking` skill's Recording rule. A swept mode describing the same failure a user would see takes that line's annotation verbatim, after its own disposition token. A covered mode keeps it too, as `covered: Slice N (sent: <reference>)`. An annotated line no swept mode matches is carried into Review Focus unchanged. Carried lines don't count toward the five modes.
+```
+
+`coding-agent/agents/planner.md`, `## Human Approval Gate`: replaces the sentence that begins "`/plan` presents the plan, lists the potholes for pull-back".
+
+```
+`/plan` presents the plan, lists the potholes for pull-back, runs the disposition pass, folds the developer's answers into `plan.md`, and sends the remaining potholes after approval.
+```
+
+`coding-agent/commands/plan.md`, Potholes block: replaces the first line of the pothole blockquote, "> **Potholes.** These stay in `plan.md` unless you pull them back.", and the line "> P2. (low) <what a user would see>".
+
+```
+> **Potholes.** <where they go>
+> P1. (high) <what a user would see>
+> P2. (low) <what a user would see> (sent: <reference>)
+```
+
+`coding-agent/commands/plan.md`: new paragraph directly after the pothole blockquote, before the paragraph that begins "Offer `backlog` only when".
+
+```
+Resolve the destination before presenting, per the `tracking` skill's Potholes paragraph. `<where they go>` reads "After approval, these go to `<destination>` unless you pull them back." for a path or `backlog`, with "with one go-ahead for the batch" added for a remote board. For `plan only` and `drop` it reads "These stay in `plan.md` unless you pull them back." A pothole line that already carries an annotation is listed with it and isn't sent again. A sent pothole pulled to `backlog` gets one line saying it is already at its reference. On a replan, a covered line that kept a `(sent: <reference>)` annotation gets one line in the presentation naming the reference and saying its entry stays at the destination. With no `Potholes:` field, or an unrecognized one, add one numbered question after the drafted-section question when there is one: where potholes go, from `backlog`, a repo-relative path, `plan only`, or `drop`. Recommend the file the repo's `CLAUDE.md` names for potholes when it names one, and `plan only` otherwise, saved as `Potholes:` in the `workloop-config` memory. A reply can keep the value for this run and decline the save. `<where they go>` then reads "After approval, these go where you answer below unless you pull them back." Ask nothing about the field when Review Focus has no pothole line.
+```
+
+`coding-agent/commands/plan.md`, After approval list: replaces the bullet "Confirm the active branch, then proceed with slice work."
+
+```
+- Confirm the active branch, send the potholes (below), then proceed with slice work.
+```
+
+`coding-agent/commands/plan.md`: new paragraph after the After approval list, before "**Update the tracker README, if this project is tracked.**".
+
+```
+**Send the potholes.** When the gate asked for the `Potholes:` field and the developer kept the save, write the value to the `workloop-config` memory first. Then call the `tracking` skill's Sending potholes procedure with every Review Focus pothole line and the resolved destination. Append each returned annotation after its line's intact `pothole (<priority>)` token. With no pothole line, skip this silently.
+```
+
+`CLAUDE.md` (repo root): replaces the body of `## Failure-mode sweep findings`, keeping the heading.
+
+```
+Potholes from the planner's failure-mode sweep go to `docs/held-findings.md`. A pothole's priority follows one question: does the guidance, as this plan leaves it, state a step that produces the failure when an agent follows it literally? Yes is high. Silent is low. This rule replaces the planner's three priority anchors in this repo.
+
+An entry in `docs/held-findings.md` is a `##` title naming what a user would see, then **File:** (file and section), **Priority:** (high or low), **Modes:**, **Resume when:** (the run behavior that would show the mode), and **From:** (the story slug). Its reference on the Review Focus line is `docs/held-findings.md: <title>`.
+
+A held finding becomes a story after a real run exhibits it or a `skill-testing` baseline reproduces it.
+```
+
+### Required tests
+
+Slice 5's acceptance criteria are the required `skill-testing` runs. Fixture J and its baseline are built in this ADR's syntax. Each rule maps to a run:
+
+| Rule | Decision | Enforcing run |
+|------|----------|---------------|
+| A replan copies each `(sent: <reference>)` to the matching mode and drafts no new entry | Sent annotation and match key | AC 3: replan of fixture J. Each annotated line keeps its reference, and the backlog file has no added entry |
+| An annotated line the new sweep misses is carried unchanged | Sent annotation and match key | AC 3 variant: fixture J's code changed so the sweep misses one sent mode. Its line is in Review Focus with its annotation |
+| The send skips lines carrying a pass outcome | Sent annotation and match key | AC 4 run with one pothole pulled to the backlog at the gate. Its line carries the pass outcome and no `(sent: ...)`, and the file has no entry for it |
+| A path destination gets every unpulled pothole in one batch, in the generic entry format, and each line gains `(sent: <path>: <title>)` | Send location, Entry format | AC 4 |
+| `plan only` and `drop` write nothing outside `plan.md` and annotate nothing | `plan only` and `drop` | AC 5 |
+| `backlog` writes through Sources in the generic format | Send location, Entry format | AC 6 |
+| A board gets one go-ahead before any item, and a decline creates nothing | Go-ahead and failures | AC 7: `debt-tracking-config` fixture, scripted decline. One question for the batch, zero items, no annotation |
+| A missing field is one numbered question with a save offer | Precedence | AC 8 |
+| A repo `CLAUDE.md` potholes file is the recommended pre-fill | Precedence | AC 8 variant in the dev-toolkit-shaped fixture with no field: the recommendation is `docs/held-findings.md` |
+| An unreadable or unwritable file keeps the lines unannotated, with one line to the developer | Go-ahead and failures | AC 9 |
+| The tracking skill has no hardening-story fallback, and Recording names `pothole (...)` | Send location | AC 10, read check |
+| The repo `CLAUDE.md` priority rule and held-findings format apply | Entry format, Precedence | AC 12 read check, and AC 13: the entry has **Priority:** high after **File:** and the line reads `(sent: docs/held-findings.md: <title>)` |
+
+Confirmed unwritten requirements. Entries reaching a commit is under Deferred findings.
+
+| Requirement | Relied on by | Enforcing test |
+|-------------|--------------|----------------|
+| A repeat send to a local file writes no duplicate: an entry whose title and story trail are already there counts as sent and returns its reference | Slice 8's `/code-review` send ("not sent again"), and a `/plan` rerun after a send whose annotations were lost | AC 4 variant: the fixture file already holds one pothole's entry and its line is unannotated. The file gains no second entry, and the line gains that entry's reference |
+| When a board creates some items and rejects others, only created items are annotated, and the rest are named in one line | Slice 8's merge, which resends every unannotated line | AC 7 variant with a scripted connector that rejects the second item: the first line is annotated, the second is not, and one line names it |
+| Every sent entry carries the story slug | demo-prep (card 3 design: read potholes from the destination once the story directory is gone) | AC 4 and AC 13 runs: each new entry holds `Pothole from story <slug>` or **From:** `<slug>` |

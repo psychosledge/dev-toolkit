@@ -55,9 +55,8 @@ The lane has no `/plan`, builder check, or walkthrough step, and writes no walkt
 
 ## Failure-mode sweep findings
 
-The planner's failure-mode sweep routes each `deferred: hardening story` mode by one question: does the guidance, as this plan leaves it, state a step that produces the failure when an agent follows it literally?
+Potholes from the planner's failure-mode sweep go to `docs/held-findings.md`. A pothole's priority follows one question: does the guidance, as this plan leaves it, state a step that produces the failure when an agent follows it literally? Yes is high. Silent is low. This rule replaces the planner's three priority anchors in this repo.
 
-- **Yes:** the mode goes to the hardening story as `planner.md` describes.
-- **No, the guidance is silent on it:** the mode is held. Append `(held: docs/held-findings.md)` to its Review Focus line and add it to `docs/held-findings.md`. An entry there is a `##` title, then **File:** (file and section), **Modes:**, **Resume when:** (the run behavior that would show the mode), and **From:** (the story slug). A held mode goes in no hardening story.
+An entry in `docs/held-findings.md` is a `##` title naming what a user would see, then **File:** (file and section), **Priority:** (high or low), **Modes:**, **Resume when:** (the run behavior that would show the mode), and **From:** (the story slug). Its reference on the Review Focus line is `docs/held-findings.md: <title>`.
 
-When every deferred mode is held, write no `hardening-story.md`. A held finding becomes a story after a real run exhibits it or a `skill-testing` baseline reproduces it.
+A held finding becomes a story after a real run exhibits it or a `skill-testing` baseline reproduces it.

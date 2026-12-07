@@ -166,9 +166,10 @@ process note are not a model to match.
 
 ## Deferred-finding dispositions
 
-Shared by `/plan` (the planner, when the failure-mode sweep defers findings) and `/code-review`
-Step 3b. Matches deferred findings against the project's recorded work once per run, so deferral
-lands somewhere the team can see, without duplicates.
+Shared by `/plan`, for known issues and for potholes pulled back to the backlog at its gate, and
+`/code-review` Step 3b. Matches deferred findings against the project's recorded work once per
+run, so deferral lands somewhere the team can see, without duplicates. Potholes nobody pulls back
+go out through Sending potholes at the end of this section.
 
 **Sources.** The `tracking-config` memory's `Backlog` field names a local file or directory. A
 `debt-tracking-config` project memory names a remote board instead, with fields `Board:` (the
@@ -177,17 +178,17 @@ terms folded into the scoped search; absent or `disabled` means none). When both
 `debt-tracking-config` is the destination for deferred findings. Resolve and create these per
 the Project Config Memory instructions in the global `CLAUDE.md`. A source marked `disabled` is
 skipped while any other configured source still runs. With no config at all, or every source
-`disabled`, the pass is skipped and each caller's own fallback governs: the planner keeps the
-drafted hardening story as the sole destination, and `/code-review` Step 3b asks where each
-finding goes.
+`disabled`, the pass is skipped and each caller's own fallback governs: `/plan` lists known
+issues at its gate for the developer to place, and `/code-review` Step 3b asks where each finding
+goes.
 
 **The pass.** Once per run, per configured source (at most two): batch-match every deferred
 finding in one go. A local backlog file is read whole (a directory-valued `Backlog`: every file
 in it, read whole); a remote board gets a scoped search (project-plus-keyword or JQL queries
 built from the findings, the story slug, and the `Query hint` when set), never a full backlog
 read. A failed source read (a board search that errors, or a configured backlog file that is
-missing or unreadable) is stated to the human and the run falls back to the hardening story; a
-failure is never reported as "no match".
+missing or unreadable) is stated to the human in one line, and each item's record stays
+unannotated; a failure is never reported as "no match".
 
 **Dispositions.** Present every match and non-match to the human in one batch; the human picks per finding:
 
@@ -205,22 +206,75 @@ split seams. Example: `` `src/api/orders.ts` past the file-length threshold; spl
 parsing from pricing rules ``. The threshold name
 stays true until the item is fixed. A line count goes stale on the next edit.
 
-**Known issues.** The planner's sweep also sends known issues through this pass: pre-existing
-defects that are silent and off-path (planner Step 6.3). They match and dispose like deferred
-findings, with two differences. A no-match draft is the planner's one-line entry with no
-`Deferred from story` trail. A local backlog file with a `## Known issues` section takes the
-entry there, unranked. With no configured source, the planner presents the drafted line at the
-approval gate for the human to place, and records the outcome the same way.
+**Known issues.** The planner's sweep drafts known issues: pre-existing defects that are silent
+and off-path (planner Step 6.3). `/plan` sends them through this pass. They match and dispose
+like deferred findings, with two differences. A no-match draft is the planner's one-line entry
+with no `Deferred from story` trail. A local backlog file with a `## Known issues` section takes
+the entry there, unranked. With no configured source, `/plan` presents the drafted line at its
+gate for the human to place, and records the place the same way. A pothole pulled back to the
+backlog also goes through this pass. Its no-match draft follows Pothole entries below, and its
+outcome is recorded the same way.
 
-**Recording.** Record each outcome in parentheses beside the finding's own record. The planner
-appends it after the intact Review Focus token on the finding's line, as
-`deferred: hardening story (covered as-is: PROJ-123)`, `(tweak drafted: PROJ-45)`, or
-`(new entry: <ref or path>)`. `/code-review` appends
-the outcome to the finding's entry under the plan's `## Deferred findings` heading. A finding's
-outcome never lands on a line it doesn't own. On a replan or repeat review, read the prior run's
+**Recording.** Record each outcome in parentheses beside the finding's own record. `/plan`
+appends it after the intact Review Focus token on the item's line, as
+`pothole (high) (covered as-is: PROJ-123)`, `(tweak drafted: PROJ-45)`, or
+`(new entry: <ref or path>)`. `/code-review` appends the outcome to the finding's entry under the
+plan's `## Deferred findings` heading. A finding's outcome never lands on a line it doesn't own.
+`pothole (<priority>)` is a token whose annotations seed a replan: an outcome from this pass, or
+a `(sent: <reference>)` from Sending potholes. On a replan or repeat review, read the prior run's
 annotations before overwriting and seed the match with those references, alongside the story
-slug in the search, so already-ticketed findings match their own tickets instead of accumulating
-duplicates.
+slug in the search, so already-ticketed findings and already-sent potholes match their own
+entries, and no duplicates accumulate.
+
+**Potholes.** A pothole is a Review Focus line whose disposition is `pothole (<high|medium|low>)`,
+or a line under `plan.md`'s `## Potholes`. The ones nobody pulls back go to the destination in
+the `workloop-config` project memory's `Potholes:` field:
+
+- `backlog`: the destination for deferred findings under Sources above.
+- A repo-relative path: that file in this repo.
+- `plan only`: the lines stay in `plan.md`, and nothing is written elsewhere.
+- `drop`: nothing is written beyond the run's own output.
+
+A missing or unrecognized value is asked once by the caller, only when it has a pothole to send,
+per the directly-invoked branch of Project Config Memory in the global `CLAUDE.md`. When the
+repo's `CLAUDE.md` names a file for potholes, offer that path as the pre-fill. A set field always
+wins. A pothole matches an annotated pothole line when both describe the same failure a user
+would see, within one story. The match takes the annotated line's annotation verbatim, and its
+reference names the existing entry.
+
+**Pothole entries.** When the repo's `CLAUDE.md` states an entry format for the destination file,
+entries take that format. Otherwise each entry follows Backlog entries above: the Title is what a
+user would see, a `Priority: <high|medium|low>` line follows it, Affected code is the code path
+the mode lives in, Evidence is the mode as swept, and the trail is
+`Pothole from story <slug> (docs/stories/<slug>/plan.md)`. A local file with a `## Potholes`
+section takes the entries at that section's end, and any other file takes them at its end. A
+board item carries the same parts in its own fields. Every entry names its story's slug: in the
+trail, or in the repo format's own field for the story. In every format, an entry's title is the
+pothole line's text before its `: pothole (<priority>)` token, copied verbatim. An entry's
+reference is its ticket key on a board, and `<path>: <title>` in a file, where the title is the
+entry's heading or bold Title.
+
+**Sending potholes.** `/plan` and `/code-review` call this procedure with a list of pothole lines
+and the resolved destination. It skips every line already carrying an annotation, from this pass
+or from an earlier send. For the rest, with no per-item question:
+
+1. `plan only` or `drop`: write nothing and return no annotation. Say in one line that the
+   potholes stay in `plan.md`.
+2. A remote board: list the batch in one message and ask one go-ahead for the whole batch before
+   creating any item. A decline creates nothing and returns no annotation.
+3. A local file: read it whole first. An entry naming this story that describes the same failure
+   a user would see, per the match under Potholes above, means the pothole is already sent.
+   Return `(sent: <reference>)` naming that entry, and write no entry for it.
+4. Write every remaining entry in one batch. Return `(sent: <reference>)` for each one written.
+   The caller appends it after the line's intact token, as
+   `- <what a user would see>: pothole (low) (sent: docs/held-findings.md: Empty import file crashes)`.
+5. A destination file that is missing, can't be read, or can't be written, a board with no
+   connector, or `backlog` with no configured source fails the send. Write nothing, return no
+   annotation, and tell the developer in one line, naming the destination. The lines stay where
+   they are. When a board creates some items and rejects others, return annotations for the
+   created items only and name the rest in the same line.
+
+Report the result in one line: how many potholes were sent, and where.
 
 ## Archiving a story
 
