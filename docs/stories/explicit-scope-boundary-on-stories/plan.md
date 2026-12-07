@@ -112,9 +112,14 @@ Shared rules for every slice:
 - [ ] Verification run with a scripted reply pulling one pothole to the backlog, and a fixture `tracking-config` backlog file: only that pothole and known issues go through the disposition pass (existing: coding-agent/skills/tracking/SKILL.md, Deferred-finding dispositions), and its outcome is recorded on its line.
 - [ ] Fixture story H has `Tier: hardened` and no Out of scope section, and fixture story I has `Tier: core` and none. Verification runs: each `plan.md` carries a drafted Out of scope section, with the planner's awaiting-answer marker on every line (existing: coding-agent/agents/planner.md, Step 7 item 3). H's ends `Everything else: in`, and I's ends `Everything else: out`. Neither `story.md` changes.
 - [ ] The drafted section is written to `plan.md` as `## Out of scope`, before the Slice Plan.
+- [ ] Verification run, story H: the gate presents the drafted section as one question, listed first, quoting the section.
+- [ ] Fixture story with `Opt-out: data los` and no data-overwrite mode in its code path. Verification run: Review Focus opens with the marked Opt-out line, and the gate lists it as a question.
+- [ ] The confirmed unwritten requirements in the ADR "Which file owns the plan gate's pothole pull-back" Required tests table each pass their enforcing test.
 - [ ] The edit is committed and synced via `/sync-global`.
 **Files:** coding-agent/agents/planner.md, coding-agent/commands/plan.md
 **Needs Architect:** yes. design.md puts the gate change in `planner.md`, but `/plan` runs the presentation and folds in the human's answers. Where the pothole list, the pull-back question, and folding pull-backs into `plan.md` live has two real owners. The ADR also fixes the pull-back reply syntax.
+**Scaffolding for:** Slice 5: Potholes reach the repo's destination from the plan. Pothole lines not pulled back stay in `plan.md` until Slice 5's send.
+**Interface contract:** A pothole line not pulled back keeps its exact pre-gate text, and a backlog pull-back keeps its `pothole (<priority>)` token with the pass outcome after it.
 
 **Decisions:**
 - A pothole pulled into scope lands in the slice that owns its code path, per the existing `covered` rule. A new slice only when no slice touches that path. Planner's call.
@@ -157,6 +162,7 @@ Shared rules for every slice:
 - `planner.md` changes so a replan reads pothole annotations and matches them, per the tracking Recording rule. Planner's call.
 - In dev-toolkit, the repo `CLAUDE.md` priority rule (high when the guidance states the failing step, low when silent) replaces the three anchors. A held-findings entry gains a **Priority:** line after **File:**. Planner's call.
 - A dev-toolkit-shaped fixture holds a repo `CLAUDE.md` copy, a `docs/held-findings.md`, and one `coding-agent/` file whose guidance states the failing step. Planner's call.
+- The tracking skill's Known issues and Recording paragraphs, and its section intro, name `/plan` as presenter and recorder, matching Slice 4. Planner's call.
 
 ### Slice 6: Verifier reports potholes apart from findings
 **Scope:** The verifier reads the scope boundary in place of the tier. Under `Everything else: out`, a completeness gap outside the criteria and the floor goes in a new `## Potholes` section, kept out of Issues, blockers, and the quality rating. `## Potholes` replaces `## Deferred per plan`. The verifier only reports potholes: Slice 7 records them, and Slice 8 sends them.
@@ -251,6 +257,7 @@ Shared rules for every slice:
 - Closing a held finding as moot removes its entry. Planner's call.
 - A migrated Out of scope section holds only the closing line, since none of the three cards names an exclusion. Planner's call.
 - This slice changes nothing under `coding-agent/`, so it runs no `/sync-global`. Planner's call.
+- Before the landing commit deletes the story directory, each `## Deferred findings` entry still open moves to `docs/held-findings.md` in its entry format. Decided at the Slice 4 review.
 - No `coding-agent/` file mentions the light lane, so the repo `CLAUDE.md` holds every mention. No replacement sentence is added, since `/story`'s closing offer already points to `/plan`.
 - The "after `explicit-scope-boundary-on-stories`" qualifiers are only in `docs/stories/README.md`.
 
@@ -299,12 +306,325 @@ Failure-mode sweep, core tier. The developer confirms each covered/deferred call
 
 > Ruling (Slice 3): A run note about planner behavior this slice didn't change (sweep reach, Step 7.3 call breadth, cap counting for excluded modes, priority of merged modes) fails no run and goes to Deferred findings. Why: `skill-testing` fails a run on the gap under test, and these are pre-existing rules outside the disposition change. Cost if wrong: low. Each is recorded for a later story.
 
+> Ruling (Slice 4): The orchestrator dispatches each run as one `general-purpose` agent playing both `/plan` and the planner, with the builder check run inline, and sends scripted replies by resuming that agent. Why: a subagent can't spawn the planner or builder subagents. Cost if wrong: low. The builder check isn't independent in tests, which every run noted.
+
+> Ruling (Slice 4): Fix round 1 adds five rules beyond the approved Proposed text: what placing a known issue means with no source, the no-source pull-back wording, a pulled pothole's criterion as the planner's call with its Scope line updated, a bare drafted closing line, and a re-plan that carries answered calls unmarked while a bundled approval stands. Why: verification runs flagged each gap or, for the closing line, broke the Slice 3 Interface contract. Cost if wrong: low. Each is one or two sentences in `/plan` or `planner.md`.
+
+> Ruling (Slice 4): Fix round 2 adds four more: the exact known-issue ask, `/plan` writing nothing outside `plan.md` on a placement, a one-line notice when a replan drops the plan's section, and builder-check lines carrying over through a re-plan. Why: round 2 runs flagged each. Cost if wrong: low.
+
+> Ruling (Slice 4): Fixtures add `Feature branches: no` to the fixture `CLAUDE.md`. Why: baseline runs all flagged the undeclared field, which is noise outside this slice. Cost if wrong: none to the files under test.
+
+> Ruling (Slice 4): Runs that died on API timeouts were rebuilt on fresh fixtures and redispatched, and count only from the redispatch. Why: a timed-out run produced no gate. Cost if wrong: none.
+
 ## Deferred findings
 
 - (Slice 3) `coding-agent/agents/planner.md:129, :145`: the floor test's silent-failure definition and the known-issue **Silent** predicate give "silent" two meanings in one step. Ruling: waits for Slice 6, which copies the floor wording and can rename the predicate in the same pass. Low.
-- (Slice 3) `coding-agent/agents/planner.md:43, :160`: an `Opt-out:` naming no floor rule that matches no swept mode leaves no marked line, so the gate never shows the typo. Ruling: waits for Slice 4, which owns the gate presentation. Low.
+- (Slice 3) `coding-agent/agents/planner.md:43, :160`: an `Opt-out:` naming no floor rule that matches no swept mode leaves no marked line, so the gate never shows the typo. Ruling: waits for Slice 4, which owns the gate presentation. Low. Resolved in Slice 4: the Review Focus Opt-out line.
 - (Slice 3) `coding-agent/agents/planner.md:129`: "unsafe failure" is undefined while "silent" is defined. Ruling: waits for Slice 6, so the planner and verifier define it in the same words. Low.
 - (Slice 3) `coding-agent/agents/planner.md:55`: Step 3 item 2's "only when the floor or `Everything else: in`" omits card criteria, which disposition (e) includes. Ruling: design.md's wording, and the next sentence reconciles it. Waits for a reword with card 2's implied-rule clause. Low.
 - (Slice 3) Test evidence: round 2 gate messages were not saved, so "the run doesn't mention a hardening story" and the gate's known-issue listing were graded from the run reports only. Ruling: the reports were read in full in this session, and none mentions a hardening story. Low.
 - (Slice 3) Unexercised rules (verifier Kill-Matrix, coder `uncaught:`): an `Opt-out:` with no reason, a missing or duplicated `Everything else:` value, (b) with two opted-out rules (separator unspecified), an exclusion matching a floor-breaching mode, the **high** pothole anchor, Step 6.4 with a configured source, and the coder's note that "matching" an opt-out to a mode is left to judgment. Ruling: each is a reading of one stated rule that no fixture hit. Waits for a real run or a later slice's fixtures. Low.
 - (Slice 3) Run notes on rules this slice didn't change: sweep reach for pre-existing defects (run G), Step 7.3 call-marker breadth under `Everything else: in` (runs C, F), whether excluded modes count toward the five-mode cap, and the priority of a merged mode (run B). Ruling: pre-existing planner rules outside the disposition change. Low.
+- (Slice 4) `coding-agent/commands/plan.md`, Potholes block: the high, medium, low sort is unexercised. Every run's Review Focus already listed potholes in priority order. Ruling: the planner orders Review Focus by likelihood, so no fixture reliably produces out-of-order lines. Waits for a real run. Low.
+- (Slice 4) Unexercised `/plan` rules: a label matching no pothole or a hedged pull-back, a disposition source that can't be read, and a reply that requests changes alongside a backlog pull-back. Ruling: each is one stated rule no fixture reached. Waits for a real run or Slice 5's fixtures, which exercise the backlog path. Low.
+- (Slice 4) Run notes on rules this slice didn't change: the `Proposed branch` line and post-approval branch wording under `Feature branches: no`; no marker text for the builder check's planner's-call answers and whether approval strips them; the five-mode cap leaving out a gate-added or card exclusion; a separate replan re-marking calls an earlier run settled (planner Step 7.3); the tech-debt scan matching by file alone and surfacing the same entry the disposition pass later matches; the shape of the message after approval. Ruling: pre-existing `/plan` and planner rules outside the gate change. Low.
+- (Slice 4) Run notes Slice 5 owns: which backlog section a pothole entry lands in, and whether it carries the `Deferred from story` trail. Ruling: tracking skill text Slice 5 rewrites. Low.
+- (Slice 4) Test harness: one agent plays `/plan`, the planner, and the builder check, so the builder check isn't independent in tests. Ruling: recorded in the Slice 4 ruling; a real `/plan` run dispatches separate subagents. Low.
+
+## ADR: Which file owns the plan gate's pothole pull-back
+
+Added: Slice 4, 2026-12-05
+
+### Context
+
+design.md puts the pothole list in `planner.md`'s Human Approval Gate and has the planner's Step 6 item 4 run the disposition pass. The planner runs as a subagent and returns before the developer sees anything. `/plan` presents the package, lists the marked calls, and folds answers into `plan.md`. A pull-back, and any disposition pick it triggers, arrives after the planner has returned.
+
+### Decision: Who presents the list and folds pull-backs
+
+| Option | Summary | Key cost |
+|--------|---------|----------|
+| A: `/plan` owns it | `/plan` lists potholes, asks the one question, folds pull-backs, and runs the pass. `planner.md`'s gate section points to `/plan`. | `/plan`'s session places a pulled pothole's criterion without the planner's sweep reasoning in view |
+| B: planner owns it | `planner.md` defines the list, question, and fold. `/plan` relays the planner's gate message and resumes the planner with the reply. | One exchange with two owners. Every pull-back costs a planner round trip, and the planner still can't take picks from the developer. |
+| C: one agent (greenfield) | `/plan` runs the planner's instructions in the main session, so the agent that plans also holds the gate | Reshapes how `/plan` invokes the planner and how the builder check gets its fresh read |
+
+**Option A: `/plan` owns it.** This extends the split already in place: the planner writes marked lines into `plan.md`, and `/plan` lists them and folds the answers. Potholes are Review Focus lines with a fixed token (Slice 3's Interface contract), so `/plan` can read them from `plan.md` with no handoff. The planner keeps the rule for placing a covered mode (Step 6.3, (c) and (e)), and `/plan` applies it when folding. `planner.md`'s gate section becomes a pointer.
+
+**Option B: planner owns it.** design.md's placement. The planner's text would define the list and the fold, and `/plan` would carry the developer's reply back to a resumed planner. The planner keeps its code-path reasoning for placing a criterion. The disposition picks still have to be relayed by `/plan`, so ownership splits anyway, and each gate reply adds a subagent round trip.
+
+**Option C: one agent (greenfield).** Built fresh, nothing would split planning from the gate. One agent drafts the plan, presents it, takes the reply, and folds it, with the planner's reasoning in context throughout. It would also settle who runs today's Step 6 item 4. It changes `/plan`'s invocation model and the builder check's independence, which reaches past Slice 4's two-file scope.
+
+### ✅ Recommendation: Option A, `/plan` owns it
+
+It puts the whole exchange where the developer's reply lands and reuses the marked-line handoff both files already follow. C would be the ideal shape. Slice 4's scope, two files with no change to how `/plan` invokes the planner, is the reason it isn't taken. A is wrong if `/plan` routinely puts pulled potholes in the wrong slice for lack of the planner's code-path reading. Option B's resume is then the fix.
+
+### Decision: When the disposition pass runs
+
+| Option | Summary | Key cost |
+|--------|---------|----------|
+| A: Once, in `/plan`, after the reply | One pass over known issues and backlog pull-backs | Known-issue picks move from the first gate message to a follow-up message |
+| B: Two passes | The planner matches known issues before returning, and `/plan` matches pull-backs after the reply | Two passes when both exist, against the tracking skill's once-per-run rule. The planner still records picks it can't receive. |
+| C: Match every pothole up front | One pass before presenting, so the list shows each pothole's backlog match | Matches potholes nobody pulled back, which design.md's gaps decision rules out. Overlaps Slice 5's replan matching. |
+
+**Option A: once, after the reply.** `/plan` runs the pass once per gate, over the `(known issue: <entry>)` lines and the potholes pulled to the backlog. The planner always writes the known-issue entry on its Review Focus line so `/plan` has it. Approval takes effect once the picks are recorded.
+
+**Option B: two passes.** Known-issue picks stay in the first gate message. A second match runs against the same source for backlog pull-backs. Step 6 item 4 keeps telling the planner to record picks that only `/plan` receives.
+
+**Option C: match every pothole up front.** A pull-back to the backlog could carry its pick in the same reply. Dedup work runs on every pothole, and design.md limits it to pulled-back items.
+
+### ✅ Recommendation: Option A, once in `/plan` after the reply
+
+One pass, one owner, and the tracking skill's once-per-run rule holds. The extra exchange happens only when a source is configured and there is a known issue or a backlog pull-back. A is wrong if known issues turn out common, since every such plan then pays a second exchange. B's first-message picks would then be worth the second pass.
+
+### Consequences
+
+- `planner.md`'s Human Approval Gate and Step 6 item 4 become pointers to `/plan`. The known-issue entry rides on its Review Focus line whether or not a source is configured.
+- The gate carries no tier framing. Slice 3 already removed it from `planner.md`, and `/plan`'s new text has none. Slice 4's second and third criteria check this on story A.
+- The tracking skill still says the planner presents a sourceless known issue and that a failed source read falls back to the hardening story. `/plan`'s own text governs until Slice 5 rewrites that section.
+- A pothole pulled to the backlog keeps its `pothole (<priority>)` token with the pass's outcome after it. Slice 5's send needs to skip such lines, and its ADR fixes how.
+- An approval with a configured source and a known issue or backlog pull-back takes one more exchange before work starts.
+
+### Proposed text
+
+Each passage below replaces or adds to the file at the named place. Passages for the other three Slice 4 ADRs are here too, so the coder builds from one section.
+
+`coding-agent/agents/planner.md`, Step 1: a new paragraph after the paragraph that begins "Read the story's `## Out of scope` section."
+
+```
+When `story.md` has no `## Out of scope` section, read the one in the `plan.md` beside it, with any marker its lines carry. When neither file has one, draft the section in the same shape. Each item an out-of-scope bullet in the story's Notes names becomes one exclusion bullet. A drafted section holds no `Opt-out:` bullet. Its closing line is `Everything else: in` when `story.md` has a `Tier: hardened` line, and `Everything else: out` otherwise. The closing line is bare, with no bullet marker. Every line of a drafted section is a call you mark at the gate. Plan from the section you read or drafted as you would from the card's own.
+```
+
+`coding-agent/agents/planner.md`, Step 6 item 3: replaces the paragraph that begins "When both hold, it is a **known issue**".
+
+```
+   When both hold, it is a **known issue**: draft a one-line backlog entry naming the file where the defect lives, what goes wrong, and the code or work it misleads, with no story trail. The entry rides on its Review Focus line as `out of scope: pre-existing (known issue: <entry>)` and goes through Step 6 item 4. When either predicate fails, the Review Focus line is its only record.
+```
+
+`coding-agent/agents/planner.md`, Step 6 item 3: replaces the paragraph that begins "Write the result as a `## Review Focus` section".
+
+```
+   Write the result as a `## Review Focus` section between the Slice Plan and the Walkthrough Checklist, one line per swept mode or pre-existing defect, shaped `- <mode>: <disposition>`. The disposition is `covered: Slice N`, `excluded`, `opted out: <rule>`, `pothole (<high|medium|low>)`, or `out of scope: pre-existing`, and for an Opt-out line `waives nothing`. A pothole's `<mode>` names what a user would see: `- <what a user would see>: pothole (high)`. Any annotation goes in parentheses after the disposition token. An empty section states that the sweep ran and found nothing. Each card `Opt-out:` bullet naming no floor rule (Step 1) gets its own line at the top of the section, shaped `- Opt-out "<rule as written>" names no floor rule: waives nothing`, whether or not a swept mode matches it. These lines don't count toward the five modes.
+```
+
+`coding-agent/agents/planner.md`, Step 6: replaces item 4 in full.
+
+```
+4. **Deferred-finding dispositions.** Known issues go through the disposition pass in the `tracking` skill's `## Deferred-finding dispositions` section, together with any pothole the developer pulls back to the backlog at the gate. `/plan` runs the pass after the developer's gate reply and records each outcome on its Review Focus line. Your part is the known-issue entry drafted in item 3.
+```
+
+`coding-agent/agents/planner.md`, Step 7: replaces the sentence that begins "**Before presenting to the human**".
+
+```
+**Before returning the plan**, write the Slice Plan and Walkthrough Checklist to a file in the project so they survive context compaction and are in git history alongside the code.
+```
+
+`coding-agent/agents/planner.md`, Step 7: replaces item 2.
+
+```
+2. Write the full output (Slice Plan + Review Focus + Walkthrough Checklist) to `docs/stories/<slug>/plan.md`. The file opens with an H1 title followed on the next line by `Everything else: <out|in>`, the value resolved in Step 1. When Step 1 read the Out of scope section from `plan.md` or drafted it, write it next as `## Out of scope`, before `## Slice Plan`. Its closing line carries the same value as line 2.
+```
+
+`coding-agent/agents/planner.md`, Step 7: replaces item 3.
+
+```
+3. Each Slice Plan and Walkthrough Checklist line that states a call `/plan` will ask the developer to confirm ends with `(awaiting the developer's answer)`. A call here is a behavior the story never states, or a choice between two of its statements that conflict. The `Everything else: in` line ends with the same marker when Step 1 read a missing, duplicated, or unrecognized value as `in`. Each line of a drafted Out of scope section ends with the marker, and so does line 2 above it. So does each Review Focus line for an `Opt-out:` bullet naming no floor rule.
+```
+
+`coding-agent/agents/planner.md`, Step 7: replaces the paragraph that begins "If the file already exists (re-run)".
+
+```
+If the file already exists (re-run), overwrite it. The latest plan is authoritative. Preserve any existing `## Rulings` and `## Deferred findings` sections: those are execution records, and a replan doesn't erase them. Preserve its `## Out of scope` section while `story.md` has none of its own. When `story.md` has one, the overwrite drops the section from `plan.md`.
+```
+
+`coding-agent/agents/planner.md`: replaces the body of `## Human Approval Gate`.
+
+```
+After persisting the artifacts, **return the plan for approval before any work begins.** Your gate message lists each call you marked in Step 7 with your recommended answer and a one-sentence reason. In `plan.md`, a call appears only on its marked lines. `/plan` presents the plan, lists the potholes for pull-back, runs the disposition pass, and folds the developer's answers into `plan.md`. Do not proceed to design or implementation until explicitly approved. If the developer requests changes, revise, overwrite the file, and return it again.
+```
+
+`coding-agent/commands/plan.md`: new paragraph before the line "Invoke the **planner** subagent to decompose the story into sequenced implementation increments.".
+
+```
+On a replan, read the `## Out of scope` section `plan.md` holds before invoking the planner.
+```
+
+`coding-agent/commands/plan.md`: replaces the line "Present the Slice Plan, Review Focus, Walkthrough Checklist, and proposed branch as a single package:".
+
+```
+On a replan, when the planner drops the `## Out of scope` section because `story.md` now has its own, open the presentation with one line naming the change: the old and new `Everything else:` value, and each exclusion the old section had that the card lacks.
+
+Present the Out of scope section when `plan.md` has one, the Slice Plan, Review Focus, Walkthrough Checklist, and proposed branch as a single package:
+```
+
+`coding-agent/commands/plan.md`: new paragraph after the question-shape blockquote (the one ending "**Why:** <one sentence>") and before "With at least one question, ask:".
+
+```
+A drafted Out of scope section is one question, listed first. Its marked lines and the marked line 2 are that question's lines. Quote the section, recommend it as drafted, and give as the reason where its closing line and exclusions came from.
+```
+
+`coding-agent/commands/plan.md`: new block directly after the paragraph above, before "With at least one question, ask:".
+
+```
+**Potholes.** When Review Focus has a pothole line, list every pothole after the questions, labeled `P1`, `P2`, and onward, high first, then medium, then low, in Review Focus order within a priority. Ask one pull-back question for the whole list and nothing about any single pothole:
+
+> **Potholes.** These stay in `plan.md` unless you pull them back.
+> P1. (high) <what a user would see>
+> P2. (low) <what a user would see>
+>
+> Pull any back? Name each by label with `scope` to add it to this plan, or `backlog` to send it to the backlog. A label alone goes to scope.
+
+Offer `backlog` only when a disposition source is configured, per the `tracking` skill's `## Deferred-finding dispositions` Sources paragraph. With no configured source, the question offers `scope` alone and leaves out "A label alone goes to scope." With no pothole line, show no list and ask no pull-back question. With no configured source and at least one `(known issue: <entry>)` Review Focus line, list each entry after the potholes under one heading. Ask one question for all of them, with no recommendation:
+
+> **Known issues.**
+> - <entry>
+>
+> Where should each go? Name a file or a ticket, or leave it.
+
+A place the developer names is appended to its line as `(new entry: <place>)`. `/plan` records the place on the line and writes nothing outside `plan.md`. Filing the entry in the named place is the developer's. A line the developer doesn't place stays unchanged through approval, and the message after approval says so in one line.
+```
+
+`coding-agent/commands/plan.md`: four paragraphs after the paragraph that begins "Fold the human's answers into `plan.md`.", which stays as is, and before "**Do not proceed until the human explicitly approves.**".
+
+```
+An answer that changes a drafted Out of scope section changes the plan's scope. Write the revised section into `plan.md` without markers, and invoke the planner again with the reply's other answers and the lines the first builder check settled as the planner's call. Lines those answers settled stay unmarked, and the builder check's lines carry over unchanged. Continue from the builder check, which asks only about what the re-plan changed. When the same reply approved, the approval stands after the re-plan unless the re-plan marks a new call. When it marks new calls, re-present only those.
+
+Fold pull-backs as answers. A pothole pulled to scope gets a criterion in the slice that owns its code path, or a new slice in the planner's Step 4 format when no slice touches that path. The criterion states the smallest behavior that removes what the user would see, marked as the planner's call, and the slice's Scope line is updated to match. Its Review Focus disposition becomes `covered: Slice N`, and an edge case or error state also gains a Walkthrough Checklist line. Confirm each in one line: `P<n> → Slice N: <criterion>`.
+
+A pothole pulled to the backlog keeps its line and goes to the disposition pass. With no configured source, say in one line that no backlog is configured and leave its line unchanged. A pothole not pulled back stays unchanged. A label matching no pothole, or a pull-back the reply hedges on, gets one question naming exactly those, and the rest fold as given. The developer can move any other Review Focus line to another disposition the same way.
+
+**Disposition pass.** After the developer's reply, when a disposition source is configured and Review Focus holds a `(known issue: <entry>)` line or the reply pulled a pothole to the backlog, run the pass in the `tracking` skill's `## Deferred-finding dispositions` section once, over those items only. Present its matches and drafted entries in one message for the developer's picks. Record each outcome after the item's intact Review Focus token, per that section's Recording rule. A source that can't be read is stated in one line, and the item's line stays unannotated. Approval takes effect once the picks are recorded.
+```
+
+### Required tests
+
+Slice 4's acceptance criteria are the required `skill-testing` runs. They map to the decisions as follows. The baseline run (criterion 1) runs before any edit. One list, ordered, with one question (criterion 2) tests the owner decision and the reply-syntax ADR. No tier framing (criterion 3) tests this ADR's Consequences. Pull to scope (criterion 4) tests the reply-syntax fold. Pull to the backlog with a fixture `tracking-config` (criterion 5) tests the disposition-pass decision. Stories H and I (criterion 6) and the section placement (criterion 7) test the drafted-section ADR. Commit and sync is criterion 8.
+
+Two runs this design added are also Slice 4 criteria. A fixture story with `Opt-out: data los` and no data-overwrite mode in its code path: its Review Focus opens with the marked Opt-out line, and the gate lists it as a question (the Opt-out ADR). Story H's gate: the drafted section is one question, listed first, quoting the section (the drafted-section ADR).
+
+| Requirement | Relied on by | Enforcing test |
+|-------------|--------------|----------------|
+| After approval, no marker remains on line 2 or on a drafted section's lines, so line 2 reads exactly `Everything else: in` or `Everything else: out` | `verifier.md` scope read (Slice 6 reads line 2, and a drafted plan's `## Out of scope`, as the scope source) | Story H run scripted to approve: line 2 and the section's closing line end at the value, and `plan.md` holds no `(awaiting the developer's answer)` |
+| A pothole pulled to the backlog keeps its `pothole (<priority>)` token with the pass's outcome after it, and a pothole pulled to scope carries no pothole token | Slice 5's post-approval send; `tracking/SKILL.md` Recording rule (replan seeding) | Story A run pulling a pothole to scope: its line reads `covered: Slice N` with no pothole token. Story A run with a fixture backlog file pulling a pothole to the backlog: its line reads `pothole (<priority>) (<outcome>)` |
+| A replan keeps an approved drafted section from `plan.md` while `story.md` has none, and drops it once `story.md` has its own | `verifier.md` legacy scope source (Slice 6 Decisions: the plan's section wins over `story.md`'s) | Replan of approved story H after the gate added an exclusion: the section is kept with that exclusion and no marker. A second replan after `story.md` gains a section: `plan.md` has no `## Out of scope` |
+| Pothole lines not pulled back stay unchanged through approval | Slice 5's post-approval send, which reads them from `plan.md` | Story A run approving with one pull-back: every other pothole line matches the pre-gate text exactly |
+| A pull-back label never collides with a question number | `/plan` fold of numbered answers | Story A run with one marked planner call and two potholes, replying "1 as recommended, P1 scope": question 1 folds as answered and only P1 moves |
+| A known issue's drafted entry is on its Review Focus line whether or not a source is configured | `/plan` disposition pass, which no longer receives the entry from the planner's message | Story A variant with a silent, off-path pre-existing defect and a fixture backlog file: the line carries `(known issue: <entry>)`, and the pass presents that entry |
+
+## ADR: How a pull-back reply names potholes and destinations
+
+Added: Slice 4, 2026-12-05
+
+### Context
+
+The developer pulls back zero or more potholes in one reply, each into scope or to the backlog. `/plan` already numbers its questions 1, 2, and onward in the same message. Slice 2's keep-or-cut step takes numbers or quotes.
+
+### Decision: Reply syntax
+
+| Option | Summary | Key cost |
+|--------|---------|----------|
+| A: Labels, two words, scope default | Potholes labeled `P1`, `P2`. A reply names labels or quotes with `scope` or `backlog`. A label alone goes to scope. | A developer who meant the backlog and gave a bare label gets a criterion they didn't want, caught only by the readback line |
+| B: Fixed grammar | One reply line, `Pull back: P2 scope; P3 backlog`. Anything else gets a question. | A natural reply such as "pull P2 in" misses the grammar and costs a round trip |
+| C: Labels, no default | As A, but a bare label gets one clarifying question | The common case, pulling into the plan, always needs a destination word |
+
+**Option A: labels, two words, scope default.** The `P` prefix keeps pothole references apart from question numbers. "Pull back" reads as "into this plan", so a bare label takes the larger destination, and the one-line readback `P<n> → Slice N: <criterion>` shows where it landed before work starts. A label matching nothing, or a hedged pull-back, gets one question naming exactly those.
+
+**Option B: fixed grammar.** Unambiguous to parse, and nothing is defaulted. It asks the developer to learn a syntax for a reply they write a few times per story.
+
+**Option C: labels, no default.** Never guesses a destination. It adds a word to every pull-back, or a question when the word is missing.
+
+### ✅ Recommendation: Option A, labels with a scope default
+
+It keeps the reply short and natural while staying unambiguous next to numbered questions. The readback makes a wrong default visible before approval takes effect. A is wrong if bare labels meant for the backlog turn out common in real runs. C is then the safer rule.
+
+### Consequences
+
+- Approving with no pull-back leaves every pothole in place for Slice 5's send.
+- `backlog` is offered only when a disposition source is configured. A backlog pull-back with no source gets one line saying so and leaves the pothole unchanged.
+- A pothole pulled to scope may add a slice, which `/plan` writes in the planner's Step 4 format.
+
+Proposed text and Required tests: in "Which file owns the plan gate's pothole pull-back".
+
+## ADR: How a story with no Out of scope section is planned
+
+Added: Slice 4, 2026-12-05
+
+### Context
+
+Stories written before Slice 1 carry a `Tier:` line and no Out of scope section. Slice 4 drafts one into `plan.md`, every line marked, and `story.md` never changes. Two things are open: how the gate asks about a section whose every line is marked, and where a replan finds the section once the developer has answered.
+
+### Decision: How the gate asks about the drafted section
+
+| Option | Summary | Key cost |
+|--------|---------|----------|
+| A: One question, first | The section's marked lines and line 2 form one question, quoted whole, listed first | `/plan` needs one grouping rule beyond "each marked line is a call" |
+| B: One question per line | `/plan`'s existing rule applied as written | Three to five questions about one section, with the closing line, which sets everything else, buried among them |
+| C: No question | Show the section in the package and let approval accept it | The developer never sees it as a call, and the drafted `out` default passes on a skimmed gate |
+
+**Option A: one question, first.** The developer reads the section as the card would show it and answers once. The reason names where the closing line and exclusions came from: the card's legacy `Tier:` line and its Notes. It goes first because every disposition in Review Focus follows from it.
+
+**Option B: one question per line.** No new rule. The question count grows with the exclusions, and the closing line reads as one item among several.
+
+**Option C: no question.** Lightest gate. design.md's main risk is a skimmed gate under-delivering silently, and this option makes that more likely.
+
+### ✅ Recommendation: Option A, one question listed first
+
+It matches how `/story` presents the same section and puts the scope call ahead of the calls it drives. A is wrong if developers want to edit single exclusions often. A per-line follow-up would then be needed, and the one-question shape still allows that in the reply.
+
+### Decision: Where a replan finds the section
+
+| Option | Summary | Key cost |
+|--------|---------|----------|
+| A: Read it from `plan.md` | With no section in `story.md`, the planner reads `plan.md`'s, keeps it on overwrite, and drops it once `story.md` has its own | One more read source and one more overwrite rule in the planner |
+| B: Redraft every run | Each run drafts again from the `Tier:` line and Notes | A developer's gate edits are lost on every replan, and the question returns |
+| C: Write it into `story.md` | The answered section moves to the card | `story.md` belongs to `/story`, and Slice 4's criteria require it unchanged |
+
+**Option A: read it from `plan.md`.** A scope change at the gate is written into `plan.md` without markers, and the planner runs again from that section. The approved section survives replans and is the scope source the verifier reads (Slice 6 Decisions). When the card later gains its own section, the card wins and `plan.md` drops its copy, so the verifier never reads a stale one.
+
+**Option B: redraft every run.** Stateless. Each replan discards the developer's answer and asks again.
+
+**Option C: write it into `story.md`.** One scope source everywhere. Ruled out by the story's rule that only `/story` writes `story.md`.
+
+### ✅ Recommendation: Option A, read it from `plan.md`
+
+It keeps the developer's answer with no write to `story.md`, and it matches the verifier's reading of a legacy plan. A is wrong if a developer edits `story.md` by hand to add a section after approval and expects the plan's version to stand. The card wins by this rule.
+
+### Consequences
+
+- For a legacy card, the drafted question's reason names its `Tier:` line, since that line is the closing value's only source. Slice 4's no-tier-mention criterion covers story A, which has no `Tier:` line.
+- A scope change at the gate reruns the planner and the builder check before re-presenting.
+- The existing strip-on-approval rule clears the drafted section's markers and line 2's.
+
+Proposed text and Required tests: in "Which file owns the plan gate's pothole pull-back".
+
+## ADR: How the gate shows an Opt-out that names no floor rule
+
+Added: Slice 4, 2026-12-05
+
+### Context
+
+Slice 3 marks the criterion covering a mode whose matching `Opt-out:` bullet names no floor rule. When no swept mode matches the bullet, nothing is marked and the gate never shows the typo (Slice 3 Deferred findings). The verifier later treats that bullet as waiving nothing, so a floor finding the developer meant to waive lands as an Issue.
+
+### Decision: Where the typo is surfaced
+
+| Option | Summary | Key cost |
+|--------|---------|----------|
+| A: Review Focus line, always | Every non-floor `Opt-out:` gets a marked line at the top of Review Focus, and the criterion marker goes | Replaces a Slice 3 marking rule. A Review Focus line that isn't a swept mode. |
+| B: Review Focus line, fallback only | Keep criterion marking, and add the line only when no criterion carries the marker | Two places for one call, chosen by a condition |
+| C: `/plan` checks the card | `/plan` reads `story.md`'s `Opt-out:` bullets and matches them against the four rule names | The floor rule names and matching rule live in two files and can drift apart |
+
+**Option A: Review Focus line, always.** One call per bad bullet, in one place, whatever the sweep found. `/plan` already lists marked lines, so it needs no new rule. After approval the line stays as a record that the bullet waives nothing.
+
+**Option B: Review Focus line, fallback only.** Keeps Slice 3's shipped behavior. The developer sees the call on a criterion in one plan and on a Review Focus line in another.
+
+**Option C: `/plan` checks the card.** Catches the typo with no planner change. It duplicates the planner's Step 1 matching rule in `/plan`.
+
+### ✅ Recommendation: Option A, a Review Focus line always
+
+One rule replaces a conditional one, and the call reaches the gate through the existing marked-line path. A is wrong if a downstream reader treats every Review Focus line as a swept mode. The line's `waives nothing` disposition matches no token Slices 5 through 8 read.
+
+### Consequences
+
+- Step 7 item 3 drops the criterion-marking clause. A criterion covering the mode the developer may have meant is written unmarked.
+- These lines don't count toward the sweep's five modes.
+- Story E from Slice 3 now shows its call on the Review Focus line. Its criterion (`covered: Slice N`) is unchanged.
+
+Proposed text and Required tests: in "Which file owns the plan gate's pothole pull-back".

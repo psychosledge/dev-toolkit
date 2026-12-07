@@ -14,6 +14,8 @@ argument-hint: "[story slug, title, or ticket ID]"
 - **Tracked:** resolve the diff base now (branch step 1 below) and run `git fetch origin <diff-base>`. Create a worktree from it with `git worktree add -b plan-<slug> .claude/worktrees/plan-<slug> origin/<diff-base>` and call `EnterWorktree` with that path. If `story.md` isn't committed on `origin/<diff-base>`, copy the story directory from the main checkout into the worktree. Hand the planner the worktree's `story.md`. Every later step runs in the worktree.
 - **Untracked:** stay in the main checkout. A worktree's copy of an untracked file is deleted with the worktree. When the session instructions block writes to the main checkout, stop before invoking the planner and tell the human this story needs `/plan` from a foreground session.
 
+On a replan, read the `## Out of scope` section `plan.md` holds before invoking the planner.
+
 Invoke the **planner** subagent to decompose the story into sequenced implementation increments.
 
 **Builder check.** After the planner persists `docs/stories/<slug>/plan.md` and before anything is presented, dispatch one **general-purpose** subagent with this charge: "You are the engineer who will implement this plan. Read only `docs/stories/<slug>/plan.md`, with no other context. List every question you would need answered before starting: values or names the plan uses but never defines, interfaces a slice consumes that no earlier slice produces, criteria you couldn't verify from the slice's own scope, and ambiguities where two reasonable implementations differ." Sort its questions into three piles:
@@ -42,7 +44,9 @@ Then determine the proposed feature branch before presenting anything to the hum
 
 For anything the human chooses to include, add it as its own slice (or fold into an existing slice touching the same file, human's call) before presenting the final package. If neither source exists, or every checked source matched nothing, skip this silently — don't mention it.
 
-Present the Slice Plan, Review Focus, Walkthrough Checklist, and proposed branch as a single package:
+On a replan, when the planner drops the `## Out of scope` section because `story.md` now has its own, open the presentation with one line naming the change: the old and new `Everything else:` value, and each exclusion the old section had that the card lacks.
+
+Present the Out of scope section when `plan.md` has one, the Slice Plan, Review Focus, Walkthrough Checklist, and proposed branch as a single package:
 
 > **Proposed branch:** `<branch-name>` _(will be created / already exists)_
 
@@ -52,9 +56,36 @@ Then list the questions only the human can answer, most important first: each ca
 >    **Recommended:** <answer>
 >    **Why:** <one sentence>
 
+A drafted Out of scope section is one question, listed first. Its marked lines and the marked line 2 are that question's lines. Quote the section, recommend it as drafted, and give as the reason where its closing line and exclusions came from.
+
+**Potholes.** When Review Focus has a pothole line, list every pothole after the questions, labeled `P1`, `P2`, and onward, high first, then medium, then low, in Review Focus order within a priority. Ask one pull-back question for the whole list and nothing about any single pothole:
+
+> **Potholes.** These stay in `plan.md` unless you pull them back.
+> P1. (high) <what a user would see>
+> P2. (low) <what a user would see>
+>
+> Pull any back? Name each by label with `scope` to add it to this plan, or `backlog` to send it to the backlog. A label alone goes to scope.
+
+Offer `backlog` only when a disposition source is configured, per the `tracking` skill's `## Deferred-finding dispositions` Sources paragraph. With no configured source, the question offers `scope` alone and leaves out "A label alone goes to scope." With no pothole line, show no list and ask no pull-back question. With no configured source and at least one `(known issue: <entry>)` Review Focus line, list each entry after the potholes under one heading. Ask one question for all of them, with no recommendation:
+
+> **Known issues.**
+> - <entry>
+>
+> Where should each go? Name a file or a ticket, or leave it.
+
+A place the developer names is appended to its line as `(new entry: <place>)`. `/plan` records the place on the line and writes nothing outside `plan.md`. Filing the entry in the named place is the developer's. A line the developer doesn't place stays unchanged through approval, and the message after approval says so in one line.
+
 With at least one question, ask: "Does this plan and branch look right? Approving accepts every recommendation you don't override. Approve to begin." With none, ask: "Does this plan and branch look right? Approve to begin."
 
 Fold the human's answers into `plan.md`. For each answered question, rewrite the plan to follow the answer when it overrides the recommendation, and remove the marker from that question's lines. On approval, remove every marker still in `plan.md`: approval accepts each recommendation the human didn't override.
+
+An answer that changes a drafted Out of scope section changes the plan's scope. Write the revised section into `plan.md` without markers, and invoke the planner again with the reply's other answers and the lines the first builder check settled as the planner's call. Lines those answers settled stay unmarked, and the builder check's lines carry over unchanged. Continue from the builder check, which asks only about what the re-plan changed. When the same reply approved, the approval stands after the re-plan unless the re-plan marks a new call. When it marks new calls, re-present only those.
+
+Fold pull-backs as answers. A pothole pulled to scope gets a criterion in the slice that owns its code path, or a new slice in the planner's Step 4 format when no slice touches that path. The criterion states the smallest behavior that removes what the user would see, marked as the planner's call, and the slice's Scope line is updated to match. Its Review Focus disposition becomes `covered: Slice N`, and an edge case or error state also gains a Walkthrough Checklist line. Confirm each in one line: `P<n> → Slice N: <criterion>`.
+
+A pothole pulled to the backlog keeps its line and goes to the disposition pass. With no configured source, say in one line that no backlog is configured and leave its line unchanged. A pothole not pulled back stays unchanged. A label matching no pothole, or a pull-back the reply hedges on, gets one question naming exactly those, and the rest fold as given. The developer can move any other Review Focus line to another disposition the same way.
+
+**Disposition pass.** After the developer's reply, when a disposition source is configured and Review Focus holds a `(known issue: <entry>)` line or the reply pulled a pothole to the backlog, run the pass in the `tracking` skill's `## Deferred-finding dispositions` section once, over those items only. Present its matches and drafted entries in one message for the developer's picks. Record each outcome after the item's intact Review Focus token, per that section's Recording rule. A source that can't be read is stated in one line, and the item's line stays unannotated. Approval takes effect once the picks are recorded.
 
 **Do not proceed until the human explicitly approves.** If they request changes to the plan or branch name, revise and re-present before asking again, listing only the questions still open.
 
