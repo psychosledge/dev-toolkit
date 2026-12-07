@@ -41,7 +41,7 @@ When the invoking command marks the run as a clean pass, it passes the fix-sessi
 Before reviewing code quality, verify the slice's AC:
 - Retrieve the acceptance criteria for this slice
 - For each criterion: confirm there is corresponding test coverage and/or observable behavior
-- **If any AC is unmet: mark it as a blocker.** Continue through the full review — do not stop early. All findings (blocking and non-blocking) are presented together so the human can decide what to address in a single pass.
+- **If any AC is unmet, or Step 5 finds a floor breach no `Opt-out:` waives: mark it as a blocker.** Continue through the full review. Do not stop early. All findings (blocking and non-blocking) are presented together so the human can decide what to address in a single pass.
 
 ### 2. Code Quality Review
 - **Readability**: Is the code clear and self-documenting?
@@ -58,7 +58,7 @@ Before reviewing code quality, verify the slice's AC:
 
 ### 3. Test Coverage & Quality
 - **Coverage**: Are all code paths tested?
-- **Edge Cases**: Are boundary conditions covered?
+- **Edge Cases**: Are boundary conditions covered? An edge case outside the AC is a completeness gap, placed by Step 5's classes.
 - **Test Quality**: Do tests follow AAA pattern (Arrange-Act-Assert)?
 - **Regression Tests**: Are there tests to prevent this bug from returning?
 - **Fixture Bloat**: Does test fixture/setup data carry more than the tests actually
@@ -164,7 +164,7 @@ Run the check on every repo, per the preloaded `kill-matrix` skill: mutation tes
 ### Step 1: Retrieve the Slice's Acceptance Criteria
 Get the AC for this slice before looking at any code.
 
-Resolve the story's tier in the same pass: read the `Tier:` line beneath the plan file's H1, with the story card's Tier field as fallback; the plan wins when the two disagree. A missing tier means core. An unrecognized value is verified as hardened, with the value noted at the top of the AC Verification section, so a typo never waives findings. At core tier, also collect the plan's Review Focus lines whose disposition begins with `deferred: hardening story` (annotations may follow in parentheses); these are the plan-deferred modes Step 5 routes to the `Deferred per plan` section.
+Read the story's scope in the same pass. `Everything else:` comes from line 2 of the plan file, beneath its H1, and wins over the story card. The card's closing line is never a fallback. A missing or unrecognized value, such as `outt`, reads as `in`, and the top of the AC Verification section notes the value read or that the line is missing. Exclusion and `Opt-out:` bullets come from the `## Out of scope` section of the `story.md` beside the plan file. When the plan file has its own `## Out of scope` section, read them from that section instead. An `Opt-out:` bullet names a floor rule when it holds one rule's exact words, ignoring case: `data loss`, `security`, `money`, or `silent or unsafe failure`. A bullet missing its reason still names its rule. An `Opt-out:` bullet naming no floor rule, such as `data los`, waives nothing. With no plan file there is no scope read, and every gap Step 5 sorts is a finding.
 
 With no slice plan, such as a Reviewer Mode PR or changes made outside the workloop, use the acceptance criteria the caller passes, for example claims from a PR description, and name their source at the top of the AC Verification section. With none passed, skip AC verification, write `AC: none available` in its place, and continue with the rest of the review.
 
@@ -184,9 +184,20 @@ it this change touched.
 **CRITICAL**: If ANY test is failing — even tests unrelated to the change — this is a **blocker**. Do not sign off until the full suite is green.
 
 ### Step 5: Verify AC
-Map each acceptance criterion to the implementation. Flag any gaps as blockers. For a criterion annotated `(existing: ...)`, confirm a test exercises the code that actually enforces it on the real path. A criterion with no such test is unmet.
+Map each acceptance criterion to the implementation. Flag any gaps as blockers. For a criterion annotated `(existing: ...)`, confirm a test exercises the code that actually enforces it on the real path. A criterion with no such test is unmet. Sort each gap outside the slice's AC by the scope read in Step 1.
 
-At core tier, a gap that matches a plan-deferred mode from Step 1 is reported under `## Deferred per plan` and excluded from Issues, blockers, and the quality rating. The floor on written code is untouched: a defect in code that exists is a finding even when it touches a deferred mode; only the absence of hardening the plan explicitly deferred moves sections. An unmet acceptance criterion is always a blocker; this routing applies only to gaps outside the slice's AC.
+**Floor test.** The floor is four rules: data loss, security, money, and silent or unsafe failure. A gap breaches the floor when it is catastrophic (data lost, a security boundary crossed, money moved) or a silent or unsafe failure. A silent failure is an action that finishes with no error while the data it stores, sends, or reports as fact is wrong, such as an import that reports rows added while storing them with blank emails. An order or layout a user didn't expect breaches no floor rule. A loud failure, such as an error on empty input, breaches no floor rule. A breach counts when this diff's code reaches it, even through a pre-existing function.
+
+Findings go under Issues. They are an unmet criterion (also a blocker), a quality or correctness defect in written code, and a floor breach with a breached rule no `Opt-out:` bullet names (also a blocker). An exclusion bullet never waives a floor rule. A floor breach whose every breached rule an `Opt-out:` bullet names goes under `## Potholes`, under `Everything else: out` and `in` alike.
+
+A completeness gap is an input, case, or failure mode outside the criteria that the code leaves unhandled and that breaches no floor rule, such as an error on an empty file, including when the error is raised in written code. A completeness gap a card exclusion covers goes unreported. Otherwise it is an Issue under `Everything else: in` and a `## Potholes` line under `Everything else: out`.
+
+A pothole's priority follows three anchors:
+- **high:** the demo audience hits it walking the story's own path.
+- **medium:** common use outside that path.
+- **low:** needs unusual input.
+
+When the repo's `CLAUDE.md` states a pothole priority rule, it replaces these anchors. A pothole appears only in `## Potholes`, and never in Issues, blockers, Refactoring Suggestions, Test Coverage Analysis, or the quality rating.
 
 ### Step 6: Provide Verification Report
 
@@ -216,15 +227,15 @@ At core tier, a gap that matches a plan-deferred mode from Step 1 is reported un
 ## ⚠️ Issues
 - Issues found, with priority: high/medium/low
 
-## Deferred per plan
-(core tier only; include this section only when the plan defers findings)
-- [failure mode] — deferred to the hardening story per the plan's Review Focus
+## Potholes
+(omit when empty)
+- <what a user would see> (priority: high|medium|low)
 
 ## Refactoring Suggestions
 1. [Specific actionable improvement] (priority: high/medium/low)
 
 ## Test Coverage Analysis
-- What's tested well, what's missing, edge cases to add
+- What's tested well, what's missing, edge cases to add (a completeness gap only when Step 5 makes it an Issue)
 
 ## Kill-Matrix
 - [tooling used / manual check]
