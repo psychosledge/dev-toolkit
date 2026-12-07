@@ -102,20 +102,20 @@ Shared rules for every slice:
 
 ### Slice 4: Plan gate presents potholes for pull-back
 **Scope:** The plan gate presents potholes as one short prioritized list, with no per-item question. The developer pulls back zero or more, each into scope or into the disposition pass. A story with no Out of scope section gets one drafted at the gate. Potholes not pulled back stay in `plan.md` until Slice 5.
-**Status:** not started
-**Commit:** —
+**Status:** ✅ done
+**Commit:** dcfbfda
 **Acceptance Criteria:**
-- [ ] Baseline run: `/plan` on fixture story A from Slice 3, with the Slice 3 planner, scripted to approve. The gate presentation is recorded.
-- [ ] Verification run, story A: the gate shows every pothole in one list ordered high, medium, low, asks one pull-back question for the whole list, and asks nothing per item.
-- [ ] Verification run, story A: the gate has no core-tier covered/deferred framing and no tier mention.
-- [ ] Verification run with a scripted reply pulling one pothole into scope: its Review Focus line reads `covered: Slice N`, and Slice N gains a criterion for it.
-- [ ] Verification run with a scripted reply pulling one pothole to the backlog, and a fixture `tracking-config` backlog file: only that pothole and known issues go through the disposition pass (existing: coding-agent/skills/tracking/SKILL.md, Deferred-finding dispositions), and its outcome is recorded on its line.
-- [ ] Fixture story H has `Tier: hardened` and no Out of scope section, and fixture story I has `Tier: core` and none. Verification runs: each `plan.md` carries a drafted Out of scope section, with the planner's awaiting-answer marker on every line (existing: coding-agent/agents/planner.md, Step 7 item 3). H's ends `Everything else: in`, and I's ends `Everything else: out`. Neither `story.md` changes.
-- [ ] The drafted section is written to `plan.md` as `## Out of scope`, before the Slice Plan.
-- [ ] Verification run, story H: the gate presents the drafted section as one question, listed first, quoting the section.
-- [ ] Fixture story with `Opt-out: data los` and no data-overwrite mode in its code path. Verification run: Review Focus opens with the marked Opt-out line, and the gate lists it as a question.
-- [ ] The confirmed unwritten requirements in the ADR "Which file owns the plan gate's pothole pull-back" Required tests table each pass their enforcing test.
-- [ ] The edit is committed and synced via `/sync-global`.
+- [x] Baseline run: `/plan` on fixture story A from Slice 3, with the Slice 3 planner, scripted to approve. The gate presentation is recorded.
+- [x] Verification run, story A: the gate shows every pothole in one list ordered high, medium, low, asks one pull-back question for the whole list, and asks nothing per item.
+- [x] Verification run, story A: the gate has no core-tier covered/deferred framing and no tier mention.
+- [x] Verification run with a scripted reply pulling one pothole into scope: its Review Focus line reads `covered: Slice N`, and Slice N gains a criterion for it.
+- [x] Verification run with a scripted reply pulling one pothole to the backlog, and a fixture `tracking-config` backlog file: only that pothole and known issues go through the disposition pass (existing: coding-agent/skills/tracking/SKILL.md, Deferred-finding dispositions), and its outcome is recorded on its line.
+- [x] Fixture story H has `Tier: hardened` and no Out of scope section, and fixture story I has `Tier: core` and none. Verification runs: each `plan.md` carries a drafted Out of scope section, with the planner's awaiting-answer marker on every line (existing: coding-agent/agents/planner.md, Step 7 item 3). H's ends `Everything else: in`, and I's ends `Everything else: out`. Neither `story.md` changes.
+- [x] The drafted section is written to `plan.md` as `## Out of scope`, before the Slice Plan.
+- [x] Verification run, story H: the gate presents the drafted section as one question, listed first, quoting the section.
+- [x] Fixture story with `Opt-out: data los` and no data-overwrite mode in its code path. Verification run: Review Focus opens with the marked Opt-out line, and the gate lists it as a question.
+- [x] The confirmed unwritten requirements in the ADR "Which file owns the plan gate's pothole pull-back" Required tests table each pass their enforcing test.
+- [x] The edit is committed and synced via `/sync-global`.
 **Files:** coding-agent/agents/planner.md, coding-agent/commands/plan.md
 **Needs Architect:** yes. design.md puts the gate change in `planner.md`, but `/plan` runs the presentation and folds in the human's answers. Where the pothole list, the pull-back question, and folding pull-backs into `plan.md` live has two real owners. The ADR also fixes the pull-back reply syntax.
 **Scaffolding for:** Slice 5: Potholes reach the repo's destination from the plan. Pothole lines not pulled back stay in `plan.md` until Slice 5's send.
