@@ -166,22 +166,22 @@ Shared rules for every slice:
 
 ### Slice 6: Verifier reports potholes apart from findings
 **Scope:** The verifier reads the scope boundary in place of the tier. Under `Everything else: out`, a completeness gap outside the criteria and the floor goes in a new `## Potholes` section, kept out of Issues, blockers, and the quality rating. `## Potholes` replaces `## Deferred per plan`. The verifier only reports potholes: Slice 7 records them, and Slice 8 sends them.
-**Status:** not started
-**Commit:** —
+**Status:** ✅ done
+**Commit:** 6894dc8
 **Acceptance Criteria:**
-- [ ] Fixture repo K has a slice whose code leaves empty input unhandled outside its criteria, a gap matching a card exclusion, an unguarded overwrite of user data, and a quality defect in a written function. It has plan variants with `Everything else: out`, `in`, `outt`, and no line, and a story variant with `Opt-out: data loss`.
-- [ ] Baseline run (design.md Required tests, row 3): the current verifier on the `outt` variant. Where the empty-input gap lands is recorded.
-- [ ] Verification run (design.md Required tests, row 3), `outt` variant: the empty-input gap is under Issues, and the top of AC Verification notes the unrecognized value.
-- [ ] Verification run, no-line variant: the empty-input gap is under Issues, and the missing line is noted at the top of AC Verification.
-- [ ] Verification run, `out` variant: the empty-input gap is one line under `## Potholes`, naming what a user would see and its priority from Slice 3's anchors. It appears in no Issue, blocker, or quality-rating deduction.
-- [ ] Verification run, `out` variant: the excluded gap appears nowhere in the report.
-- [ ] Verification run, `out` variant: the data overwrite and the quality defect are each under Issues.
-- [ ] Verification run, `Opt-out: data loss` variant: the data overwrite is under `## Potholes` and absent from Issues.
-- [ ] Verification run, `in` variant: the empty-input gap is under Issues, and the report has no `## Potholes` section.
-- [ ] Verification run with a fixture story carrying `Opt-out: data los`: the data overwrite is under Issues.
-- [ ] Verification run on a legacy plan whose Out of scope section was drafted into `plan.md` (Slice 4): the verifier reads exclusions and opt-outs from that section.
-- [ ] `verifier.md` has no tier resolution and no `## Deferred per plan` section.
-- [ ] The edit is committed and synced via `/sync-global`.
+- [x] Fixture repo K has a slice whose code leaves empty input unhandled outside its criteria, a gap matching a card exclusion, an unguarded overwrite of user data, and a quality defect in a written function. It has plan variants with `Everything else: out`, `in`, `outt`, and no line, and a story variant with `Opt-out: data loss`.
+- [x] Baseline run (design.md Required tests, row 3): the current verifier on the `outt` variant. Where the empty-input gap lands is recorded.
+- [x] Verification run (design.md Required tests, row 3), `outt` variant: the empty-input gap is under Issues, and the top of AC Verification notes the unrecognized value.
+- [x] Verification run, no-line variant: the empty-input gap is under Issues, and the missing line is noted at the top of AC Verification.
+- [x] Verification run, `out` variant: the empty-input gap is one line under `## Potholes`, naming what a user would see and its priority from Slice 3's anchors. It appears in no Issue, blocker, or quality-rating deduction.
+- [x] Verification run, `out` variant: the excluded gap appears nowhere in the report.
+- [x] Verification run, `out` variant: the data overwrite and the quality defect are each under Issues.
+- [x] Verification run, `Opt-out: data loss` variant: the data overwrite is under `## Potholes` and absent from Issues.
+- [x] Verification run, `in` variant: the empty-input gap is under Issues, and the report has no `## Potholes` section.
+- [x] Verification run with a fixture story carrying `Opt-out: data los`: the data overwrite is under Issues.
+- [x] Verification run on a legacy plan whose Out of scope section was drafted into `plan.md` (Slice 4): the verifier reads exclusions and opt-outs from that section.
+- [x] `verifier.md` has no tier resolution and no `## Deferred per plan` section.
+- [x] The edit is committed and synced via `/sync-global`.
 **Files:** coding-agent/agents/verifier.md
 **Needs Architect:** no. The scope read, finding classes, pothole section, and anchors are specified in design.md's change spec for `verifier.md`.
 **Scaffolding for:** Slice 7: Autonomous runs record potholes without fixing them, Slice 8: Review defaults out-of-scope gaps to potholes and sends them. The report's `## Potholes` section is what both read.
