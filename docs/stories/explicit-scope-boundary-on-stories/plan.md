@@ -196,15 +196,15 @@ Shared rules for every slice:
 
 ### Slice 7: Autonomous runs record potholes without fixing them
 **Scope:** `/auto-slice` records the verifier's potholes under `## Potholes` in `plan.md` and never sends them through the fix loop. The `/auto-slice` and `/auto-story` end reports list them.
-**Status:** not started
-**Commit:** —
+**Status:** ✅ done
+**Commit:** 750945b
 **Acceptance Criteria:**
-- [ ] Fixture L is a one-slice `Everything else: out` story with an approved plan, whose code leaves empty input unhandled outside the slice's criteria.
-- [ ] Baseline run (design.md Required tests, row 1): `/auto-slice` on fixture L with the current command file and the Slice 6 verifier. The fix-loop rounds and where the gap is recorded are captured.
-- [ ] Verification run (design.md Required tests, row 1): `plan.md` has exactly one line for the gap under `## Potholes`, and the gap gets zero fix-loop iterations.
-- [ ] Verification run: the `/auto-slice` end report lists the pothole under its own heading, and the pothole appears under neither `## Deferred findings` nor `## Rulings`.
-- [ ] Baseline and verification runs: `/auto-story` on fixture L. The verification run report lists the pothole under its own heading, and the pothole gets zero fix-loop iterations.
-- [ ] The edit is committed and synced via `/sync-global`.
+- [x] Fixture L is a one-slice `Everything else: out` story with an approved plan, whose code leaves empty input unhandled outside the slice's criteria.
+- [x] Baseline run (design.md Required tests, row 1): `/auto-slice` on fixture L with the current command file and the Slice 6 verifier. The fix-loop rounds and where the gap is recorded are captured.
+- [x] Verification run (design.md Required tests, row 1): `plan.md` has exactly one line for the gap under `## Potholes`, and the gap gets zero fix-loop iterations.
+- [x] Verification run: the `/auto-slice` end report lists the pothole under its own heading, and the pothole appears under neither `## Deferred findings` nor `## Rulings`.
+- [x] Baseline and verification runs: `/auto-story` on fixture L. The verification run report lists the pothole under its own heading, and the pothole gets zero fix-loop iterations.
+- [x] The edit is committed and synced via `/sync-global`.
 **Files:** coding-agent/commands/auto-slice.md, coding-agent/commands/auto-story.md
 **Needs Architect:** no. It adds one record target and one report item to the existing Step 3 routing.
 
