@@ -23,7 +23,7 @@ $ARGUMENTS
 
 **Per slice**
 
-Run `/auto-slice` Steps 1 through 4: architect check with its human gate, implementation, capped verify loop, commit, plan update. Skip the per-slice end report; rulings, deferred findings, and post-commit summaries accumulate for the run report. Each slice runs its post-commit command when it finishes, so later slices run against the earlier slices' synced files. After each slice finishes, continue to the next slice without pausing.
+Run `/auto-slice` Steps 1 through 4: architect check with its human gate, implementation, capped verify loop, commit, plan update. Skip the per-slice end report; rulings, deferred findings, potholes, and post-commit summaries accumulate for the run report. Each slice runs its post-commit command when it finishes, so later slices run against the earlier slices' synced files. After each slice finishes, continue to the next slice without pausing.
 
 When the final slice's AC or the repo's `CLAUDE.md` deletes the story directory in the slice's landing commit, hold the deletion. Leave the directory in that commit, leave that AC unticked, and tell each verifier (the slice's and `/code-review`'s) that the AC is held, so it counts as pending and raises no blocker. The deletion lands at End of run step 4, after the whole-branch review and the walkthrough.
 
@@ -33,7 +33,7 @@ Re-derive position from the record, never from conversation memory: a slice whos
 
 **End of run**
 
-1. Present the run report: slices completed with commit hashes; per-slice verification evidence (quality score, AC met, test command with its final output line); **Rulings**, exhaustive, in order; **Deferred findings**; the post-commit summaries from every slice and resume; any slice left incomplete by a stop, with its state.
+1. Present the run report: slices completed with commit hashes; per-slice verification evidence (quality score, AC met, test command with its final output line); **Rulings**, exhaustive, in order; **Deferred findings**; **Potholes**, under their own heading; the post-commit summaries from every slice and resume; any slice left incomplete by a stop, with its state.
 2. Invoke `/code-review` over the whole branch (Owner Mode, diff base per the `branching-model` skill). The human walk-through returns here: every group, finding, and fix decision follows that command unchanged. The slices are already committed, so fixes from this review land as new commits.
 3. After the review, present the walkthrough checklist and get the human's confirmation, as `/slice` Step 5 item 1 does.
 4. When the story directory's deletion was held, close the story: commit `plan.md` if it has uncommitted changes, then make a separate commit that deletes the directory and makes any index change the AC or the repo's `CLAUDE.md` names. That commit is the held AC's evidence; name its hash to the human.

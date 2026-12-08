@@ -51,11 +51,12 @@ Same as `/slice` Step 2: invoke the **coder** (or a **general-purpose** subagent
 
 When this slice's AC or the repo's `CLAUDE.md` deletes the story directory in the slice's landing commit, hold the deletion. Leave the directory in that commit, leave that AC unticked, and tell the verifier that the AC is held, so it counts as pending and raises no blocker. Step 5 lands the deletion, or End of run step 4 under `/auto-story`.
 
-Invoke the **verifier** (Owner Mode). Act on its report without pausing:
+Invoke the **verifier** (Owner Mode). Act on its report without pausing. Its `## Potholes` lines take the Potholes bullet at every priority.
 
 - **Blockers** (unmet AC, failing suite): send each back through the coder with scoped instructions, then re-invoke the verifier focused on the changed files. This loop runs at most 3 rounds. Blockers still open at the cap are a named stop.
-- **High-priority findings** on files this slice's diff touches: fix in the same loop, within the same cap.
-- **Medium and low findings, and refactoring suggestions**: record each under `## Deferred findings` in `plan.md` (the section `/code-review` Step 3b uses), with file, one-line issue, and a ruling for why it waits.
+- **High-priority Issues** on files this slice's diff touches: fix in the same loop, within the same cap.
+- **Medium and low Issues, and refactoring suggestions**: record each under `## Deferred findings` in `plan.md` (the section `/code-review` Step 3b uses), with file, one-line issue, and a ruling for why it waits.
+- **Potholes**: append each of the verifier's `## Potholes` lines under a `## Potholes` heading in `plan.md`, placed after `## Review Focus` (create the heading on first use). Each line is `- `, then the verifier line's text before its `(priority: ...)` copied verbatim with any trailing period and whitespace removed, then `: pothole (<priority>)` with the verifier's priority. A line describing the same failure a user would see as a line already under that heading is not added again. Potholes never enter the fix loop, get no ruling, and go nowhere else in `plan.md`. The run sends none of them and writes nothing to the `workloop-config` `Potholes:` destination. The whole-branch `/code-review` sends them.
 - **Kill-Matrix removal candidates**: record each from the coder's `### Kill Check` and the verifier's `## Kill-Matrix` under `## Deferred findings` with its entry line. A test both flag is recorded once. They never enter the fix loop, and the test stays in the code.
 - **Uncaught mutants**: record each `uncaught:` line from the coder's `### Kill Check` under `## Deferred findings` with the mutation it names. They never enter the fix loop either.
 - **Comment audit**: apply `Remove` verdicts directly; `Keep` verdicts stand.
@@ -68,7 +69,7 @@ When the verifier reports no blockers, commit with a clear message. A commit is 
 
 **Step 5 — End report**
 
-When Step 3 held the story directory's deletion, close the story first: commit `plan.md` if it has uncommitted changes, then make a separate commit that deletes the directory and makes any index change the AC or the repo's `CLAUDE.md` names. Item 1 adds that commit's hash, and item 6 takes the walkthrough checklist from `plan.md` as last committed.
+When Step 3 held the story directory's deletion, close the story first: commit `plan.md` if it has uncommitted changes, then make a separate commit that deletes the directory and makes any index change the AC or the repo's `CLAUDE.md` names. Item 1 adds that commit's hash, and item 7 takes the walkthrough checklist from `plan.md` as last committed.
 
 Present, in order:
 
@@ -76,7 +77,8 @@ Present, in order:
 2. Verification evidence: verifier quality score, AC met N/M, and the test command with its final output line.
 3. **Rulings**, exhaustive, in the order made.
 4. **Deferred findings** recorded this run.
-5. The post-commit command's autonomous-run summary, when Step 4 ran one.
-6. What's next: the next slice by name, or, when this was the plan's final slice, the walkthrough checklist. Walkthrough confirmation and release/PR prep stay with the human, following `/slice` Step 5.
+5. **Potholes** recorded this run, under their own heading, as written to `plan.md`.
+6. The post-commit command's autonomous-run summary, when Step 4 ran one.
+7. What's next: the next slice by name, or, when this was the plan's final slice, the walkthrough checklist. Walkthrough confirmation and release/PR prep stay with the human, following `/slice` Step 5.
 
 The per-group walk-through `/code-review` provides in gated mode is deferred here. Offer it: "Want the full walk-through? Run `/code-review` against this branch."
