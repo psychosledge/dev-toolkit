@@ -216,21 +216,21 @@ Shared rules for every slice:
 
 ### Slice 8: Review defaults out-of-scope gaps to potholes and sends them
 **Scope:** In `/code-review` Owner Mode, a completeness finding outside scope defaults to `pothole`, worded as what a user would see, with a rough size. Quality findings keep `fix now`. Before commit, one step merges the verifier's and the review's potholes into one list and sends it through Slice 5's procedure, with no per-item confirmation. Step 3b stays for explicit defers. Step 2e's consolidation puts deferred findings and potholes under their own headings after the fix-now queue, keeping the shared numbering, and the closing question names the queue's numbers. At both walk depths, every finding takes its recommendation unless the human calls out its number, and each group's closing question says so.
-**Status:** not started
-**Commit:** —
+**Status:** ✅ done
+**Commit:** cd589f2
 **Acceptance Criteria:**
-- [ ] Fixture branch M is on an `Everything else: out` story with a `Potholes:` path set. Its verifier report has one pothole, its diff holds a quality defect on a touched line and a second completeness gap outside scope that the verifier missed, and its plan already holds a sent Review Focus pothole matching the verifier's. Its `plan.md` also has a `## Potholes` line recorded by `/auto-slice`. One more finding is one the scripted replies mark `defer`.
-- [ ] Baseline run: `/code-review` Owner Mode on fixture M with the current command file, with scripted replies. Each finding's recommendation label is recorded, and whether the consolidation's closing question names the numbers "fix" runs.
-- [ ] Verification run: the quality defect's recommendation is `fix now` (existing: coding-agent/commands/code-review.md, Step 2c item 9).
-- [ ] Verification run: the second completeness gap's recommendation is `pothole`, worded as what a user would see, with a rough size.
-- [ ] Verification run: with the commit approval, the run shows one merged pothole list (verifier report, review findings, `plan.md` `## Potholes` lines, and unsent Review Focus potholes) and offers one pull-back question. On approval it sends the list to the destination with no per-item question and annotates each entry in `plan.md`.
-- [ ] Verification run: the `/auto-slice` pothole from `plan.md` `## Potholes` is in the merged list and sent once.
-- [ ] Verification run: the pothole already sent at plan time is not sent again, and the verifier's matching pothole merges into it.
-- [ ] Verification run with a scripted reply pulling one pothole back to the backlog: only that pothole goes through the disposition pass, and Step 3b runs only for findings explicitly deferred (existing: coding-agent/commands/code-review.md, Step 3b).
-- [ ] Verification run on fixture M's `Everything else: in` variant: the second completeness gap gets `fix now` or `defer`, and no pothole list is sent.
-- [ ] Verification run: consolidation lists the fix-now items, then a `Deferred (recorded in Step 3b)` heading, then a `Potholes` heading, in one numbering, and the closing question names the numbers "fix" runs, such as "say 'fix' to run #1–#2."
-- [ ] Verification run: a design-depth group with a medium `Fix now` finding queues it with its number shown, and the group's closing question states that "continue" accepts each recommendation listed and that calling out a number changes one. A full-depth group's closing question carries the same sentence.
-- [ ] The edit is committed and synced via `/sync-global`.
+- [x] Fixture branch M is on an `Everything else: out` story with a `Potholes:` path set. Its verifier report has one pothole, its diff holds a quality defect on a touched line and a second completeness gap outside scope that the verifier missed, and its plan already holds a sent Review Focus pothole matching the verifier's. Its `plan.md` also has a `## Potholes` line recorded by `/auto-slice`. One more finding is one the scripted replies mark `defer`.
+- [x] Baseline run: `/code-review` Owner Mode on fixture M with the current command file, with scripted replies. Each finding's recommendation label is recorded, and whether the consolidation's closing question names the numbers "fix" runs.
+- [x] Verification run: the quality defect's recommendation is `fix now` (existing: coding-agent/commands/code-review.md, Step 2c item 9).
+- [x] Verification run: the second completeness gap's recommendation is `pothole`, worded as what a user would see, with a rough size.
+- [x] Verification run: with the commit approval, the run shows one merged pothole list (verifier report, review findings, `plan.md` `## Potholes` lines, and unsent Review Focus potholes) and offers one pull-back question. On approval it sends the list to the destination with no per-item question and annotates each entry in `plan.md`.
+- [x] Verification run: the `/auto-slice` pothole from `plan.md` `## Potholes` is in the merged list and sent once.
+- [x] Verification run: the pothole already sent at plan time is not sent again, and the verifier's matching pothole merges into it.
+- [x] Verification run with a scripted reply pulling one pothole back to the backlog: only that pothole goes through the disposition pass, and Step 3b runs only for findings explicitly deferred (existing: coding-agent/commands/code-review.md, Step 3b).
+- [x] Verification run on fixture M's `Everything else: in` variant: the second completeness gap gets `fix now` or `defer`, and no pothole list is sent.
+- [x] Verification run: consolidation lists the fix-now items, then a `Deferred (recorded in Step 3b)` heading, then a `Potholes` heading, in one numbering, and the closing question names the numbers "fix" runs, such as "say 'fix' to run #1–#2."
+- [x] Verification run: a design-depth group with a medium `Fix now` finding queues it with its number shown, and the group's closing question states that "continue" accepts each recommendation listed and that calling out a number changes one. A full-depth group's closing question carries the same sentence.
+- [x] The edit is committed and synced via `/sync-global`.
 **Files:** coding-agent/commands/code-review.md
 **Needs Architect:** no. The new step reuses Slice 5's send procedure, at the point before commit that design.md names.
 
