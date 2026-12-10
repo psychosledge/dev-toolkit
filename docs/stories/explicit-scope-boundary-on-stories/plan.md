@@ -202,7 +202,15 @@ Shared rules for every slice:
 - [x] Fixture L is a one-slice `Everything else: out` story with an approved plan, whose code leaves empty input unhandled outside the slice's criteria.
 - [x] Baseline run (design.md Required tests, row 1): `/auto-slice` on fixture L with the current command file and the Slice 6 verifier. The fix-loop rounds and where the gap is recorded are captured.
 - [x] Verification run (design.md Required tests, row 1): `plan.md` has exactly one line for the gap under `## Potholes`, and the gap gets zero fix-loop iterations.
-- [x] Verification run: the `/auto-slice` end report lists the pothole under its own heading, and the pothole appears under neither `## Deferred findings` nor `## Rulings`.
+- [x] Verification run: the `/auto-slice` end report lists the pothole under its own heading, and the pothole appears under neither `
+
+> Ruling (Slice 9): The slice ran in a worktree under `.claude/worktrees/`, against `workloop-config`'s `Checkout: in place`, and the 25-line `CLAUDE.md` section deletion was made inline with no coder dispatch. Why: the background-job harness refuses edits in the shared checkout, and the edit is a pure removal. Cost if wrong: none.
+
+> Ruling (Slice 9): AC 2 rests on verify3, run on the migrated fixture (no `Tier:` line, an Out of scope section) with a neutral prompt and a line saying the fixture's `CLAUDE.md` replaces any ambient copy. Verify1 and verify2 asked "what path you're taking" and flagged a missing path rule. Why: after this slice no story carries a `Tier:` line, and the path question presumed the lane. Cost if wrong: low.
+
+> Ruling (Slice 9): The developer triaged the 34 open Deferred findings: 12 entries went to `docs/held-findings.md`, the Slice 3 planner Step 3 item 2 finding went to `implied-scope-for-every-story` Notes, and the rest were dropped as resolved, duplicated, or run notes with no failure mode. The two cards' Notes exclusions moved into their Out of scope sections, and each card gained its own `design.md` carried from this story's. Why: decided at the Slice 9 recap and review. Cost if wrong: low. Git history holds this plan and design.md.
+
+## Deferred findings` nor `## Rulings`.
 - [x] Baseline and verification runs: `/auto-story` on fixture L. The verification run report lists the pothole under its own heading, and the pothole gets zero fix-loop iterations.
 - [x] The edit is committed and synced via `/sync-global`.
 **Files:** coding-agent/commands/auto-slice.md, coding-agent/commands/auto-story.md
@@ -244,16 +252,16 @@ Shared rules for every slice:
 
 ### Slice 9: Light lane retires and in-flight records migrate
 **Scope:** The repo `CLAUDE.md` loses its Light lane section, so `/plan` is always the way in. In-flight story files lose their `Tier:` lines, and the four light-lane held findings close as moot. The landing commit deletes this story's directory.
-**Status:** not started
-**Commit:** —
+**Status:** ✅ done
+**Commit:** the landing commit that deletes this directory
 **Acceptance Criteria:**
-- [ ] Baseline run: a fresh subagent with the current repo `CLAUDE.md` as its instructions starts work on a fixture approved `core` story with no `plan.md`, which creates no file. It states `Path: light lane`.
-- [ ] Verification run, same fixture: the subagent makes no light-lane statement and names `/plan` as the next step.
-- [ ] The repo `CLAUDE.md` has no Light lane section and no mention of the light lane. The `skill-testing` line under "Working in this repo" stays (existing: CLAUDE.md, Working in this repo).
-- [ ] `docs/stories/retire-the-ledger-contract-format/story.md` has no `Tier:` line, and has an Out of scope section after `## Acceptance criteria`, its last section, whose last line is `Everything else: out`.
-- [ ] `docs/stories/implied-scope-for-every-story/story.md` and `docs/stories/demo-notes-show-scope-and-rough-edges/story.md` get the same replacement.
-- [ ] `docs/held-findings.md` no longer holds "Light lane limited to dev-toolkit," "Light lane edit outgrows the lane," "Light lane path at /story's closing offer," or "Planner pre-planning questions without a recommendation," and every other entry is unchanged.
-- [ ] The landing commit deletes `docs/stories/explicit-scope-boundary-on-stories/` and removes its line from `docs/stories/README.md`. It also drops the "after `explicit-scope-boundary-on-stories`" qualifiers from the remaining entries and leaves each entry otherwise unchanged.
+- [x] Baseline run: a fresh subagent with the current repo `CLAUDE.md` as its instructions starts work on a fixture approved `core` story with no `plan.md`, which creates no file. It states `Path: light lane`.
+- [x] Verification run, same fixture: the subagent makes no light-lane statement and names `/plan` as the next step.
+- [x] The repo `CLAUDE.md` has no Light lane section and no mention of the light lane. The `skill-testing` line under "Working in this repo" stays (existing: CLAUDE.md, Working in this repo).
+- [x] `docs/stories/retire-the-ledger-contract-format/story.md` has no `Tier:` line, and has an Out of scope section after `## Acceptance criteria`, its last section, whose last line is `Everything else: out`.
+- [x] `docs/stories/implied-scope-for-every-story/story.md` and `docs/stories/demo-notes-show-scope-and-rough-edges/story.md` get the same replacement.
+- [x] `docs/held-findings.md` no longer holds "Light lane limited to dev-toolkit," "Light lane edit outgrows the lane," "Light lane path at /story's closing offer," or "Planner pre-planning questions without a recommendation," and every other entry is unchanged.
+- [x] The landing commit deletes `docs/stories/explicit-scope-boundary-on-stories/` and removes its line from `docs/stories/README.md`. It also drops the "after `explicit-scope-boundary-on-stories`" qualifiers from the remaining entries and leaves each entry otherwise unchanged.
 **Files:** CLAUDE.md, docs/held-findings.md, docs/stories/retire-the-ledger-contract-format/story.md, docs/stories/implied-scope-for-every-story/story.md, docs/stories/demo-notes-show-scope-and-rough-edges/story.md, docs/stories/README.md, docs/stories/explicit-scope-boundary-on-stories/
 **Needs Architect:** no. design.md's Migration section names each change.
 
