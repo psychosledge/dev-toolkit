@@ -19,6 +19,7 @@ The workloop ends every story with a hands-on walkthrough of the finished featur
 - Incident (baseline scenario): explicit-scope-boundary-on-stories Slice 9, `/slice` Step 5 presented a 15-item hands-on walkthrough that can't be completed in dev-toolkit.
 - Touch points: the repo-root `CLAUDE.md` (the current `## Failure-mode sweep findings` section moves under the new section), the planner's Step 5 (Produce the Walkthrough Checklist), `/slice` Step 5 item 1, `/auto-story` End of run step 3, `/auto-slice` end report item 7.
 - Open question for /plan: can the override live only in the repo-root `CLAUDE.md`, the same way the sweep priority rule already replaces the planner's anchors? Or do the shared planner and `/slice` need a general hook that defers to a repo's walkthrough override?
+- The walkthrough override applies to whichever repo declares it in its own `CLAUDE.md`, never by matching the repo name. A `skill-testing` fixture repo gets the two-list sign-off when its `CLAUDE.md` carries the override section, and the standard hands-on checklist when it doesn't.
 - Editing the repo-root `CLAUDE.md` changes agent behavior, so the `skill-testing` protocol applies.
 
 ## Acceptance criteria
