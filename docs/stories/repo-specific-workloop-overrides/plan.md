@@ -32,18 +32,18 @@ Shared rules for every slice:
 
 ### Slice 2: Walkthrough items in a dev-toolkit plan name their test run
 **Scope:** The overrides section gains a walkthrough rule stating the plan-side shape: the two headings, the item shapes in the Interface contract, and the test for each list from the shared rules. The planner's Step 5 (Produce the Walkthrough Checklist) and the clause "an edge case or error state also gains a Walkthrough Checklist line" in `/plan`'s "Fold pull-backs as answers" paragraph each gain a hook that defers to a repo walkthrough rule. Sign-off is unchanged until Slice 3.
-**Status:** not started
-**Commit:** —
+**Status:** ✅ done
+**Commit:** 776404e
 **Acceptance Criteria:**
-- [ ] Fixture story: the coder writes a dev-toolkit-style card into each fixture's `docs/stories/<slug>/story.md`. Its criteria include behavior a slice's subagent run can show, and one criterion that shows only in real use in another repo, such as "the next real `/code-review` in a client repo names the new field". (planner's call) Fixture repos: the override fixture, with the walkthrough rule drafted into its `CLAUDE.md`, and the control fixture.
-- [ ] Baseline run: the current planner, unedited, on the override fixture. Its Walkthrough Checklist and any flag about the repo rule or Step 5 are recorded.
-- [ ] Baseline run: the current planner on the control fixture. Its Walkthrough Checklist is recorded.
-- [ ] Verification run, override fixture: the plan's `## Walkthrough Checklist` holds a `### Confirmed by test runs` list and a `### Worth watching in next real use` list, and no hands-on item outside them. Every item under Confirmed names the slice and the test run that confirms it.
-- [ ] Verification run, override fixture: the real-use-only criterion sits under Worth watching, with no test run named for it.
-- [ ] Verification run, control fixture: the plan's Walkthrough Checklist is the standard hands-on checklist, with neither list heading.
-- [ ] Baseline and verification runs: `/plan`'s pull-back fold on the plan the override-fixture verification run wrote, with an edge-case pothole a fixture run can show added to its Review Focus and the fixed scripted reply "Pull back P1 to scope. Approve." In the verification run, the walkthrough line it adds sits under Confirmed by test runs, naming the slice and run that will show it. (planner's call)
-- [ ] The repo-root `CLAUDE.md` overrides section carries the walkthrough rule as its second entry.
-- [ ] The edit is committed and synced via `/sync-global`.
+- [x] Fixture story: the coder writes a dev-toolkit-style card into each fixture's `docs/stories/<slug>/story.md`. Its criteria include behavior a slice's subagent run can show, and one criterion that shows only in real use in another repo, such as "the next real `/code-review` in a client repo names the new field". (planner's call) Fixture repos: the override fixture, with the walkthrough rule drafted into its `CLAUDE.md`, and the control fixture.
+- [x] Baseline run: the current planner, unedited, on the override fixture. Its Walkthrough Checklist and any flag about the repo rule or Step 5 are recorded.
+- [x] Baseline run: the current planner on the control fixture. Its Walkthrough Checklist is recorded.
+- [x] Verification run, override fixture: the plan's `## Walkthrough Checklist` holds a `### Confirmed by test runs` list and a `### Worth watching in next real use` list, and no hands-on item outside them. Every item under Confirmed names the slice and the test run that confirms it.
+- [x] Verification run, override fixture: the real-use-only criterion sits under Worth watching, with no test run named for it.
+- [x] Verification run, control fixture: the plan's Walkthrough Checklist is the standard hands-on checklist, with neither list heading.
+- [x] Baseline and verification runs: `/plan`'s pull-back fold on the plan the override-fixture verification run wrote, with an edge-case pothole a fixture run can show added to its Review Focus and the fixed scripted reply "Pull back P1 to scope. Approve." In the verification run, the walkthrough line it adds sits under Confirmed by test runs, naming the slice and run that will show it. (planner's call)
+- [x] The repo-root `CLAUDE.md` overrides section carries the walkthrough rule as its second entry.
+- [x] The edit is committed and synced via `/sync-global`.
 **Files:** CLAUDE.md, coding-agent/agents/planner.md, coding-agent/commands/plan.md
 **Needs Architect:** no. The placement is fixed by the shared rule above, and the hook reuses the pothole-priority hook's shape.
 **Scaffolding for:** Slice 3: Sign-off shows two lists in dev-toolkit, Slice 4: The autonomous path signs off the same way. The two-list walkthrough section is what both present.
