@@ -1,5 +1,4 @@
 # Workspace rules every story follows
-Tier: core
 
 ## Summary
 
@@ -19,11 +18,12 @@ Some expectations hold for every story in a codebase, such as "errors are logged
 
 ## Notes
 
+- Design: `design.md` in this directory.
 - Depends on `explicit-scope-boundary-on-stories` (opt-out lines, the gate).
 - New workloop-config field `Implied scope:`, following the global "Project Config Memory" pattern.
-- Extends the guardrail mapping at `coding-agent/agents/planner.md:65` to the story's own repo.
+- Extends the guardrail mapping in `coding-agent/agents/planner.md` Step 3, "When the story points at another repo's conventions," to the story's own repo.
 - Pre-filling candidates from repo conventions is opt-in.
-- Out of scope: syncing rules into a repo's `CLAUDE.md`.
+- `coding-agent/agents/planner.md` Step 3 item 2 says "only when the floor (Step 6.3) or `Everything else: in` puts them in scope." and omits card criteria, which disposition (e) includes. When the implied-rule clause in `design.md`, Change spec, planner.md, adds "an implied rule" there, it names card criteria too.
 
 ## Acceptance criteria
 
@@ -31,3 +31,8 @@ Some expectations hold for every story in a codebase, such as "errors are logged
 - The story gate shows which workspace rules apply.
 - A story whose work falls under a rule has that rule as a criterion, and review flags work that breaks it.
 - A card that opts out of a rule by name isn't held to it.
+
+## Out of scope
+
+- Syncing rules into a repo's `CLAUDE.md`
+Everything else: out

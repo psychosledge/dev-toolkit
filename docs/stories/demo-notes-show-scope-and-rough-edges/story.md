@@ -1,5 +1,4 @@
 # Demo notes show what was left out
-Tier: core
 
 ## Summary
 
@@ -17,13 +16,18 @@ Stakeholder feedback decides what gets addressed next. Stakeholders can only rea
 
 ## Notes
 
+- Design: `design.md` in this directory.
 - Depends on `explicit-scope-boundary-on-stories`.
 - File: `coding-agent/skills/demo-prep/SKILL.md`.
 - Required test: demo-prep on a landed story shows both lines.
-- Out of scope: medium and low priority potholes.
 
 ## Acceptance criteria
 
 - A demo plan item shows what was excluded on purpose and up to three top rough edges.
 - An item with no exclusions or rough edges shows neither line.
 - A story that has already landed still shows both lines.
+
+## Out of scope
+
+- Medium and low priority potholes
+Everything else: out

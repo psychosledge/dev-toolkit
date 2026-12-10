@@ -1,5 +1,4 @@
 # Retire the ledger Contract format
-Tier: core
 
 ## Summary
 
@@ -30,3 +29,7 @@ The old list format stays available while one client project finishes, around 20
 - A developer working in a repo still on the old setting is told the format is retired and offered a conversion before any Contract step runs.
 - That repo is treated as the new format only after the developer accepts the conversion.
 - A repo already on the new format sees no change.
+
+## Out of scope
+
+Everything else: out

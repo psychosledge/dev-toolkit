@@ -28,31 +28,6 @@ Never treat these as the same file or apply one in place of the other.
 - `docs/stories/<slug>/` is tracked while the story is in flight. Delete the directory in the commit that lands its last slice. Under `/auto-slice`, the deletion lands in its own commit after the slice's landing commit. Under `/auto-story`, it lands after the whole-branch review.
 - `docs/stories/README.md` lists the in-flight stories in order. Remove a story's entry when its directory is deleted, and delete the README with the last one.
 
-## Light lane
-
-Every story in this repo takes the light lane unless one of these holds. When work starts on an approved story with no `## Slice Plan` in a `plan.md`, check them against its `story.md` before any other step:
-
-1. Its `Tier:` line is `hardened`.
-2. Its Notes say the change creates or deletes a file.
-3. The developer invoked `/plan` for it.
-
-When none holds, state `Path: light lane` and follow the steps below. When any holds, state `Path: full workloop, condition <numbers>` and continue with `/plan`. `/story`'s closing offer names the stated path.
-
-Light lane steps:
-
-1. **Story:** the approved `story.md`.
-2. **Baseline test run** (test slot).
-3. **Design**, when `story.md` names two or more ways to make the change or an open question about it, or the session finds two ways to write the edit that make agents behave differently: the session presents the design itself. For each choice, it names the ways, recommends one, and gives a one-sentence reason. It waits for the human's approval before step 4. The approved design lives in the conversation and is written to no file.
-4. **Edit.**
-5. **Verification test run** (test slot).
-6. **Review:** run `/code-review` with the story's directory and the `Acceptance criteria` bullets from `story.md` as its argument.
-7. **Commit:** `/code-review` commits on approval. That commit also deletes `docs/stories/<slug>/` and removes the story's line from `docs/stories/README.md`.
-8. **Sync:** run `/sync-global` when the commit changed a file under `coding-agent/`.
-
-The test slot is filled in this repo by the `skill-testing` skill. Steps 2 and 5 run as its Cycle describes when its "Does This Edit Need a Test?" section says the edit needs a test, and are skipped when it ships the edit untested.
-
-The lane has no `/plan`, builder check, or walkthrough step, and writes no walkthrough checklist.
-
 ## Failure-mode sweep findings
 
 Potholes from the planner's failure-mode sweep go to `docs/held-findings.md`. A pothole's priority follows one question: does the guidance, as this plan leaves it, state a step that produces the failure when an agent follows it literally? Yes is high. Silent is low. This rule replaces the planner's three priority anchors in this repo.

@@ -113,41 +113,12 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **Resume when:** a real run's script is overwritten by, or runs, another concurrent run's script.
 - **From:** story mutation-checks-never-borrow-run-files, Slice 1 at commit a3373a1.
 
-## Light lane limited to dev-toolkit
-
-- **File:** repo `CLAUDE.md`, light lane; coding-agent/commands/plan.md
-- **Modes:** a single-slice story in another repo runs the full planner and builder check, whose questions the repo's own tests and conventions already answer.
-- **Resume when:** a client-repo single-slice story shows the same planner and builder-check overhead, with no migration, dependency, or cross-repo change.
-- **From:** story guidance-edits-take-a-light-lane.
-
-## Light lane edit outgrows the lane
-
-- **File:** repo `CLAUDE.md`, light lane
-- **Modes:** a lane story's baseline shows a second failure, or its edit needs a second change, and the lane carries it to commit with no move to the full workloop.
-- **Resume when:** a real lane run commits more than one behavior change, or a cross-cutting edit, without returning to `/plan`.
-- **From:** story guidance-edits-take-a-light-lane, plan at commit fa9e33c.
-
-## Light lane path at /story's closing offer
-
-- **File:** repo `CLAUDE.md`, Light lane, opening paragraph
-- **Modes:** `/story` step 8 offers "Run /plan" for a light-lane story, because the check is keyed to "when work starts" and the closing offer comes before it.
-- **Resume when:** a real `/story` run in this repo ends with a `/plan` offer for a story that takes the light lane.
-- **From:** story guidance-edits-take-a-light-lane, verifier review.
-
 ## Gated final slice updates a deleted plan
 
 - **File:** coding-agent/commands/slice.md, Step 4 (Plan update) and Step 5 item 1
 - **Modes:** in a repo that deletes story folders, `/code-review` Step 4 deletes `docs/stories/<slug>/` on a gated final slice, then `/slice` Step 4 updates a plan.md that no longer exists and Step 5 reads the walkthrough checklist from it. The final Status never reaches history.
 - **Resume when:** a real gated `/slice` final slice in a deleting repo leaves Status not started in the last committed plan.md, or stalls on the missing file.
 - **From:** story story-records-survive-cleanup, verifier review.
-
-## Planner pre-planning questions without a recommendation
-
-- **File:** coding-agent/agents/planner.md, Step 1 tier question and Constraints "Ask, don't assume"
-- **Modes:** a question the planner asks before planning arrives with no recommended answer.
-- **Baselines:** 2026-11-30, 2 planner runs on an export story, one with a legal note conflicting with an acceptance criterion. Neither asked a question before planning.
-- **Resume when:** a real /plan run asks a pre-planning question with no recommended answer.
-- **From:** story plan-questions-come-with-recommendations.
 
 ## Rebuild drill on a path that is not a component
 
@@ -248,3 +219,107 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **Modes:** an incident's human message arrived partway through the run, but Running a Test covers only the opening prompt, so a replay moves the message to the start and changes what the agent saw when it acted.
 - **Resume when:** a replay's incident carries a human message given partway through, and the replay can't reproduce the failure with that message moved to the opening prompt.
 - **From:** story recorded-incidents-set-the-baseline, verifier clean pass.
+
+## Floor test wording drifts between planner and verifier
+
+- **File:** coding-agent/agents/planner.md, Step 6 floor test and known-issue predicates; coding-agent/agents/verifier.md, Step 5 floor test
+- **Priority:** low
+- **Modes:**
+  - "Silent" means a floor failure in the floor test and a known-issue predicate in the same planner step.
+  - "Unsafe failure" is undefined, while "silent" is defined.
+  - A count of rows processed may or may not be data "reported as fact" when the rows collapse through an opted-out overwrite.
+  - The floor test, `Opt-out:` matching, and pothole anchors are copied into both files, so an edit to one drifts from the other. `verifier.md` is past 300 lines with the copy.
+- **Proposed fix:** move the floor test, `Opt-out:` matching, and pothole anchors into one reference file both agents read, and define "silent" and "unsafe failure" there.
+- **Resume when:** a real plan and its verifier class the same mode differently, or a run flags "unsafe failure" as undefined.
+- **From:** story explicit-scope-boundary-on-stories, Slices 3 and 6.
+
+## Pothole destination wording copied across three files
+
+- **File:** coding-agent/skills/tracking/SKILL.md, Potholes and Deferred-finding dispositions; coding-agent/commands/plan.md, Potholes block; coding-agent/commands/code-review.md, Step 4
+- **Priority:** low
+- **Modes:** the destination line, the missing-file and no-source sentences, and the missing-`Potholes:` question are near-copies in `/plan` and `/code-review`, so an edit to one leaves the other stale. `tracking/SKILL.md` is past 300 lines.
+- **Proposed fix:** move the shared wording into the tracking skill's Potholes paragraph, and move `## Deferred-finding dispositions` into `tracking/dispositions.md`.
+- **Resume when:** `/plan` and `/code-review` word the destination or the missing-field question differently in real runs.
+- **From:** story explicit-scope-boundary-on-stories, Slices 5 and 8.
+
+## Standalone final auto-slice deletes unsent potholes
+
+- **File:** coding-agent/commands/auto-slice.md, Step 3 Potholes bullet and Step 5
+- **Priority:** high
+- **Modes:** a standalone `/auto-slice` on a final slice deletes `plan.md`, with its `## Potholes` lines, in the held deletion before any `/code-review` runs, so the potholes are never sent. The Potholes bullet says "The whole-branch `/code-review` sends them," which is false on that path. `/auto-story` deletes after its review.
+- **Proposed fix:** Step 5 waits on unsent potholes, or sends them before deleting.
+- **Resume when:** a real standalone `/auto-slice` final slice lands with potholes in `plan.md`.
+- **From:** story explicit-scope-boundary-on-stories, Slice 7.
+
+## Auto-story finds no whole-branch diff on the trunk
+
+- **File:** coding-agent/commands/auto-story.md, Step 0 and End of run step 2; coding-agent/skills/branching-model/SKILL.md
+- **Priority:** high
+- **Modes:** under `Feature branches: no` with no remote, the whole-branch diff base resolves to HEAD, so the review has an empty diff. Every fixture run improvised a pre-run commit as the base.
+- **Proposed fix:** `/auto-story` Step 0 records the starting commit, and End of run diffs against it on the trunk.
+- **Resume when:** a real `/auto-story` on the trunk hands `/code-review` an empty or wrong range.
+- **From:** story explicit-scope-boundary-on-stories, Slice 7.
+
+## Declined commit leaves deferred-finding records behind
+
+- **File:** coding-agent/commands/code-review.md, Step 3b and Step 4
+- **Priority:** high
+- **Modes:** Step 3b writes the backlog entry and the `## Deferred findings` line before Step 4 asks for commit approval. A declined commit leaves both written for a change that never landed.
+- **Resume when:** a real review's commit is declined after Step 3b wrote a record.
+- **From:** story explicit-scope-boundary-on-stories, Slice 8.
+
+## Plan-time pothole entries wait on a slice commit
+
+- **File:** coding-agent/skills/tracking/SKILL.md, Sending potholes; coding-agent/commands/slice.md, Step 3
+- **Priority:** low
+- **Modes:** potholes `/plan` sends to a file destination sit uncommitted until a slice commit happens to include that file, and nothing names which commit carries them.
+- **Resume when:** a real run leaves plan-time pothole entries uncommitted after the story lands, or commits them in an unrelated change.
+- **From:** story explicit-scope-boundary-on-stories, Slice 5.
+
+## Replan keeps a sent pothole the code has fixed
+
+- **File:** coding-agent/agents/planner.md, Step 7 re-run paragraph
+- **Priority:** high
+- **Modes:** a replan carries a sent pothole forward unchanged after the code has fixed it, and its destination entry stays open.
+- **Resume when:** a real replan carries a sent pothole the story's code already handles.
+- **From:** story explicit-scope-boundary-on-stories, Slice 5.
+
+## Verifier folds a pothole into Issues or suggestions
+
+- **File:** coding-agent/agents/verifier.md, Step 5
+- **Priority:** low
+- **Modes:** the verifier lists a pothole under `## Potholes` and also folds its fix into a Refactoring Suggestion or an Issue, so the out-of-scope gap reaches the fix loop. Three fixture runs did this with a BOM pothole.
+- **Resume when:** a real verifier report names one pothole in both `## Potholes` and an Issue or suggestion.
+- **From:** story explicit-scope-boundary-on-stories, Slice 6.
+
+## Auto-slice forced deferral and the Rulings section
+
+- **File:** coding-agent/commands/auto-slice.md, Steps 3 and 4
+- **Priority:** low
+- **Modes:** a forced deferral, such as a low Issue or a Kill-Matrix candidate, may or may not also need a `## Rulings` entry beside its Deferred findings reason. Every fixture run asked, and the runs split.
+- **Resume when:** a real `/auto-slice` run records a forced deferral inconsistently with an earlier slice.
+- **From:** story explicit-scope-boundary-on-stories, Slice 7.
+
+## Disproved Kill Check claim with nothing to remove
+
+- **File:** coding-agent/commands/auto-slice.md, Step 3
+- **Priority:** low
+- **Modes:** the verifier disproves a coder Kill Check claim, no removal candidate is left, and no rule says where the result is recorded.
+- **Resume when:** a real `/auto-slice` run drops or improvises the record of a disproved Kill Check claim.
+- **From:** story explicit-scope-boundary-on-stories, Slice 7.
+
+## Invisible characters carried into pothole titles
+
+- **File:** coding-agent/commands/auto-slice.md, Step 3 Potholes bullet; coding-agent/skills/tracking/SKILL.md, Pothole entries
+- **Priority:** high
+- **Modes:** the verbatim copy carries invisible characters from the verifier's text, such as U+FEFF from a quoted BOM header, into `plan.md` and on into a destination entry's title.
+- **Resume when:** a real pothole line or destination title holds an invisible character.
+- **From:** story explicit-scope-boundary-on-stories, Slice 7.
+
+## Proposed branch line on a trunk-only repo
+
+- **File:** coding-agent/commands/plan.md, plan gate `Proposed branch` line and post-approval branch step
+- **Priority:** high
+- **Modes:** under `Feature branches: no`, the gate still shows a `Proposed branch` line and the post-approval wording speaks of a branch, so runs improvise what to show.
+- **Resume when:** a real `/plan` run in a trunk-only repo shows a `Proposed branch` line, or words the post-approval step as creating a branch.
+- **From:** story explicit-scope-boundary-on-stories, Slices 4 and 5.
