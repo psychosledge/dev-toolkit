@@ -4,3 +4,4 @@
 - `implied-scope-for-every-story`
 - `demo-notes-show-scope-and-rough-edges`
 - `test-runs-leave-a-checkable-record`
+- `repo-specific-workloop-overrides`
