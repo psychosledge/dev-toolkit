@@ -5,3 +5,4 @@
 - `demo-notes-show-scope-and-rough-edges`
 - `test-runs-leave-a-checkable-record`
 - `repo-specific-workloop-overrides`
+- `potholes-a-real-user-can-reach`
