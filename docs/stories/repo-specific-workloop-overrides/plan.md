@@ -20,13 +20,13 @@ Shared rules for every slice:
 
 ### Slice 1: One heading for dev-toolkit's workloop overrides
 **Scope:** The repo-root `CLAUDE.md` gains one `## Workloop overrides` section for overrides of shared workloop behavior, and the existing `## Failure-mode sweep findings` content moves under it as its first entry, wording unchanged. No shared file changes. The walkthrough override is Slice 2.
-**Status:** not started
-**Commit:** —
+**Status:** ✅ done
+**Commit:** 2d9fe10
 **Acceptance Criteria:**
-- [ ] The repo-root `CLAUDE.md` has one `##` heading for overrides of shared workloop behavior, and the failure-mode sweep rule sits under it as its first entry, with the rule's wording, the `docs/held-findings.md` entry format, and the held-finding promotion line unchanged.
-- [ ] No other `##` section in the repo-root `CLAUDE.md` states an override of shared workloop behavior.
-- [ ] The shared pothole-priority hooks (`planner.md` Step 6 item 3, `verifier.md` Potholes, `code-review.md` pothole priority, `plan.md` and `code-review.md` "the file the repo's `CLAUDE.md` names for potholes") key on the rule's content, never on the old heading, so none needs an edit. No file under `coding-agent/` names `## Failure-mode sweep findings`. (existing: coding-agent/agents/planner.md, coding-agent/agents/verifier.md, coding-agent/commands/code-review.md, coding-agent/commands/plan.md)
-- [ ] The edit is committed. It ships without a `skill-testing` run, as a move with no wording change plus a heading.
+- [x] The repo-root `CLAUDE.md` has one `##` heading for overrides of shared workloop behavior, and the failure-mode sweep rule sits under it as its first entry, with the rule's wording, the `docs/held-findings.md` entry format, and the held-finding promotion line unchanged.
+- [x] No other `##` section in the repo-root `CLAUDE.md` states an override of shared workloop behavior.
+- [x] The shared pothole-priority hooks (`planner.md` Step 6 item 3, `verifier.md` Potholes, `code-review.md` pothole priority, `plan.md` and `code-review.md` "the file the repo's `CLAUDE.md` names for potholes") key on the rule's content, never on the old heading, so none needs an edit. No file under `coding-agent/` names `## Failure-mode sweep findings`. (existing: coding-agent/agents/planner.md, coding-agent/agents/verifier.md, coding-agent/commands/code-review.md, coding-agent/commands/plan.md)
+- [x] The edit is committed. It ships without a `skill-testing` run, as a move with no wording change plus a heading.
 **Files:** CLAUDE.md
 **Needs Architect:** no. A heading and a move with no wording change.
 
