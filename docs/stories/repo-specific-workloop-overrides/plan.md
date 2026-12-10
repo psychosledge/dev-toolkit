@@ -88,6 +88,10 @@ Shared rules for every slice:
 - At sign-off, an item whose named slice never finished shows under "Confirmed by test runs": covered: Slice 3
 - An edge case pulled into scope at the plan gate adds a walkthrough line that names no test run: covered: Slice 2
 
+## Potholes
+
+- A pothole pulled to scope that is neither an edge case nor an error state gets no walkthrough line, so its fix shows in neither sign-off list: pothole (high) (sent: docs/held-findings.md: Pulled-back fix missing from both sign-off lists)
+
 ## Walkthrough Checklist
 (Complete after all slices are implemented and committed)
 
@@ -111,3 +115,10 @@ Each item names the slice test run that confirms it, in the two-list shape of Sl
 ### Worth watching in next real use
 
 - [ ] The next real `/plan` in dev-toolkit writes the two lists, and the next real `/plan` in another repo writes a hands-on checklist.
+
+## Deferred findings
+
+- coding-agent/commands/plan.md, "Fold pull-backs as answers": "marked as the planner's call" names no literal marker token. Runs used `(planner's call)`. Deferred: guidance outside this slice's diff, needs its own baseline.
+- coding-agent/agents/planner.md, Step 3: nothing states whether a slice's own `skill-testing` runs belong in its criteria. Deferred: guidance outside this slice's diff, needs its own baseline.
+- coding-agent/agents/planner.md, Step 3: in a repo with no walkthrough rule, a criterion checkable only after sync gets a live-check slice with no files. Deferred: guidance outside this slice's diff, needs its own baseline.
+- coding-agent/agents/planner.md:123 and coding-agent/commands/plan.md:86, predicate sentences: no run puts the walkthrough rule only in an ambient or global `CLAUDE.md`, so "A global or ambient `CLAUDE.md` does not state it." is untested. Deferred: every run prompt tells the subagent to ignore ambient context, and Slices 3 and 4 share the predicate, so the fixture design belongs with them.

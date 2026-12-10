@@ -120,6 +120,8 @@ From the **full story's** acceptance criteria, produce a manual walkthrough chec
 - [ ] [edge case or error state to verify]
 ```
 
+When the repo's `CLAUDE.md` states a walkthrough rule, it replaces this checklist's shape. The rule is stated when the `CLAUDE.md` at the root of the repo the story lives in has a workloop overrides entry stating how walkthrough items name their test runs. A global or ambient `CLAUDE.md` does not state it. Each test run an item names is among the criteria of the slice named with it. A story criterion the rule places under its real-use list sits there alone, and Step 3's live-check slice does not apply to it. A call marker (Step 7) goes at the end of an item, after the rule's parentheses.
+
 ### Step 6: Self-Review
 
 Run these checks against the draft before persisting. Fix findings inline.

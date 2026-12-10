@@ -37,3 +37,14 @@ Potholes from the planner's failure-mode sweep go to `docs/held-findings.md`. A 
 An entry in `docs/held-findings.md` is a `##` title naming what a user would see, then **File:** (file and section), **Priority:** (high or low), **Modes:**, **Resume when:** (the run behavior that would show the mode), and **From:** (the story slug). Its reference on the Review Focus line is `docs/held-findings.md: <title>`.
 
 A held finding becomes a story after a real run exhibits it or a `skill-testing` baseline reproduces it.
+
+### Walkthrough checklist
+
+A plan's `## Walkthrough Checklist` holds two lists, in this order, and no item outside them:
+
+- `### Confirmed by test runs`: behavior a slice's `skill-testing` verification run, or its verifier review of a committed file, shows. Each item is shaped `- [ ] <behavior> (Slice N: <test run>)`, or `- [ ] <behavior> (Slice N: <test run>; Slice M: <test run>)` when more than one slice confirms it.
+- `### Worth watching in next real use`: behavior that shows only after sync, in a real session. Each item is shaped `- [ ] <behavior>`, with no test run named.
+
+A `<test run>` is free text naming a run or review the named slice's criteria list, such as `verification run, override fixture` or `verifier review`.
+
+This rule replaces the planner's hands-on walkthrough checklist in this repo.

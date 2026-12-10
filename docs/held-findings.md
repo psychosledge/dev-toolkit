@@ -323,3 +323,11 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **Modes:** under `Feature branches: no`, the gate still shows a `Proposed branch` line and the post-approval wording speaks of a branch, so runs improvise what to show.
 - **Resume when:** a real `/plan` run in a trunk-only repo shows a `Proposed branch` line, or words the post-approval step as creating a branch.
 - **From:** story explicit-scope-boundary-on-stories, Slices 4 and 5.
+
+## Pulled-back fix missing from both sign-off lists
+
+- **File:** coding-agent/commands/plan.md, "Fold pull-backs as answers"
+- **Priority:** high
+- **Modes:** a pothole pulled to scope that is neither an edge case nor an error state, such as an `origin/main` vs `main` format mismatch, gains no Walkthrough Checklist line, so its fix shows in neither sign-off list. Runs split on the same pothole: one fold wrote a line, the next judged it neither and wrote none.
+- **Resume when:** a real `/plan` pull-back adds a criterion with no walkthrough line. The Slice 2 `verify-pullback` run on the unedited `plan.md` already reproduced it.
+- **From:** story repo-specific-workloop-overrides, Slice 2.
