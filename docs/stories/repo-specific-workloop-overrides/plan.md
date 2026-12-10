@@ -87,7 +87,6 @@ Shared rules for every slice:
 - At sign-off, an item from a plan written before the override, naming no test run, shows under "Confirmed by test runs": covered: Slice 3
 - At sign-off, an item whose named slice never finished shows under "Confirmed by test runs": covered: Slice 3
 - An edge case pulled into scope at the plan gate adds a walkthrough line that names no test run: covered: Slice 2
-- A repo whose own `CLAUDE.md` has no override gets the two-list sign-off, because the session loaded dev-toolkit's `CLAUDE.md`: pothole (low) (sent: docs/held-findings.md: Repo without the override gets the two-list sign-off)
 
 ## Walkthrough Checklist
 (Complete after all slices are implemented and committed)

@@ -28,7 +28,9 @@ Never treat these as the same file or apply one in place of the other.
 - `docs/stories/<slug>/` is tracked while the story is in flight. Delete the directory in the commit that lands its last slice. Under `/auto-slice`, the deletion lands in its own commit after the slice's landing commit. Under `/auto-story`, it lands after the whole-branch review.
 - `docs/stories/README.md` lists the in-flight stories in order. Remove a story's entry when its directory is deleted, and delete the README with the last one.
 
-## Failure-mode sweep findings
+## Workloop overrides
+
+### Failure-mode sweep findings
 
 Potholes from the planner's failure-mode sweep go to `docs/held-findings.md`. A pothole's priority follows one question: does the guidance, as this plan leaves it, state a step that produces the failure when an agent follows it literally? Yes is high. Silent is low. This rule replaces the planner's three priority anchors in this repo.
 
