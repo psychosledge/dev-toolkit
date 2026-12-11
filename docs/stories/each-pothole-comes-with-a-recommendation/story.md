@@ -25,7 +25,7 @@ At the commit gate, code review lists the potholes it found, gaps outside the st
 - auto-slice records potholes in `plan.md` as `- <text>: pothole (<priority>)` and sends none. The whole-branch `/code-review` sends them. The facts need a place in that line, or another record, to reach the later review.
 - The recommendation is independent of priority. dev-toolkit's `CLAUDE.md` replaces the priority anchors.
 - Hard two-condition cutoffs were rejected as too narrow, in favor of named inputs, a default lean, and a required reason.
-- Related: `potholes-a-real-user-can-reach` may add a reachability test to the verifier's `## Potholes` step. Both stories touch that step.
+- Plan after `potholes-a-real-user-can-reach` (verifier Potholes step) and `review-numbers-match-what-is-shown` (code-review numbering) land.
 - `skill-testing` baseline: the repo-specific-workloop-overrides Slice 3 incident. The pothole was in a small sign-off rule this diff added, which reads the final slice's Status and Commit from `plan.md`, and dev-toolkit's landing commit deletes `plan.md`. Expected recommendation: fix now.
 
 ## Acceptance criteria
