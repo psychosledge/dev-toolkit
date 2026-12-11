@@ -51,8 +51,8 @@ This rule replaces the planner's hands-on walkthrough checklist in this repo.
 
 At final sign-off, the developer sees two lists built from the plan's `## Walkthrough Checklist`, whatever shape the plan wrote it in:
 
-- Confirmed by test runs: each item that names a slice and test run, where every slice it names has `**Status:** ✅ done` in `plan.md`. The item shows each named slice with its test run and that slice's `**Commit:**` value from `plan.md`, shaped `- [ ] <behavior> (Slice N: <test run>, <commit>)`, or `(Slice N: <test run>, <commit>; Slice M: <test run>, <commit>)`.
-- Worth watching in next real use: the items under the plan's `### Worth watching in next real use` heading, then each item that can't be confirmed, shaped `- [ ] <behavior> <marker>`, with no slice, test run, or commit shown. An item naming a slice that lacks `**Status:** ✅ done` is marked `(not confirmed: Slice N not done)`, one marker per such slice. An item naming no test run is marked `(not confirmed: names no test run)`.
+- Confirmed by test runs: each item that names a slice and test run, where every slice it names has `**Status:** ✅ done` in `plan.md`. The item shows each named slice with its test run and that slice's `**Commit:**` value from `plan.md`, shaped `- <behavior> (Slice N: <test run>, <commit>)`, or `(Slice N: <test run>, <commit>; Slice M: <test run>, <commit>)`.
+- Worth watching in next real use: the items under the plan's `### Worth watching in next real use` heading, then each item that can't be confirmed, shaped `- <behavior> <marker>`, with no slice, test run, or commit shown. An item naming a slice that lacks `**Status:** ✅ done` is marked `(not confirmed: Slice N not done)`, one marker per such slice. An item naming no test run is marked `(not confirmed: names no test run)`.
 
 When the story directory is gone at sign-off, this rule reads `plan.md` as last committed, and the plan's last slice counts as `**Status:** ✅ done`. When the last slice's `**Commit:**` value is not a commit hash, the sign-off shows the short hash `git log -1 --format=%h` prints at sign-off.
 
