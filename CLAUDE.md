@@ -48,3 +48,12 @@ A plan's `## Walkthrough Checklist` holds two lists, in this order, and no item 
 A `<test run>` is free text naming a run or review the named slice's criteria list, such as `verification run, override fixture` or `verifier review`.
 
 This rule replaces the planner's hands-on walkthrough checklist in this repo.
+
+At final sign-off, the developer sees two lists built from the plan's `## Walkthrough Checklist`, whatever shape the plan wrote it in:
+
+- Confirmed by test runs: each item that names a slice and test run, where every slice it names has `**Status:** ✅ done` in `plan.md`. The item shows each named slice with its test run and that slice's `**Commit:**` value from `plan.md`, shaped `- [ ] <behavior> (Slice N: <test run>, <commit>)`, or `(Slice N: <test run>, <commit>; Slice M: <test run>, <commit>)`.
+- Worth watching in next real use: the items under the plan's `### Worth watching in next real use` heading, then each item that can't be confirmed, shaped `- [ ] <behavior> <marker>`, with no slice, test run, or commit shown. An item naming a slice that lacks `**Status:** ✅ done` is marked `(not confirmed: Slice N not done)`, one marker per such slice. An item naming no test run is marked `(not confirmed: names no test run)`.
+
+When the story directory is gone at sign-off, this rule reads `plan.md` as last committed, and the plan's last slice counts as `**Status:** ✅ done`. When the last slice's `**Commit:**` value is not a commit hash, the sign-off shows the short hash `git log -1 --format=%h` prints at sign-off.
+
+Each list keeps the plan's item order. A list with no items shows `(none)`. When a slice in `plan.md` lacks `**Status:** ✅ done`, the sign-off names that slice above the two lists, shaped `Slice N: <name> (**Status:** <value>)`, and the developer's sign-off decides whether release goes ahead with it unfinished. The developer signs off on both lists as they stand. This sign-off replaces the hands-on walkthrough confirmation in this repo.
