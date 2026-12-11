@@ -8,3 +8,4 @@
 - `potholes-a-real-user-can-reach`
 - `review-numbers-match-what-is-shown`
 - `review-catches-a-misread-criterion`
+- `each-pothole-comes-with-a-recommendation`
