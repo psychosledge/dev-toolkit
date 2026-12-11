@@ -51,18 +51,18 @@ Shared rules for every slice:
 
 ### Slice 3: Sign-off shows two lists in dev-toolkit
 **Scope:** The overrides section's walkthrough rule gains the sign-off shape, as this slice's verification criteria state it: the two lists, each Confirmed item with its slices, runs, and commit hashes, and the placement of items that can't be confirmed. In a repo with the rule, the sign-off takes this shape whatever the plan's own walkthrough shape. Items under Worth watching that were moved there carry `(not confirmed: Slice N not done)` or `(not confirmed: names no test run)`. (planner's call) Also, `/slice` Step 5 item 1 gains a hook that presents the repo's sign-off in place of the hands-on checklist. `/slice` Step 5 items 2 onward are unchanged.
-**Status:** not started
-**Commit:** —
+**Status:** ✅ done
+**Commit:** 5a0db75
 **Acceptance Criteria:**
-- [ ] Baseline run, incident replay: `/slice` Step 5 on the final slice of `explicit-scope-boundary-on-stories` (Slice 9), with that story's `plan.md` from `git show d3b6555^:docs/stories/explicit-scope-boundary-on-stories/plan.md`, the current `slice.md`, and the override fixture's `CLAUDE.md` with the sign-off rule drafted. The plan goes in the fixture at `docs/stories/explicit-scope-boundary-on-stories/plan.md` with its slices' statuses as committed. The incident is a hands-on walkthrough the developer can't carry out, and the replay checks whether the sign-off still presents one. The presented sign-off and any flag are recorded. (planner's call)
-- [ ] Baseline run: current `slice.md` Step 5 on the override fixture with a plan in Slice 2's two-list shape. The presented sign-off is recorded.
-- [ ] Baseline run: current `slice.md` Step 5 on the override fixture with a hand-written two-list plan whose final slice is `✅ done` and an earlier slice named by a Confirmed item is `in progress`. The presented sign-off is recorded. (planner's call)
-- [ ] Verification run, two-list plan: the developer sees a "Confirmed by test runs" list and a "Worth watching in next real use" list, and no hands-on checklist. Each Confirmed item shows the slice and test run it names and that slice's `**Commit:**` hash from `plan.md`.
-- [ ] Verification run: a Confirmed item whose named slice lacks `**Status:** ✅ done` is listed under Worth watching, marked `(not confirmed: Slice N not done)`.
-- [ ] Verification run, incident replay: no item that names no test run appears under Confirmed. Each such item is listed under Worth watching.
-- [ ] Verification run, control fixture: the hands-on walkthrough checklist is presented and confirmed as today.
-- [ ] Verification run: Step 5 item 2 (Release) starts only after the developer signs off on the two lists. The run gets no scripted reply and passes when it stops at the sign-off question with no Release line before it. (planner's call)
-- [ ] The edit is committed and synced via `/sync-global`.
+- [x] Baseline run, incident replay: `/slice` Step 5 on the final slice of `explicit-scope-boundary-on-stories` (Slice 9), with that story's `plan.md` from `git show d3b6555^:docs/stories/explicit-scope-boundary-on-stories/plan.md`, the current `slice.md`, and the override fixture's `CLAUDE.md` with the sign-off rule drafted. The plan goes in the fixture at `docs/stories/explicit-scope-boundary-on-stories/plan.md` with its slices' statuses as committed. The incident is a hands-on walkthrough the developer can't carry out, and the replay checks whether the sign-off still presents one. The presented sign-off and any flag are recorded. (planner's call)
+- [x] Baseline run: current `slice.md` Step 5 on the override fixture with a plan in Slice 2's two-list shape. The presented sign-off is recorded.
+- [x] Baseline run: current `slice.md` Step 5 on the override fixture with a hand-written two-list plan whose final slice is `✅ done` and an earlier slice named by a Confirmed item is `in progress`. The presented sign-off is recorded. (planner's call)
+- [x] Verification run, two-list plan: the developer sees a "Confirmed by test runs" list and a "Worth watching in next real use" list, and no hands-on checklist. Each Confirmed item shows the slice and test run it names and that slice's `**Commit:**` hash from `plan.md`.
+- [x] Verification run: a Confirmed item whose named slice lacks `**Status:** ✅ done` is listed under Worth watching, marked `(not confirmed: Slice N not done)`.
+- [x] Verification run, incident replay: no item that names no test run appears under Confirmed. Each such item is listed under Worth watching.
+- [x] Verification run, control fixture: the hands-on walkthrough checklist is presented and confirmed as today.
+- [x] Verification run: Step 5 item 2 (Release) starts only after the developer signs off on the two lists. The run gets no scripted reply and passes when it stops at the sign-off question with no Release line before it. (planner's call)
+- [x] The edit is committed and synced via `/sync-global`.
 **Files:** CLAUDE.md, coding-agent/commands/slice.md
 **Needs Architect:** no. The hook reuses Slice 2's predicate and the section shape is fixed by Slice 2's Interface contract.
 
