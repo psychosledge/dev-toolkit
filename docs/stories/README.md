@@ -4,7 +4,6 @@
 - `implied-scope-for-every-story`
 - `demo-notes-show-scope-and-rough-edges`
 - `test-runs-leave-a-checkable-record`
-- `repo-specific-workloop-overrides`
 - `potholes-a-real-user-can-reach`
 - `review-numbers-match-what-is-shown`
 - `review-catches-a-misread-criterion`
