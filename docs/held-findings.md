@@ -363,3 +363,11 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **Modes:** an inner run invokes a global skill the file under test names, such as `branching-model` and `pr-platform` from `catchup.md`. The record keeps no copy of that skill's text, so the outcome can't be re-checked after the skill changes.
 - **Resume when:** a review re-checks an earlier run and finds a global skill it invoked has changed since. verify-catchup-3 (`/Users/bo/.claude/jobs/673bf021/tmp/test-runs/slice2/`) raised it.
 - **From:** story test-runs-leave-a-checkable-record, Slice 2 review.
+
+## An already-sent pothole is sent again as a new held finding when its story is replanned and its line now names a user action
+
+- **File:** coding-agent/agents/planner.md, Step 7 replan carry-over; tracking skill, Potholes match
+- **Priority:** low
+- **Modes:** a story replanned after the new pothole line shape lands has a sent pothole whose line now carries "when <ordinary user action>". If the replan fails to match it to its annotated line, the send writes a second entry for the same failure.
+- **Resume when:** a replan of a story with a sent pothole writes a second held-findings entry for the same failure.
+- **From:** story potholes-a-real-user-can-reach.
