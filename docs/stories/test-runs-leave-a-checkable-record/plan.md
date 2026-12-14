@@ -106,6 +106,7 @@ The dispatcher answers any question the tester stops to ask with "Your call." by
 
 - A tester replaying an incident picks its own working-copy location: pothole (low) (sent: docs/held-findings.md: A tester replaying an incident picks its own working-copy location)
 - Two testers grade the same run differently on whether a note flags the gap under test: pothole (low) (sent: docs/held-findings.md: Two testers grade the same run differently on whether a note flags the gap under test)
+- A run whose outcome depended on a global skill can't be re-checked once that skill changes: pothole (low) (sent: docs/held-findings.md: A run whose outcome depended on a global skill can't be re-checked once that skill changes)
 
 ## Walkthrough Checklist
 
