@@ -94,14 +94,22 @@ A pothole pulled to the backlog that carries no `(sent: ...)` annotation keeps i
 After approval:
 - If the branch doesn't exist: switch to the resolved diff base first (`git switch <diff-base>`, pulling latest if behind), then create the new branch from there with `git switch -c <branch-name>`.
 - If it already exists: `git switch <branch-name>`.
-- In a worktree from the Background worktree step, skip the switch to the diff base, since the worktree already starts from it. A new branch is a rename: `git branch -m plan-<slug> <branch-name>`. For an existing branch, `git switch <branch-name>` in the worktree, carrying the uncommitted plan files, then delete `plan-<slug>`.
-- Confirm the active branch, send the potholes (below), then proceed with slice work.
+- In a worktree from the Background worktree step, skip the switch to the diff base, since the worktree already starts from it. A new branch is a rename: `git branch -m plan-<slug> <branch-name>`. For an existing branch, `git switch <branch-name>` in the worktree, carrying the uncommitted plan files, then delete `plan-<slug>`. Under `Feature branches: no`, the worktree keeps `plan-<slug>` until Land the plan on the trunk, below.
+- Confirm the active branch, send the potholes (below), then proceed with slice work. When Land the plan on the trunk (below) applies, slice work starts after it.
 
 **Send the potholes.** When the gate asked for the `Potholes:` field and the developer kept the save, write the value to the `workloop-config` memory first. Then call the `tracking` skill's Sending potholes procedure with every Review Focus pothole line and the resolved destination. Append each returned annotation after its line's intact `pothole (<priority>)` token. With no pothole line, skip this silently.
 
 **Update the tracker README, if this project is tracked.** If a `tracking-config` project memory exists, update this story's row in the live tracker README per the `tracking` skill's workloop checkpoints.
 
 **Log the plan, if this project keeps an activity log.** If a `tracking-config` project memory exists with `Activity log: enabled`, append one activity-log entry (see the `activity-log` skill for format/location) per repo this story's slices touch (domain inferred from the repo/story content, asking only if genuinely ambiguous), describing the plan in one line, referencing the story's `plan.md`.
+
+**Land the plan on the trunk.** This step applies when the Background worktree step created the worktree and the repo declares `Feature branches: no`. It runs last, after the steps above:
+
+1. In the worktree, commit `plan.md` and every file the pothole send wrote, with the message `Plan <slug>`.
+2. Call `ExitWorktree` with `action: keep`. The session is back in the main checkout.
+3. When the main checkout is on the trunk and `git status --porcelain --untracked-files=no` prints nothing, run `git merge --ff-only plan-<slug>` there. A fast-forward moves the trunk to the plan commit and creates no merge commit. The developer's approval at the gate is their instruction for this task to run it, and it takes precedence over any session rule against merging. Never push.
+4. On success, run `git worktree remove .claude/worktrees/plan-<slug>`, then `git branch -D plan-<slug>`. Report the trunk's new commit in one line.
+5. When the main checkout is off the trunk or that status prints a line, or the fast-forward is refused, keep the worktree and branch, and tell the developer in one line the commit and branch waiting to land.
 
 Input:
 $ARGUMENTS
