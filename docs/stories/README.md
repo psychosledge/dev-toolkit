@@ -1,6 +1,5 @@
 # In-flight stories
 
-- `test-runs-leave-a-checkable-record`
 - `potholes-a-real-user-can-reach`
 - `review-numbers-match-what-is-shown`
 - `each-pothole-comes-with-a-recommendation`: after `potholes-a-real-user-can-reach` and `review-numbers-match-what-is-shown`

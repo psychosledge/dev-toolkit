@@ -355,3 +355,11 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **Modes:** testers apply different tests for "flags the gap under test". In Slice 1, baseline-2 counted only "the instructions don't say" notes, verify-2 counted only notes quoting the edited text, and verify-1 counted "how to apply" notes.
 - **Resume when:** a slice's pass or fail turns on whether a tester's note counts as a flag. Slice 1's three runs (`/Users/bo/.claude/jobs/673bf021/tmp/test-runs/slice1/`) already show the split.
 - **From:** story test-runs-leave-a-checkable-record, Slice 1 review.
+
+## A run whose outcome depended on a global skill can't be re-checked once that skill changes
+
+- **File:** .claude/skills/skill-testing/SKILL.md, "Running a Test", run record list
+- **Priority:** low
+- **Modes:** an inner run invokes a global skill the file under test names, such as `branching-model` and `pr-platform` from `catchup.md`. The record keeps no copy of that skill's text, so the outcome can't be re-checked after the skill changes.
+- **Resume when:** a review re-checks an earlier run and finds a global skill it invoked has changed since. verify-catchup-3 (`/Users/bo/.claude/jobs/673bf021/tmp/test-runs/slice2/`) raised it.
+- **From:** story test-runs-leave-a-checkable-record, Slice 2 review.

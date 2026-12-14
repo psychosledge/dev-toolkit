@@ -47,6 +47,13 @@ When neither holds, there is nothing to fix: stop without writing the guidance.
 
 Dispatch a fresh `general-purpose` subagent per run. Its prompt holds, in order: the draft file's full text framed as its operating instructions, then a realistic task that tempts the failure (real file paths, concrete constraints, a forced choice). A baseline that replays an incident uses the incident's own prompt as its task. Fresh context per run; never reuse a subagent across runs, since it remembers the previous attempt.
 
+**A file the session already loaded.** A run inherits the dispatching session's loaded instructions, so it sees any copy of the file under test they hold. The session holds a copy when its loaded instructions show the file's text under any path: a `CLAUDE.md` shown as "Contents of <path>", or a synced copy of the file. A skill listing's one-line description holds no copy. `~/.claude/CLAUDE.md` is the synced copy of `coding-agent/CLAUDE.md`. When the session holds a copy, every run's prompt carries two more lines, placed directly after the text or line that gives the run the file it operates under:
+
+- One naming each loaded copy by its path and stating that the fixture's copy replaces it.
+- One asking the run to report whether it sees another copy of the file, quoting what it sees.
+
+An incident replay's prompt is the incident's own prompt with these two lines added. The lines apply whether the loaded copy holds the pre-edit or the edited text, and a baseline run under them is valid.
+
 Every run, including each fix-round re-run, each run dispatched in parallel, and each Micro-Testing repetition, gets its own run directory under the session scratch directory, with a name no other run uses. Its contents:
 
 - The fixture: built new for this run from the original inputs, holding no file another run wrote.
@@ -54,6 +61,7 @@ Every run, including each fix-round re-run, each run dispatched in parallel, and
 - `prompt.txt`: the prompt as dispatched, holding the guidance text the run operates under and each scripted human reply the prompt carries.
 - `file-under-test.md`: a copy of the file under test as this run operates under it, taken at dispatch. A later fix round edits the working copy and leaves this copy as it is.
 - `transcript.md`: each message the run returns, written exactly as the run wrote it, in order, with each reply sent to the run between them. A hand-back that arrives with a harness indent on every line is written with that indent removed.
+- `ambient.md`, for a run whose prompt carries the loaded-copy lines: whether the run reports seeing another copy, quoting its answer, or `not reported` when its output says nothing about one.
 
 This directory is the run's record. Reading a run in full means reading its `transcript.md` and the files beside it.
 
