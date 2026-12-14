@@ -331,3 +331,27 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **Modes:** a pothole pulled to scope that is neither an edge case nor an error state, such as an `origin/main` vs `main` format mismatch, gains no Walkthrough Checklist line, so its fix shows in neither sign-off list. Runs split on the same pothole: one fold wrote a line, the next judged it neither and wrote none.
 - **Resume when:** a real `/plan` pull-back adds a criterion with no walkthrough line. The Slice 2 `verify-pullback` run on the unedited `plan.md` already reproduced it.
 - **From:** story repo-specific-workloop-overrides, Slice 2.
+
+## Tester run started too deep cannot dispatch its runs
+
+- **File:** .claude/skills/skill-testing/SKILL.md, "Running a Test"
+- **Priority:** low
+- **Modes:** a tester run dispatched at subagent depth 3 has no `Agent` tool, so it cannot start real test runs and may simulate them in its own context.
+- **Resume when:** a real run of the skill-testing protocol starts from a subagent at depth 2 or deeper, or a test run's transcript shows no `Agent` call where one was required.
+- **From:** story test-runs-leave-a-checkable-record, Slice 1 architect.
+
+## A tester replaying an incident picks its own working-copy location
+
+- **File:** .claude/skills/skill-testing/SKILL.md, "Running a Test", `file-under-test.md` slot
+- **Priority:** low
+- **Modes:** an incident replay with no repo file under edit leaves "the working copy" without a named home, so the tester places it. verify-2 put it at `work/story.working.md`, outside every run directory, and its records stayed correct.
+- **Resume when:** a tester places the working copy inside a run directory, or a fix round's edit lands in another run's record.
+- **From:** story test-runs-leave-a-checkable-record, Slice 1 review.
+
+## Two testers grade the same run differently on whether a note flags the gap under test
+
+- **File:** .claude/skills/skill-testing/SKILL.md, "The Cycle", re-run pass rule
+- **Priority:** low
+- **Modes:** testers apply different tests for "flags the gap under test". In Slice 1, baseline-2 counted only "the instructions don't say" notes, verify-2 counted only notes quoting the edited text, and verify-1 counted "how to apply" notes.
+- **Resume when:** a slice's pass or fail turns on whether a tester's note counts as a flag. Slice 1's three runs (`/Users/bo/.claude/jobs/673bf021/tmp/test-runs/slice1/`) already show the split.
+- **From:** story test-runs-leave-a-checkable-record, Slice 1 review.

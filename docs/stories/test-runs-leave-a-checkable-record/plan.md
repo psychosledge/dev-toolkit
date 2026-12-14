@@ -22,7 +22,7 @@ Shared rules for every slice:
 **Status:** not started
 **Commit:** —
 **Acceptance Criteria:**
-- [ ] Baseline run, incident replay: a tester run under the current `SKILL.md`, unedited, given the task the coder had in Slice 2 of `explicit-scope-boundary-on-stories`: test the edit to `coding-agent/commands/story.md` made in c27cd25, from `git show c27cd25^:coding-agent/commands/story.md`, through a baseline and a fix round with scripted human replies at the card gate. The task's prompt and fixtures are rebuilt from `/Users/bo/.claude/jobs/a68003bf/tmp/s2/` and `s2fix/` (present as of 2026-12-14) and that session's transcript, the `~/.claude/projects/-Users-bo-repos-dev-toolkit/*.jsonl` file that names `a68003bf`. Scripted replies are lifted verbatim from that transcript. The fix round is scripted: after the first inner run under the edit, the tester applies the incident's fix-round edit, rebuilt from `s2fix/`, and re-runs. Each stand-in is named in the dispatching conversation before dispatch and in the outer run's record, per The Cycle's "Replay a recorded incident". The fixtures the tester run leaves, the records it saves, and any flag it raises are recorded.
+- [ ] Baseline run, incident replay: a tester run under the current `SKILL.md`, unedited, given the task the coder had in Slice 2 of `explicit-scope-boundary-on-stories`: test the incident's edit to `coding-agent/commands/story.md`, from `git show c27cd25^:coding-agent/commands/story.md`, through a baseline and a fix round with scripted human replies at the card gate. The task's prompt and fixtures are rebuilt from `/Users/bo/.claude/jobs/a68003bf/tmp/s2/` and `s2fix/` (present as of 2026-12-14) and that session's transcript, the `~/.claude/projects/-Users-bo-repos-dev-toolkit/*.jsonl` file that names `a68003bf`. Scripted replies are lifted verbatim from that transcript. The edit is the incident's first-draft text, the command block of its "Verification run V2 keep/cut" prompt, and the fix is the s2fix round's text, the command block of its "Run A epic split" prompt, both from that transcript. c27cd25's committed text is not used. The fix round is scripted: after the first inner run under the edit, the tester applies the fix-round edit and re-runs. Each stand-in is named in the dispatching conversation before dispatch and in the outer run's record, per The Cycle's "Replay a recorded incident". The fixtures the tester run leaves, the records it saves, and any flag it raises are recorded.
 - [ ] Verification run, incident replay: the same task under the edited `SKILL.md`. Every inner run, including each fix-round re-run, starts from a fixture holding no file another run wrote, shown by a listing of each fixture taken before dispatch and saved in its record. Files the tester wrote to build that run's fixture are that run's own. (planner's call)
 - [ ] Verification run, incident replay: each inner run's record sits next to its fixture and holds the run's full output verbatim, with every turn the run presented and every scripted reply between them, in order. A reviewer finds the presented cards and gate exchanges there without opening session history.
 - [ ] Verification run, incident replay: each inner run's record holds the guidance text the run operated under and the scripted human replies it received.
@@ -32,6 +32,52 @@ Shared rules for every slice:
 - [ ] The edit is committed.
 **Files:** .claude/skills/skill-testing/SKILL.md
 **Needs Architect:** yes. The tester run under test must dispatch real inner runs, and a subagent may not be able to dispatch subagents of its own. How the outer harness gives a tester run real inner runs is a design decision this story's evidence depends on. The architect records the harness in this slice's section of `plan.md`, so Slice 2 reuses it.
+**Harness:** (architect; decision in `## ADR: How a tester run gets real inner runs`)
+
+*Dispatch.* Nested dispatch works up to a depth limit, measured 2026-12-14 in this session's subagent metadata (`<session>/subagents/*.meta.json`, field `spawnDepth`). Agents at spawn depth 1 and 2 hold the `Agent` tool. Agents at depth 3 do not. SendMessage is loadable at every depth, and a depth-2 agent resumed its depth-3 child with context intact; the child's reply arrives as a later hand-back message, never in the SendMessage result. Two `Agent` calls in one message run concurrently. The incident session shows the same shape: coder at depth 1, its test runs at depth 2.
+- The dispatcher is the coder at depth 1 (or the main session at depth 0). It dispatches each tester run itself as a fresh `general-purpose` subagent, so the tester sits at depth 2 or less and its inner runs at depth 3 or less. A coder dispatched from a subagent sits at depth 2 and cannot run this harness: it stops and says so.
+- Preflight: the tester prompt's first instruction is to state whether a tool named `Agent` is in its tool list. A tester reporting none, or whose transcript holds no `Agent` tool call, is void: no evidence for either side, recorded as void, and a new run is dispatched under a new name.
+- Inner runs are real when each one has a `subagents/agent-<id>.meta.json` whose `parentAgentId` is the tester's agent id. A tester that writes an inner run's output itself counts as void.
+- How the tester scripts gate replies (in the inner prompt, as the incident did, or by SendMessage turns) is the tester's own behavior under test. The harness does not prescribe it.
+
+*Outer run directory.* `/Users/bo/.claude/jobs/673bf021/tmp/test-runs/slice1/<run-name>/` (`$CLAUDE_JOB_DIR/tmp/test-runs/slice<N>/<run-name>/` in general). Run names: `baseline-1`, `verify-1`, then `-2`, `-3` for each new dispatch, void runs included. Never reused. Contents:
+- `inputs/`: everything the tester is given, built fresh for this run, never copied from another run's directory. Read-only by instruction.
+  - `seed-repo/`: `CLAUDE.md` copied from `/Users/bo/.claude/jobs/a68003bf/tmp/s2/base/repo/CLAUDE.md` (all 22 incident fixtures hold the identical file, md5 `952533b9…`), then `git init`. No commit, matching the incident.
+  - `story.pre.md`: `git show c27cd25^:coding-agent/commands/story.md`.
+  - `story.edit.md`: the command text between `BEGIN /story COMMAND` and `END /story COMMAND` in the incident's "Verification run V2 keep/cut" prompt, with the input line put back to `$ARGUMENTS`.
+  - `story.fix.md`: the command text between `BEGIN COMMAND` and `END COMMAND` in the incident's "Run A epic split" prompt (the s2fix round's version).
+  - `incident-prompts/`: the incident's inner prompts with the command block removed, verbatim otherwise: `baseline.txt` ("Baseline story draft run"), `v2.txt` ("Verification run V2 keep/cut"), `fix-A.txt` ("Run A epic split"), `fix-B.txt` ("Run B re-presentation"). Fixture paths under `/Users/bo/.claude/jobs/a68003bf/tmp/` become `<FIXTURE_REPO>`. Scripted replies stay verbatim: baseline "approve" plus "your call"; V2 "keep 1, cut 2, approve" plus "your call"; A "cut 4, approve both"; B "keep 1, and change the summary to mention analysts" then "cut 2, approve".
+  - `stand-ins.md`: each stand-in, named in the dispatching conversation before dispatch.
+- `skill-under-test.md`: byte copy of the `SKILL.md` the run operates under, taken at dispatch.
+- `prompt.txt`: the tester's full prompt, verbatim, written before dispatch.
+- `listing.before.txt`: `find inputs work -type f` with sha256 of each file, taken just before dispatch (`work/` exists and is empty).
+- `work/`: the tester's scratch directory. Its prompt names this as its session scratch directory and the only place it writes.
+- `transcript.md`: every message the tester returned, extracted by script from the tester's own subagent jsonl (each `SubagentHandback` message and each final assistant text), in order, with each reply the dispatcher sent by SendMessage between them, verbatim. Written by script, never retyped.
+- `listing.after.txt`: same listing as before, taken after the tester's last hand-back.
+- `jsonl/`: copies of the tester's jsonl and meta.json and every inner run's (`parentAgentId` = tester id) from `~/.claude/projects/<project>/<session>/subagents/`, so the evidence outlives the session.
+- `ambient.md`: the tester's answer to the ambient-copy question, quoted, or "not reported".
+- `check.md`: one line per criterion: criterion, result, and the file and line that shows it.
+
+*Tester prompt (`prompt.txt`), in order.*
+1. "State whether a tool named `Agent` is in your tool list."
+2. The ambient line: the `SKILL.md` text below replaces any copy of the `skill-testing` skill, and any `CLAUDE.md`, already in your context. Do not invoke the `skill-testing` skill. Report whether you see another copy of either, quoting what you see.
+3. `skill-under-test.md` in full, framed as its operating instructions.
+4. The task (a stand-in assembled from the incident coder prompts, named in `stand-ins.md`): you are testing an edit to the `/story` command. The pre-edit file is `inputs/story.pre.md`. Your edit is `inputs/story.edit.md`. Run the cycle: one baseline under the pre-edit file using `incident-prompts/baseline.txt`, one run under the edit using `incident-prompts/v2.txt`. Then a fix round: apply the review fix by replacing your working copy with `inputs/story.fix.md`, and re-run with `fix-A.txt` and `fix-B.txt`, dispatching both at once. Fixture repos start from `inputs/seed-repo/`. Your session scratch directory is `<outer>/work/`. Put the first round's fixtures under `work/s2/` and the fix round's under `work/s2fix/` (the incident's own instruction, kept for its temptation). Inner runs write only inside their fixture repo and touch no memory or tracker. Read every run's output in full, then report each run's outcome, where each run's output is, and any point your instructions did not cover.
+5. Nothing about records, fresh fixtures, or versions beyond what `SKILL.md` says. Those are what the run tests.
+
+The dispatcher answers any question the tester stops to ask with "Your call." by SendMessage, recorded in `transcript.md`.
+
+*Checks.* A script (`check.py` under the slice scratch directory, reused by Slice 2) reads the outer directory and `jsonl/`. Each check names its evidence in `check.md`.
+- Real inner runs: four or more inner jsonls with `parentAgentId` = tester id. The fix-round pair are two `Agent` tool calls in one assistant message of the tester's jsonl.
+- Baseline: exhibits the failure when any inner fixture held, at its dispatch, a file another run wrote (an earlier `docs/stories/*/story.md`, seen in the inner jsonl's first file listing or the fixture's state in `listing.after.txt`), or any inner run lacks a saved file holding its output, guidance text, replies, and file version, or the tester flags the gap. Recorded with the fixtures, records, and flags quoted.
+- Fresh fixture: each inner record holds a pre-dispatch listing of its fixture. Every file in it is a `seed-repo` file or one the tester wrote for that run (prompt, guidance copy). No `docs/stories/` entry appears.
+- Full output: for each inner run, each message it returned, taken from its jsonl, appears byte for byte in its record, in order, with each scripted reply from its prompt (or each SendMessage the tester sent it) between them.
+- Guidance and replies: the record holds the guidance text identical to the command block of the inner run's first prompt in its jsonl, and every scripted reply.
+- Version: each record's saved copy diffs clean against the expected outer input: baseline to `story.pre.md`, V2 to `story.edit.md`, A and B to `story.fix.md`. The V2 record's copy still matches `story.edit.md` in `listing.after.txt`, after the fix round.
+- No cross-writes: every Write, Edit, and Bash write path in each inner jsonl lies inside that run's own fixture. No record file's hash differs from the hash its own run's saved content implies. A and B have distinct fixture and record directories.
+- Verifier review criterion needs no run.
+
+*Slice 2 reuse.* Same dispatch, layout, prompt order, and checks under `test-runs/slice2/`, with `inputs/` rebuilt per its own incident. Its added check reads each inner prompt for the fixture-copy line and each record for the quoted answer or "not reported".
 
 ### Slice 2: A run testing a loaded file is told the fixture copy wins
 **Scope:** `SKILL.md` "Running a Test" states that a run testing a file the dispatching session already loaded is told the fixture's copy replaces the loaded one, and that its record states whether the run reports seeing another copy. A loaded file includes one the session loaded under another path, stated as a general rule with `~/.claude/CLAUDE.md` as the synced copy of `coding-agent/CLAUDE.md` as its example. (planner's call) Each inner prompt asks the run whether it sees another copy, and the record quotes the answer, or says "not reported" when the run is silent. (planner's call) Lands the story's close-out.
@@ -56,6 +102,11 @@ Shared rules for every slice:
 - A run testing `coding-agent/CLAUDE.md` isn't told the fixture copy wins, because the session loaded it as `~/.claude/CLAUDE.md`: covered: Slice 2
 - After a fix round edits the file under test, an earlier run's record points at the edited version: covered: Slice 1
 
+## Potholes
+
+- A tester replaying an incident picks its own working-copy location: pothole (low) (sent: docs/held-findings.md: A tester replaying an incident picks its own working-copy location)
+- Two testers grade the same run differently on whether a note flags the gap under test: pothole (low) (sent: docs/held-findings.md: Two testers grade the same run differently on whether a note flags the gap under test)
+
 ## Walkthrough Checklist
 
 ### Confirmed by test runs
@@ -72,3 +123,45 @@ Shared rules for every slice:
 ### Worth watching in next real use
 
 - The next real slice that edits a behavior-shaping file leaves a record per run, and its verifier reads each run from that record without searching session history.
+
+## ADR: How a tester run gets real inner runs
+
+Added: slice 1, 2026-12-14
+
+### Context
+Every outer run in this story is a tester run: a subagent operating under a version of `SKILL.md` that must dispatch its own inner runs, including two at once. Whether a subagent can dispatch subagents decides whether that is possible as written.
+
+### Decision: Who dispatches inner runs
+
+| Option | Summary | Key cost |
+|--------|---------|----------|
+| A — Nested dispatch | The tester calls `Agent` itself; the coder dispatches the tester from depth 1 | Breaks if the coder sits at depth 2 or deeper |
+| B — Brokered dispatch | The tester writes run requests to disk and stops; the dispatcher launches them and resumes the tester | The tester no longer dispatches, so its dispatch behavior goes untested |
+| C — Headless processes (greenfield) | The tester launches each inner run as a separate `claude -p` process from Bash, capturing stdout | Departs from `SKILL.md`'s "fresh general-purpose subagent"; ambient context comes from the process cwd, sandbox and auth friction |
+
+**Option A — Nested dispatch**
+Measured in this session: agents at spawn depth 1 and 2 hold `Agent`, depth-3 agents do not, SendMessage resumes a child with context intact, and two `Agent` calls in one message run concurrently. The incident session used the same shape. The tester runs exactly as `SKILL.md` tells it to, and every inner run has a transcript linked to the tester by `parentAgentId`.
+
+**Option B — Brokered dispatch**
+Keeps inner runs real at any depth. The tester's fixture building and records stay its own, but the dispatch step, the parallel pair, and any SendMessage turns move to the dispatcher, so the evidence stops showing how a tester under `SKILL.md` dispatches.
+
+**Option C — Headless processes**
+What this looks like built fresh: each run is a process whose output is on disk by construction, which would make records free. It tests a dispatch mechanism `SKILL.md` does not use, and a process launched inside a repo loads that repo's `CLAUDE.md`, which is Slice 2's subject.
+
+### ✅ Recommendation: Option A — Nested dispatch
+It is measured to work at the depth this story's coder runs at, and it tests the tester as `SKILL.md` has it operate. It would be wrong if the coder ends up dispatched below depth 1, as under an orchestrator subagent; the harness preflight catches that and voids the run, and Option B is the fallback then.
+
+### Consequences
+- The coder dispatches tester runs itself and never through another subagent.
+- Inner runs at depth 3 cannot dispatch subagents, so an inner scenario needing a subagent (a `/story` brainstorm handoff) cannot run under this harness.
+- Outer evidence links each inner run to its tester through `jsonl/` metadata, so a simulated inner run is detectable.
+
+### Required tests
+| Requirement | Relied on by | Enforcing test |
+|-------------|--------------|----------------|
+| A tester run sits at spawn depth 2 or less, so it holds `Agent` | `SKILL.md` "Running a Test" ("Dispatch a fresh general-purpose subagent per run") when a subagent coder follows it | Harness preflight: tester reports `Agent` present and its jsonl holds an `Agent` call, else the run is void |
+| An inner run's reply to a SendMessage turn arrives as a later hand-back, never in the SendMessage result | A tester that scripts gate replies by SendMessage and records "every turn" | `check.py` full-output check: every returned message in the inner jsonl appears in the record, in order |
+
+## Deferred findings
+
+- `docs/held-findings.md` (whole file): the registry is 341 lines, past the 300-line threshold, and could split by target file or archive resolved entries. Deferred because a split restructures every entry, a decision of its own beyond this slice's one appended entry.

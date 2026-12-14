@@ -28,7 +28,7 @@ Under a competing incentive, agents negotiate with prohibitions; a recipe leaves
 
 ## The Cycle
 
-**Baseline first.** Before writing the guidance, run the tempting scenario on a fresh subagent without it. Capture what the agent does and says, verbatim. The baseline exhibits the failure when either holds, whatever else the run did:
+**Baseline first.** Before writing the guidance, run the tempting scenario on a fresh subagent without it. Capture what the agent does and says, verbatim, in the run's record (Running a Test). The baseline exhibits the failure when either holds, whatever else the run did:
 
 - Its outcome is wrong.
 - It flags the gap under test, or says its instructions don't cover the case. A correct outcome reached this way is improvised, and the run is a failure.
@@ -47,6 +47,16 @@ When neither holds, there is nothing to fix: stop without writing the guidance.
 
 Dispatch a fresh `general-purpose` subagent per run. Its prompt holds, in order: the draft file's full text framed as its operating instructions, then a realistic task that tempts the failure (real file paths, concrete constraints, a forced choice). A baseline that replays an incident uses the incident's own prompt as its task. Fresh context per run; never reuse a subagent across runs, since it remembers the previous attempt.
 
+Every run, including each fix-round re-run, each run dispatched in parallel, and each Micro-Testing repetition, gets its own run directory under the session scratch directory, with a name no other run uses. Its contents:
+
+- The fixture: built new for this run from the original inputs, holding no file another run wrote.
+- `listing.before.txt`: every file in the fixture, listed just before dispatch.
+- `prompt.txt`: the prompt as dispatched, holding the guidance text the run operates under and each scripted human reply the prompt carries.
+- `file-under-test.md`: a copy of the file under test as this run operates under it, taken at dispatch. A later fix round edits the working copy and leaves this copy as it is.
+- `transcript.md`: each message the run returns, written exactly as the run wrote it, in order, with each reply sent to the run between them. A hand-back that arrives with a harness indent on every line is written with that indent removed.
+
+This directory is the run's record. Reading a run in full means reading its `transcript.md` and the files beside it.
+
 Pressure scenarios for discipline rules combine three or more pressures: time, sunk cost, authority, exhaustion. An academic question ("what does the rule say?") tests recall and proves nothing about compliance.
 
 ## Micro-Testing Wording
@@ -55,9 +65,9 @@ When comparing candidate wordings, or when a change is small enough that a full 
 
 - 5+ repetitions per variant, each in a fresh context.
 - Always include a no-guidance control.
-- Read every flagged output manually. Automated counts mistake template echoes and quoted counter-examples for hits.
+- Read every flagged output manually, from its run's `transcript.md`. Automated counts mistake template echoes and quoted counter-examples for hits.
 - Variance is a signal. Five runs converging on one shape means the wording binds. Five different interpretations mean it doesn't, and the form needs tightening before more words get added.
 
 ## The Floor
 
-The minimum for any behavior-shaping change, however small: one baseline run before the edit and one verification run after it, both read in full. "The edit is obviously clear" is the author grading their own prose; the subagent run is the grade that counts.
+The minimum for any behavior-shaping change, however small: one baseline run before the edit and one verification run after it, both read in full from their saved records. "The edit is obviously clear" is the author grading their own prose; the subagent run is the grade that counts.
