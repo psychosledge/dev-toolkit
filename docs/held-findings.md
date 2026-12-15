@@ -397,3 +397,11 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **Baselines:** 2026-12-15, 1 gate-fixture run under the unedited files listed both potholes with their user action at the gate and after the send. The fixture's lines carried the action, and the gate copies line text verbatim.
 - **Resume when:** a real `/plan` gate or pothole send shows a pothole without the user action its line named.
 - **From:** story pothole-lists-name-the-user-action, closed with no change.
+
+## The run reports an edit rejected in the developer's checkout when a background slice updates `plan.md` after landing
+
+- **File:** coding-agent/commands/slice.md, Step 4 plan update
+- **Priority:** high
+- **Modes:** Step 4 updates `plan.md` in the main checkout after the worktree return. A background job whose session rules reject edits in the shared checkout may still block that write after the session leaves the worktree, so the plan update fails or the run improvises where to write it.
+- **Resume when:** a real background slice's post-landing `plan.md` update is rejected or written somewhere other than the main checkout.
+- **From:** story background-slice-runs-in-a-worktree.
