@@ -1,5 +1,6 @@
 # In-flight stories
 
+- `background-slice-runs-in-a-worktree`
 - `test-runs-show-what-they-claim-to-test`
 - `review-numbers-match-what-is-shown`: after `test-runs-show-what-they-claim-to-test`
 - `skipped-findings-have-their-own-heading`: after `review-numbers-match-what-is-shown`
