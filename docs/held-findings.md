@@ -387,3 +387,11 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **Modes:** a failure mode that only affects how the plan's own work is built or tested takes a Review Focus pothole line instead of becoming a criterion in the slice it affects.
 - **Resume when:** a real `/plan` lists a build or test hazard as a pothole, or a real verifier report or `/code-review` run lists such a pothole.
 - **From:** story potholes-a-real-user-can-reach.
+
+## The plan gate shows a made-up user action for a pothole when a developer replans a story whose `plan.md` predates the user-action line shape
+
+- **File:** coding-agent/commands/plan.md, approval-gate Potholes template; coding-agent/agents/planner.md, Step 7 replan carry-over
+- **Priority:** low
+- **Modes:** a pothole line written before the `when <ordinary user action>` shape has no user action, and no guidance says how the gate lists it, so a run invents one to fill the template.
+- **Resume when:** a real `/plan` replan lists an older pothole line with a user action its `plan.md` line never named.
+- **From:** story pothole-lists-name-the-user-action.
