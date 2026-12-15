@@ -388,10 +388,12 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **Resume when:** a real `/plan` lists a build or test hazard as a pothole, or a real verifier report or `/code-review` run lists such a pothole.
 - **From:** story potholes-a-real-user-can-reach.
 
-## The plan gate shows a made-up user action for a pothole when a developer replans a story whose `plan.md` predates the user-action line shape
+## The plan gate drops a pothole's user action
 
-- **File:** coding-agent/commands/plan.md, approval-gate Potholes template; coding-agent/agents/planner.md, Step 7 replan carry-over
+- **File:** coding-agent/commands/plan.md, approval-gate Potholes template; coding-agent/skills/tracking/SKILL.md, Sending potholes step 4 example
 - **Priority:** low
-- **Modes:** a pothole line written before the `when <ordinary user action>` shape has no user action, and no guidance says how the gate lists it, so a run invents one to fill the template.
-- **Resume when:** a real `/plan` replan lists an older pothole line with a user action its `plan.md` line never named.
-- **From:** story pothole-lists-name-the-user-action.
+- **Modes:** the gate's `P` template and the sent-pothole example show only `<what a user would see>`, so a run could list a pothole, or annotate a sent one, without the `when <ordinary user action>` clause its Review Focus line names.
+- **Proposed fix:** the gate template reads `P1. (high) <what a user would see> when <ordinary user action>`, matching `code-review.md` Step 4, and the step 4 example carries a user action with a reference whose title equals the line's text.
+- **Baselines:** 2026-12-15, 1 gate-fixture run under the unedited files listed both potholes with their user action at the gate and after the send. The fixture's lines carried the action, and the gate copies line text verbatim.
+- **Resume when:** a real `/plan` gate or pothole send shows a pothole without the user action its line named.
+- **From:** story pothole-lists-name-the-user-action, closed with no change.
