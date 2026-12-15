@@ -388,6 +388,30 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **Resume when:** a real `/plan` lists a build or test hazard as a pothole, or a real verifier report or `/code-review` run lists such a pothole.
 - **From:** story potholes-a-real-user-can-reach.
 
+## Review passes a slice built on a misread criterion
+
+- **File:** coding-agent/agents/verifier.md, Step 1 and Acceptance Criteria Verification
+- **Priority:** low
+- **Modes:** the coder misreads an acceptance criterion, writes tests and code that agree on the wrong reading, and the verifier passes the slice because a test exists for each criterion.
+- **Resume when:** a real slice lands with a criterion built to a reading the developer did not intend, and its review passed it.
+- **From:** story review-catches-a-misread-criterion, card at `git show c3f65db:docs/stories/review-catches-a-misread-criterion/story.md`.
+
+## A workspace-wide expectation is missed because no card restated it
+
+- **File:** coding-agent/agents/planner.md, Step 3; workloop-config memory
+- **Priority:** low
+- **Modes:** a rule every story in a workspace follows, such as "errors are logged," is left off a story's card, the plan omits it, and the work needs rework.
+- **Resume when:** a real story lands without a workspace-wide expectation and needs rework for it.
+- **From:** story implied-scope-for-every-story, card and design at `git show c3f65db:docs/stories/implied-scope-for-every-story/story.md` and `design.md`.
+
+## Demo prep hides deliberate exclusions and rough edges
+
+- **File:** coding-agent/skills/demo-prep/SKILL.md
+- **Priority:** low
+- **Modes:** demo prep shows what a story added but not what it left out on purpose or its top known rough edges, so stakeholders can't react to them.
+- **Resume when:** a real demo's stakeholder feedback misses, or asks about, an exclusion or rough edge the demo notes left out.
+- **From:** story demo-notes-show-scope-and-rough-edges, card and design at `git show c3f65db:docs/stories/demo-notes-show-scope-and-rough-edges/story.md` and `design.md`.
+
 ## The plan gate drops a pothole's user action
 
 - **File:** coding-agent/commands/plan.md, approval-gate Potholes template; coding-agent/skills/tracking/SKILL.md, Sending potholes step 4 example
