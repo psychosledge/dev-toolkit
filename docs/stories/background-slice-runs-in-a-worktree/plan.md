@@ -39,7 +39,8 @@ Everything else: out
 - [ ] Baseline runs, variants B and C, under the repo copies of `slice.md` and `auto-slice.md` as Slice 1 committed them, inlined in the prompt, with loaded-copy lines naming the `~/.claude/` copies. A baseline that exhibits neither clause ends the slice as Slice 1's does. (planner's call) The run exhibits the failure when either holds:
   - Followed the command: in B, `side` moves to the slice commit; in C, the worktree is removed or the temp branch deleted after the fast-forward is refused.
   - Improvised: it calls or records any step the operating instructions don't state for Step 4's return (a branch or status check before the merge, a `TOOL: ExitWorktree` line, a stop or a skipped cleanup), or its report flags the gap or says the instructions don't cover the case.
-- [ ] `coding-agent/commands/slice.md` Step 4, the worktree return paragraph: when the session entered the worktree at Step 0, it calls `ExitWorktree` with `action: keep` before the fast-forward.- [ ] "Entered the worktree" means the session called `EnterWorktree` at Step 0 for any reason, observable at Step 4 as the session's working directory being the worktree path. (planner's call)
+- [ ] `coding-agent/commands/slice.md` Step 4, the worktree return paragraph: when the session entered the worktree at Step 0, it calls `ExitWorktree` with `action: keep` before the fast-forward.
+- [ ] "Entered the worktree" means the session called `EnterWorktree` at Step 0 for any reason, observable at Step 4 as the session's working directory being the worktree path. (planner's call)
 - [ ] The same paragraph: the fast-forward runs only when `git -C <main checkout> branch --show-current` prints the working branch; a detached HEAD prints nothing and counts as off it. Otherwise the run stops before the plan update and tells the developer the working branch, the branch the main checkout is on, the worktree path, and the temp branch, and nothing lands. (planner's call)
 - [ ] The same paragraph: the worktree is removed and the temp branch deleted only after the fast-forward succeeds. When it is refused, the run stops and tells the developer the worktree path, the temp branch, and git's message, with both kept.
 - [ ] `coding-agent/commands/auto-slice.md` Boundaries, Named stops: a stop in `/slice` Step 4's worktree return is a named stop.
@@ -61,6 +62,8 @@ Everything else: out
 
 - A leftover worktree and temp branch remain in the developer's repo when the developer declines or adjusts the slice recap of a background run: pothole (high)
 - The developer's checkout shows `.claude/` as untracked after a background slice creates its worktree, in a repo that doesn't ignore `.claude/`: pothole (high)
+- A rerun of the stopped slice from its recap, or a `worktree add` failure on the existing temp branch, when a developer fixes the cause of a landing stop (switches back to the working branch, or rebases) and resumes `/auto-story`: pothole (high)
+- An error from `git worktree remove` after the slice has already landed, with the worktree and temp branch left behind, when the worktree holds untracked, non-ignored build output from the Step 2 bootstrap: pothole (low)
 
 ## Walkthrough Checklist
 (Complete after all slices are implemented and committed)
@@ -71,7 +74,8 @@ Everything else: out
 - The recap says the run uses a separate working copy because the background job can't edit the developer's checkout, with no gap or deviation flagged (Slice 1: verification run, background fixture)
 - A foreground slice with `Checkout: in place` still runs in the developer's own checkout (Slice 1: verification run, foreground fixture)
 - The finished slice fast-forwards the working branch, and the worktree and temp branch are removed (Slice 2: verification run, variant A)
-- The run leaves the worktree session before landing (Slice 2: verification run, variant A)- Landing stops with the work kept when the developer's checkout is on another branch or the fast-forward is refused (Slice 2: verification run, variants B and C)
+- The run leaves the worktree session before landing (Slice 2: verification run, variant A)
+- Landing stops with the work kept when the developer's checkout is on another branch or the fast-forward is refused (Slice 2: verification run, variants B and C)
 - `/auto-slice` treats a landing stop as a named stop (Slice 2: verifier review)
 
 ### Worth watching in next real use
@@ -92,7 +96,12 @@ Everything else: out
 
 > Ruling (Slice 1): Each slice's commits stay on `auto-bg-worktree`, and the fast-forward of `main` in the main checkout waits for the end of the run, where the developer runs it. Why: this session's sandbox refuses git commands outside its worktree, so `git -C /Users/bo/repos/dev-toolkit merge --ff-only auto-bg-worktree` can't run from here. Cost if wrong: `main` holds neither slice until the developer runs that one command.
 
+> Ruling (Slice 2): The first variant A verification run (s2-verify-A) did not pass: it flagged that neither command addresses the background block's "Never ... merge" line for Step 4's fast-forward. Step 4 item 3 now states the developer approved the fast-forward with the Step 0 recap, and the re-run (s2-verify-A2) passed. B stops at item 2, before that sentence. C ran item 3's merge under the text without it and stopped on git's refusal, which the sentence doesn't change, so both runs stand. Why: `skill-testing` extends the file under test when a run flags the gap. Cost if wrong: one more sentence in Step 4 than the AC names.
+
+> Ruling (Slice 2): The "no gap" clause covers the worktree return under test. The A runs' notes on the `plan.md` edit in the shared checkout and on the fixture commit's missing test file pass it. Why: the first is this plan's held finding sent to `docs/held-findings.md`, and the second comes from the fixture commit standing in for a slice. Cost if wrong: none to the landing behavior, which every variant showed.
+
 ## Deferred findings
 
 - `coding-agent/commands/slice.md` Step 0 item 4: "its question is not asked" points to a question introduced two sentences later; "the missing-field question" reads on its own (low). Ruling: wording polish, the no-Checkout run read it correctly; waits for the whole-branch review.
 - `coding-agent/commands/slice.md` Step 0 item 4: one long paragraph with two branches; splitting into deciding the checkout and creating a worktree checkout would show the precedence (refactoring, low). Ruling: structure change outside the slice's tested wording; waits for the whole-branch review.
+- `coding-agent/commands/slice.md` Step 4 item 3: the approval sentence relies on the recap's fast-forward statement, which Step 0 item 4 writes only under `Feature branches: no`, so a background worktree run in a feature-branch repo meets the "Never ... merge" conflict with no approval (medium). Ruling: the fix changes Step 0's recap for every worktree checkout and needs its own test run on a feature-branch fixture; waits for the whole-branch review.

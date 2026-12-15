@@ -83,7 +83,14 @@ the human and wait for approval before Step 4.
 
 **Step 4 — Plan update**
 
-If the slice ran in a worktree (Step 0), return to the main checkout first: fast-forward the working branch from the temp branch with `git -C <main checkout> merge --ff-only <temp-branch>`, then remove the worktree with `git -C <main checkout> worktree remove <path>` and delete the temp branch. The plan update below happens in the main checkout.
+If the slice ran in a worktree (Step 0), return to the main checkout first, in this order:
+
+1. When the session entered the worktree at Step 0 (its working directory is the worktree path), call `ExitWorktree` with `action: keep`.
+2. Run `git -C <main checkout> branch --show-current`. When it prints anything other than the working branch, or nothing (a detached HEAD), stop before the plan update. Tell the developer the working branch, the branch the main checkout is on, the worktree path, and the temp branch. Nothing lands, and the worktree and temp branch stay.
+3. Fast-forward the working branch from the temp branch with `git -C <main checkout> merge --ff-only <temp-branch>`. The developer approved this fast-forward when they approved the Step 0 recap that states it. When git refuses, stop before the plan update. Tell the developer the worktree path, the temp branch, and git's message. The worktree and temp branch stay.
+4. After the fast-forward succeeds, remove the worktree with `git -C <main checkout> worktree remove <path>` and delete the temp branch with `git -C <main checkout> branch -d <temp-branch>`.
+
+The plan update below happens in the main checkout.
 
 After the commit, update `docs/stories/<slug>/plan.md` for this slice:
 
