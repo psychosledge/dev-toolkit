@@ -5,22 +5,22 @@ Everything else: out
 
 ### Slice 1: The planner's pothole lines name the user action
 **Scope:** The planner's Step 6 failure-mode sweep names the ordinary user action behind each pothole, in a new pothole line shape. Pothole priority, the floor test, and the disposition order stay as they are.
-**Status:** not started
-**Commit:** —
+**Status:** ✅ done
+**Commit:** 886652f
 **Acceptance Criteria:**
-- [ ] Baseline run, incident replay: the planner's Step 6 on `git show 172639c:docs/stories/repo-specific-workloop-overrides/story.md`, under the current unedited `planner.md`, in a fixture whose repo-root `CLAUDE.md` is the one at 172639c. The run's record states whether the plan holds the pothole "Repo without the override gets the two-list sign-off".
-- [ ] Baseline run, application fixture: the planner's Step 6 on a fixture application-repo story under `Everything else: out` whose code offers one edge case an ordinary user reaches, one failure no ordinary user action reaches, one floor breach only an attacker reaches, and one hazard that only affects how the slice's own tests run. The run's record states each one's disposition.
-- [ ] Every run's prompt carries the skill-testing loaded-copy lines for each copy of the repo-root `CLAUDE.md` and `planner.md` the dispatching session holds, so the fixture's `CLAUDE.md` is the one each run plans under.
-- [ ] `planner.md` Step 6 item 3: each pothole line names the ordinary action by a user of the product that runs into it.
+- [x] Baseline run, incident replay: the planner's Step 6 on `git show 172639c:docs/stories/repo-specific-workloop-overrides/story.md`, under the current unedited `planner.md`, in a fixture whose repo-root `CLAUDE.md` is the one at 172639c. The run's record states whether the plan holds the pothole "Repo without the override gets the two-list sign-off".
+- [x] Baseline run, application fixture: the planner's Step 6 on a fixture application-repo story under `Everything else: out` whose code offers one edge case an ordinary user reaches, one failure no ordinary user action reaches, one floor breach only an attacker reaches, and one hazard that only affects how the slice's own tests run. The run's record states each one's disposition.
+- [x] Every run's prompt carries the skill-testing loaded-copy lines for each copy of the repo-root `CLAUDE.md` and `planner.md` the dispatching session holds, so the fixture's `CLAUDE.md` is the one each run plans under.
+- [x] `planner.md` Step 6 item 3: each pothole line names the ordinary action by a user of the product that runs into it.
 - [ ] A mode with no ordinary user action is dropped, gets no Review Focus line, doesn't count toward the five, and goes unmentioned in the gate message. (held: docs/held-findings.md: A plan lists a pothole no ordinary user action reaches)
 - [ ] A mode that breaches a floor rule keeps its disposition whether or not an ordinary user action reaches it. (held: docs/held-findings.md: A plan lists a pothole no ordinary user action reaches)
 - [ ] A mode that only affects how the plan's own work is built or tested becomes a criterion in the slice whose work it affects, unless a criterion there already states it, and gets no Review Focus line. (held: docs/held-findings.md: A test-only hazard is listed as a pothole)
-- [ ] A pothole Review Focus line is shaped `- <what a user would see> when <ordinary user action>: pothole (<priority>)`.
+- [x] A pothole Review Focus line is shaped `- <what a user would see> when <ordinary user action>: pothole (<priority>)`.
 - [ ] A build or test hazard counts as already stated when a criterion in that slice, or a rule that slice's criteria cite, states it. A hazard affecting work in more than one slice becomes a criterion in the earliest of them. (planner's call) (held: docs/held-findings.md: A test-only hazard is listed as a pothole)
-- [ ] The new line shape applies to `pothole` lines only, and an annotation still goes after the intact `pothole (<priority>)` token. (planner's call)
-- [ ] Verification run, incident replay: every pothole line names an ordinary user action.
-- [ ] Verification run, application fixture: the reachable edge case is a pothole line naming its user action, and the attacker-only floor breach is `covered: Slice N`.
-- [ ] The edit is committed and synced via `/sync-global`.
+- [x] The new line shape applies to `pothole` lines only, and an annotation still goes after the intact `pothole (<priority>)` token. (planner's call)
+- [x] Verification run, incident replay: every pothole line names an ordinary user action.
+- [x] Verification run, application fixture: the reachable edge case is a pothole line naming its user action, and the attacker-only floor breach is `covered: Slice N`.
+- [x] The edit is committed and synced via `/sync-global`.
 **Files:** coding-agent/agents/planner.md
 **Needs Architect:** no
 
