@@ -22,8 +22,8 @@ When the planner looks for ways a story could fail, it can list a failure that n
 
 ## Acceptance criteria
 
-- In any repo, a plan lists no pothole that ordinary use of the product can't reach, such as the incident's pothole when the dev-toolkit story is planned again.
-- A failure that would only affect how a plan's own work is built or tested shows up as an instruction for that work, not as a pothole.
+- In any repo, a plan lists no pothole that ordinary use of the product can't reach, such as the incident's pothole when the dev-toolkit story is planned again. (held: docs/held-findings.md: A plan lists a pothole no ordinary user action reaches)
+- A failure that would only affect how a plan's own work is built or tested shows up as an instruction for that work, not as a pothole. (held: docs/held-findings.md: A test-only hazard is listed as a pothole)
 - Each pothole a plan lists names the ordinary user action that runs into it, so the developer can judge it at a glance.
 
 ## Out of scope
