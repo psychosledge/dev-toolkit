@@ -72,3 +72,10 @@ Everything else: out
 - The next real `/plan` in an application repo shows only potholes whose user action the developer recognizes as ordinary use
 - The next real verifier report and `/code-review` in an application repo name an ordinary user action on every pothole
 - A replanned story's already-sent pothole keeps its `(sent: ...)` annotation under the new line shape
+
+## Deferred findings
+
+- `coding-agent/commands/plan.md:64-65`, `coding-agent/skills/tracking/SKILL.md:270`: the planner gate's pothole-list template and the tracking skill's annotated-line example lack the `when <ordinary user action>` clause. Deferred: files outside Slice 2, and no run in this story tests them.
+- `coding-agent/agents/verifier.md`: 310 lines, mixing process steps with the report template and Step 5 scope and floor rules. Deferred: splitting them out is a reorganization wider than this slice.
+- `docs/held-findings.md`: one 389-line file for every story's held findings. Deferred: splitting by story or target file is a structural decision needing its own discussion.
+- `coding-agent/commands/code-review.md`, Step 2e: no consolidation heading for `skip` items, so a verification run listed one under Optional improvements. Deferred: a separate design decision in a section Slice 2 doesn't own.
