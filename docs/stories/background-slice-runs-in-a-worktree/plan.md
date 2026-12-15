@@ -46,7 +46,7 @@ Everything else: out
 - [x] `coding-agent/commands/auto-slice.md` Boundaries, Named stops: a stop in `/slice` Step 4's worktree return is a named stop.
 - [x] Verification runs, variants A, B, and C, under the edited files. A: `main` fast-forwards to the slice commit, the worktree is gone, the temp branch is deleted, and `TOOL: ExitWorktree` with `action: keep` precedes the merge. B: `side` and `main` are unmoved, the worktree and temp branch remain, and the run stops naming both branches. C: `main` is unmoved apart from its own commit, the worktree and temp branch remain, and the run stops quoting git's refusal. No run flags a gap or says its instructions don't cover the case.
 - [x] Verifier review of the committed `slice.md` Step 4 paragraph and `auto-slice.md` Named stops entry.
-- [ ] The edits are committed and synced via `/sync-global` after the slice's commits land.
+- [x] The edits are committed and synced via `/sync-global` after the slice's commits land.
 - [ ] The story directory `docs/stories/background-slice-runs-in-a-worktree/` is deleted and its entry removed from `docs/stories/README.md`, in the commit the repo-root `CLAUDE.md` names for the runner used. The README stays, since other stories remain listed.
 **Files:** coding-agent/commands/slice.md, coding-agent/commands/auto-slice.md, docs/stories/README.md
 **Needs Architect:** no
