@@ -1,8 +1,10 @@
 # In-flight stories
 
+- `pothole-lists-name-the-user-action`
 - `test-runs-show-what-they-claim-to-test`
 - `review-numbers-match-what-is-shown`: after `test-runs-show-what-they-claim-to-test`
-- `each-pothole-comes-with-a-recommendation`: after `potholes-a-real-user-can-reach`, `test-runs-show-what-they-claim-to-test`, and `review-numbers-match-what-is-shown`
+- `skipped-findings-have-their-own-heading`: after `review-numbers-match-what-is-shown`
+- `each-pothole-comes-with-a-recommendation`: after `test-runs-show-what-they-claim-to-test` and `review-numbers-match-what-is-shown`
 - `review-catches-a-misread-criterion`
 - `implied-scope-for-every-story`
 - `demo-notes-show-scope-and-rough-edges`
