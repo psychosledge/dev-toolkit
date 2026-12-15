@@ -7,4 +7,5 @@
 - `review-catches-a-misread-criterion`
 - `implied-scope-for-every-story`
 - `demo-notes-show-scope-and-rough-edges`
+- `background-replan-from-latest-trunk`
 - `retire-the-ledger-contract-format`: on hold, the client project on `Enabled: yes` may be extended
