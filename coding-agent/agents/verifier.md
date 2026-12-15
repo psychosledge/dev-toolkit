@@ -192,6 +192,8 @@ Findings go under Issues. They are an unmet criterion (also a blocker), a qualit
 
 A completeness gap is an input, case, or failure mode outside the criteria that the code leaves unhandled and that breaches no floor rule, such as an error on an empty file, including when the error is raised in written code. A completeness gap a card exclusion covers goes unreported. Otherwise it is an Issue under `Everything else: in` and a `## Potholes` line under `Everything else: out`.
 
+Each `## Potholes` line is shaped `- <what a user would see> when <ordinary user action> (priority: high|medium|low)`, naming the ordinary action by a user of the product that runs into it, such as `- The upload page shows an error when a user submits the form with no file attached (priority: medium)`.
+
 A pothole's priority follows three anchors:
 - **high:** the demo audience hits it walking the story's own path.
 - **medium:** common use outside that path.
@@ -229,7 +231,7 @@ When the repo's `CLAUDE.md` states a pothole priority rule, it replaces these an
 
 ## Potholes
 (omit when empty)
-- <what a user would see> (priority: high|medium|low)
+- <what a user would see> when <ordinary user action> (priority: high|medium|low)
 
 ## Refactoring Suggestions
 1. [Specific actionable improvement] (priority: high/medium/low)

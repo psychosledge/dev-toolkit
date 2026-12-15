@@ -374,16 +374,16 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 
 ## A plan lists a pothole no ordinary user action reaches
 
-- **File:** coding-agent/agents/planner.md, Step 6 item 3
+- **File:** coding-agent/agents/planner.md, Step 6 item 3; coding-agent/agents/verifier.md, Step 5; coding-agent/commands/code-review.md, Step 2c item 9
 - **Priority:** low
 - **Modes:** a pothole line must name an ordinary user action, but the sweep states nothing for a mode with none, so a pothole only an unusual setup reaches can still take a Review Focus line. The real `/plan` at 172639c listed one, "Repo without the override gets the two-list sign-off". Four replays of that story (two under current planner.md, two under planner.md at 172639c) never listed it. When resumed, the drop rule ships with a rule that a floor-breaching mode keeps its disposition whether or not an ordinary user action reaches it.
-- **Resume when:** a real `/plan` after this story lists a pothole no ordinary user action reaches.
+- **Resume when:** a real `/plan` after this story lists a pothole no ordinary user action reaches, or a real verifier report or `/code-review` run lists such a pothole.
 - **From:** story potholes-a-real-user-can-reach.
 
 ## A test-only hazard is listed as a pothole
 
-- **File:** coding-agent/agents/planner.md, Step 6 item 3
+- **File:** coding-agent/agents/planner.md, Step 6 item 3; coding-agent/agents/verifier.md, Step 5; coding-agent/commands/code-review.md, Step 2c item 9
 - **Priority:** low
 - **Modes:** a failure mode that only affects how the plan's own work is built or tested takes a Review Focus pothole line instead of becoming a criterion in the slice it affects.
-- **Resume when:** a real `/plan` lists a build or test hazard as a pothole.
+- **Resume when:** a real `/plan` lists a build or test hazard as a pothole, or a real verifier report or `/code-review` run lists such a pothole.
 - **From:** story potholes-a-real-user-can-reach.
