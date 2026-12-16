@@ -429,6 +429,8 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **Modes:** Step 4 updates `plan.md` in the main checkout after the worktree return. A background job whose session rules reject edits in the shared checkout may still block that write after the session leaves the worktree, so the plan update fails or the run improvises where to write it.
 - **Resume when:** a real background slice's post-landing `plan.md` update is rejected or written somewhere other than the main checkout.
 - **From:** story background-slice-runs-in-a-worktree.
+- **Baselines:** 2026-12-16, background `/slice` of test-runs-show-what-they-claim-to-test Slice 1 in a trunk repo. The slice commit cc26cbc landed on main by fast-forward and the worktree was removed. The Step 4 edit to `plan.md` in the main checkout was refused with "This background session hasn't isolated its changes yet. Call EnterWorktree first". The run made a second worktree off main, committed the Status, Commit, and AC update there as 6f9246a, and fast-forwarded main again.
+- **Proposed fix:** when the slice ran in a worktree, make the Step 4 `plan.md` update on the temp branch as a second commit after the slice commit, then run the worktree return once, so the plan update lands with the slice and nothing is edited in the main checkout.
 
 ## A background slice in a feature-branch repo flags or refuses the landing fast-forward
 
