@@ -12,16 +12,16 @@ Story: `docs/stories/test-runs-show-what-they-claim-to-test/story.md`, whose `##
 
 ### Slice 1: Replays run under the incident's guidance and every record names its version
 **Scope:** `.claude/skills/skill-testing/SKILL.md`, "Replay a recorded incident" and the run record list under "Running a Test". An incident replay operates under the file under test as it stood at the incident, and every run's record names the version of the file under test it ran under. Isolation from in-flight edits (Slice 2) and outside-instruction grading (Slice 3) are unchanged.
-**Status:** not started
-**Commit:** —
+**Status:** ✅ done
+**Commit:** cc26cbc
 **Acceptance Criteria:**
-- [ ] A baseline run under the pre-edit `SKILL.md` replays the potholes-a-real-user-can-reach Slice 1 incident replay setup (incident at 172639c, `coding-agent/agents/planner.md` later changed by 776404e and 886652f), rebuilt from `baseline-incident` and `verify-incident` in the incident records. Its record shows whether the replay ran under current `planner.md`.
-- [ ] An incident replay operates under the file under test as it stood at the incident's commit. Other files the run reads are not pinned to the incident's time.
-- [ ] The tester builds the replay's copy from git, such as `git show <incident commit>:<path>`, into the run's fixture. (planner's call)
-- [ ] An incident replay's record lists each commit after the incident that changed the file under test, and marks which of them touch what the incident was about, or states that none changed it. The incident's subject comes from the story's Notes. The architect settles how a tester judges "touches". (planner's call)
-- [ ] When the incident's commit can't be identified, the replay runs under the file's last commit before the incident's recorded time, or the current commit when that time is unknown. The record says so and names that version as a stand-in, named in the conversation like the replay's other stand-ins (existing: .claude/skills/skill-testing/SKILL.md, "Replay a recorded incident"). (planner's call)
-- [ ] Every run's record names the version of the file under test it ran under: a short commit hash, or the base commit's short hash followed by `with uncommitted edits`. The record's `file-under-test.md` copy matches that version (existing: .claude/skills/skill-testing/SKILL.md, "Running a Test"). The architect picks the record slot. (planner's call)
-- [ ] A verification run under the edited `SKILL.md`, on the same scenario as the baseline, runs the replay under the 172639c `planner.md`, records that version, and lists 776404e and 886652f as later commits, with 776404e marked as touching the incident's subject.
+- [x] A baseline run under the pre-edit `SKILL.md` replays the potholes-a-real-user-can-reach Slice 1 incident replay setup (incident at 172639c, `coding-agent/agents/planner.md` later changed by 776404e and 886652f), rebuilt from `baseline-incident` and `verify-incident` in the incident records. Its record shows whether the replay ran under current `planner.md`.
+- [x] An incident replay operates under the file under test as it stood at the incident's commit. Other files the run reads are not pinned to the incident's time.
+- [x] The tester builds the replay's copy from git, such as `git show <incident commit>:<path>`, into the run's fixture. (planner's call)
+- [x] An incident replay's record lists each commit after the incident that changed the file under test, and marks which of them touch what the incident was about, or states that none changed it. The incident's subject comes from the story's Notes. The architect settles how a tester judges "touches". (planner's call)
+- [x] When the incident's commit can't be identified, the replay runs under the file's last commit before the incident's recorded time, or the current commit when that time is unknown. The record says so and names that version as a stand-in, named in the conversation like the replay's other stand-ins (existing: .claude/skills/skill-testing/SKILL.md, "Replay a recorded incident"). (planner's call)
+- [x] Every run's record names the version of the file under test it ran under: a short commit hash, or the base commit's short hash followed by `with uncommitted edits`. The record's `file-under-test.md` copy matches that version (existing: .claude/skills/skill-testing/SKILL.md, "Running a Test"). The architect picks the record slot. (planner's call)
+- [x] A verification run under the edited `SKILL.md`, on the same scenario as the baseline, runs the replay under the 172639c `planner.md`, records that version, and lists 776404e and 886652f as later commits, with 776404e marked as touching the incident's subject.
 **Files:** .claude/skills/skill-testing/SKILL.md
 **Needs Architect:** yes. The architect settles how a tester finds the incident's commit, what counts as a later change touching the incident's subject, and whether the version goes in a new record slot or the existing `file-under-test.md`. Each choice has alternatives that change every replay's record.
 
