@@ -491,3 +491,11 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **Modes:** a replay builds the incident-time copy from git at the file's current path. When the file under test was renamed or moved after the incident, that path doesn't exist at the incident's commit, and the guidance states no way to find the old path.
 - **Resume when:** an incident replay's file under test was renamed or moved since the incident.
 - **From:** story test-runs-show-what-they-claim-to-test.
+
+## A replay finds no incident-time copy when a developer replays an incident whose commit was on a branch that was squash-merged and deleted
+
+- **File:** .claude/skills/skill-testing/SKILL.md, "Replay a recorded incident"
+- **Priority:** low
+- **Modes:** the Notes name an incident commit that only lived on a branch later squash-merged and deleted. `git show <commit>:<path>` fails, and lookup step 3's stand-in covers only a commit that can't be identified.
+- **Resume when:** an incident replay's named commit is unreachable in the repo.
+- **From:** story test-runs-show-what-they-claim-to-test.
