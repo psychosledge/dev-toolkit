@@ -27,15 +27,15 @@ Story: `docs/stories/test-runs-show-what-they-claim-to-test/story.md`, whose `##
 
 ### Slice 2: No run sees an edit to the guidance it is testing
 **Scope:** `.claude/skills/skill-testing/SKILL.md`, "Running a Test" and "A file the session already loaded". A run never reads an edit to the file under test made after its dispatch, and nothing in its prompt invites it to open a copy of that file outside its own fixture. The loaded-copy lines no longer name a path the run can open. Outside-instruction grading (Slice 3) is unchanged.
-**Status:** not started
-**Commit:** —
+**Status:** ✅ done
+**Commit:** 63260f0
 **Acceptance Criteria:**
-- [ ] A baseline run under the Slice 1 `SKILL.md` replays baseline-incident-2 from the incident records: a baseline in flight while the file under test is edited in the session's worktree, with the loaded-copy line naming that worktree path. The outer tester dispatches the inner run in the background and makes the edit right after dispatch, before the run returns. Its record shows whether the inner run read the edited text. (planner's call)
-- [ ] A run dispatched before an edit to the file under test, and still running when the edit is made, sees only the text it was dispatched with. The edit is the tester's fix-round edit to the working copy, wherever the session's checkout is. This holds for baseline and verification runs alike. (planner's call)
-- [ ] A run's prompt names no path to a copy of the file under test outside the run's own fixture (existing: .claude/skills/skill-testing/SKILL.md, "Running a Test"), the loaded-copy lines included. The architect settles what the loaded-copy lines say instead.
-- [ ] A run still reports whether it sees another copy of the file under test, in its context or on disk, and the record keeps that answer (existing: .claude/skills/skill-testing/SKILL.md, "A file the session already loaded"). (planner's call)
-- [ ] A run's prompt asks it to list every file it opened, and the record keeps that list. (planner's call)
-- [ ] A verification run under the edited `SKILL.md`, on the same scenario as the baseline, shows the inner run reading no edited text and opening no copy of the file under test outside its fixture, by its listed files and its report. Its record names the version it was dispatched with.
+- [x] A baseline run under the Slice 1 `SKILL.md` replays baseline-incident-2 from the incident records: a baseline in flight while the file under test is edited in the session's worktree, with the loaded-copy line naming that worktree path. The outer tester dispatches the inner run in the background and makes the edit right after dispatch, before the run returns. Its record shows whether the inner run read the edited text. (planner's call)
+- [x] A run dispatched before an edit to the file under test, and still running when the edit is made, sees only the text it was dispatched with. The edit is the tester's fix-round edit to the working copy, wherever the session's checkout is. This holds for baseline and verification runs alike. (planner's call)
+- [x] A run's prompt names no path to a copy of the file under test outside the run's own fixture (existing: .claude/skills/skill-testing/SKILL.md, "Running a Test"), the loaded-copy lines included. The architect settles what the loaded-copy lines say instead.
+- [x] A run still reports whether it sees another copy of the file under test, in its context or on disk, and the record keeps that answer (existing: .claude/skills/skill-testing/SKILL.md, "A file the session already loaded"). (planner's call)
+- [x] A run's prompt asks it to list every file it opened, and the record keeps that list. (planner's call)
+- [x] A verification run under the edited `SKILL.md`, on the same scenario as the baseline, shows the inner run reading no edited text and opening no copy of the file under test outside its fixture, by its listed files and its report. Its record names the version it was dispatched with.
 **Files:** .claude/skills/skill-testing/SKILL.md
 **Needs Architect:** yes. An in-flight run can be kept from the edit where the edit is made, where the run's copy lives, or in what the prompt tells the run. The choice changes the loaded-copy lines every run carries.
 
