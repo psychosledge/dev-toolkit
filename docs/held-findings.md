@@ -429,3 +429,57 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **Modes:** Step 4 updates `plan.md` in the main checkout after the worktree return. A background job whose session rules reject edits in the shared checkout may still block that write after the session leaves the worktree, so the plan update fails or the run improvises where to write it.
 - **Resume when:** a real background slice's post-landing `plan.md` update is rejected or written somewhere other than the main checkout.
 - **From:** story background-slice-runs-in-a-worktree.
+
+## A background slice in a feature-branch repo flags or refuses the landing fast-forward
+
+- **File:** coding-agent/commands/slice.md, Step 4 item 3; Step 0 item 4
+- **Priority:** high
+- **Modes:** Step 4 item 3 says the developer approved the fast-forward with "the Step 0 recap that states it", and Step 0 item 4 writes that statement only under `Feature branches: no`. A background worktree run in a feature-branch repo has no recap approval for the merge, and its session rules say never to merge, so the run flags the conflict, stops, or merges without approval.
+- **Proposed fix:** Step 0 item 4's recap states that Step 4 fast-forwards the working branch for any worktree checkout, keeping the trunk clause about updating the main checkout's files.
+- **Resume when:** a real background worktree slice in a `Feature branches: yes` repo flags, refuses, or merges at Step 4 without the recap stating the fast-forward.
+- **From:** story background-slice-runs-in-a-worktree, whole-branch review.
+
+## A leftover worktree and temp branch remain in the developer's repo when the developer declines or adjusts the slice recap of a background run
+
+- **File:** coding-agent/commands/slice.md, Step 0 items 4 and 5
+- **Priority:** high
+- **Modes:** item 4 creates the worktree and temp branch before item 5's recap approval. A declined or adjusted recap names no cleanup, so both stay behind or a re-recap creates a second pair.
+- **Resume when:** a real background slice leaves a worktree or temp branch behind after its recap is declined or adjusted.
+- **From:** story background-slice-runs-in-a-worktree.
+
+## The developer's checkout shows `.claude/` as untracked after a background slice creates its worktree, in a repo that doesn't ignore `.claude/`
+
+- **File:** coding-agent/commands/slice.md, Step 0 item 4
+- **Priority:** high
+- **Modes:** the worktree lands at `<repo>/.claude/worktrees/<name>`. In a repo whose ignore rules don't cover `.claude/`, the developer's checkout shows it as untracked while the run is in flight, and a clean-tree check there fails.
+- **Resume when:** a real background slice in a repo without a `.claude/` ignore leaves the developer's `git status` showing it.
+- **From:** story background-slice-runs-in-a-worktree.
+
+## A resumed run reruns a stopped slice or fails on the existing temp branch after a landing stop
+
+- **File:** coding-agent/commands/slice.md, Step 0 item 4 and Step 4 worktree return; coding-agent/commands/auto-story.md, Resuming an interrupted run
+- **Priority:** high
+- **Modes:** after a Step 4 landing stop the slice's commits sit on the kept temp branch and its plan Status isn't done. When the developer fixes the cause (switches back to the working branch, or rebases) and resumes `/auto-story`, the resume rule reruns the slice from its recap, or `worktree add -b` fails because the temp branch exists. No step lands the kept branch.
+- **Resume when:** a real resumed run after a landing stop reruns the slice or fails creating its worktree.
+- **From:** story background-slice-runs-in-a-worktree.
+
+## Story records kept inside the repo collide with worktree checkouts and landing
+
+- **File:** every workloop command that reads or writes `docs/stories/<slug>/`: coding-agent/commands/slice.md, auto-slice.md, auto-story.md, plan.md, code-review.md
+- **Priority:** high
+- **Size:** large
+- **Modes:** a story's `plan.md` lives in the repo the slices change, so its updates race the slice commits. Instances:
+  - A second slice's landing is refused because slice N's uncommitted `plan.md` update in the main checkout conflicts with slice N+1's commit touching `plan.md`.
+  - `docs/held-findings.md: The run reports an edit rejected in the developer's checkout when a background slice updates `plan.md` after landing`.
+  - `docs/held-findings.md: Autonomous runs leave plan.md commit timing unstated`.
+- **Proposed fix:** assess the in-tree story setup across the toolkit as one design: where each command writes the story record, in which checkout, and when it is committed relative to slice commits and landing.
+- **Resume when:** a real multi-slice worktree run stops at landing over `plan.md`, or any listed instance shows in a real run.
+- **From:** story background-slice-runs-in-a-worktree, whole-branch review.
+
+## An error from `git worktree remove` after a slice lands, with the worktree and temp branch left behind
+
+- **File:** coding-agent/commands/slice.md, Step 4 worktree return item 4
+- **Priority:** low
+- **Modes:** `git worktree remove` refuses a worktree holding untracked, non-ignored files, such as build output from the Step 2 bootstrap. The slice has landed, but the worktree and temp branch stay and the run reports an error.
+- **Resume when:** a real worktree slice's cleanup fails after landing.
+- **From:** story background-slice-runs-in-a-worktree.

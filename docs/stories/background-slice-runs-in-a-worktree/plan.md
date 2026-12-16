@@ -60,10 +60,11 @@ Everything else: out
 
 ## Potholes
 
-- A leftover worktree and temp branch remain in the developer's repo when the developer declines or adjusts the slice recap of a background run: pothole (high)
-- The developer's checkout shows `.claude/` as untracked after a background slice creates its worktree, in a repo that doesn't ignore `.claude/`: pothole (high)
-- A rerun of the stopped slice from its recap, or a `worktree add` failure on the existing temp branch, when a developer fixes the cause of a landing stop (switches back to the working branch, or rebases) and resumes `/auto-story`: pothole (high)
-- An error from `git worktree remove` after the slice has already landed, with the worktree and temp branch left behind, when the worktree holds untracked, non-ignored build output from the Step 2 bootstrap: pothole (low)
+- A leftover worktree and temp branch remain in the developer's repo when the developer declines or adjusts the slice recap of a background run: pothole (high) (sent: docs/held-findings.md: A leftover worktree and temp branch remain in the developer's repo when the developer declines or adjusts the slice recap of a background run)
+- The developer's checkout shows `.claude/` as untracked after a background slice creates its worktree, in a repo that doesn't ignore `.claude/`: pothole (high) (sent: docs/held-findings.md: The developer's checkout shows `.claude/` as untracked after a background slice creates its worktree, in a repo that doesn't ignore `.claude/`)
+- A rerun of the stopped slice from its recap, or a `worktree add` failure on the existing temp branch, when a developer fixes the cause of a landing stop (switches back to the working branch, or rebases) and resumes `/auto-story`: pothole (high) (sent: docs/held-findings.md: A resumed run reruns a stopped slice or fails on the existing temp branch after a landing stop)
+- Story records under `docs/stories/<slug>/` inside the repo they change collide with worktree checkouts, landing, and the shared-checkout edit rule, for example a second-slice landing refused over an uncommitted `plan.md`, when a developer runs any workloop command in a repo that keeps its stories in-tree: pothole (high) (sent: docs/held-findings.md: Story records kept inside the repo collide with worktree checkouts and landing)
+- An error from `git worktree remove` after the slice has already landed, with the worktree and temp branch left behind, when the worktree holds untracked, non-ignored build output from the Step 2 bootstrap: pothole (low) (sent: docs/held-findings.md: An error from `git worktree remove` after a slice lands, with the worktree and temp branch left behind)
 
 ## Walkthrough Checklist
 (Complete after all slices are implemented and committed)
@@ -102,6 +103,5 @@ Everything else: out
 
 ## Deferred findings
 
-- `coding-agent/commands/slice.md` Step 0 item 4: "its question is not asked" points to a question introduced two sentences later; "the missing-field question" reads on its own (low). Ruling: wording polish, the no-Checkout run read it correctly; waits for the whole-branch review.
 - `coding-agent/commands/slice.md` Step 0 item 4: one long paragraph with two branches; splitting into deciding the checkout and creating a worktree checkout would show the precedence (refactoring, low). Ruling: structure change outside the slice's tested wording; waits for the whole-branch review.
-- `coding-agent/commands/slice.md` Step 4 item 3: the approval sentence relies on the recap's fast-forward statement, which Step 0 item 4 writes only under `Feature branches: no`, so a background worktree run in a feature-branch repo meets the "Never ... merge" conflict with no approval (medium). Ruling: the fix changes Step 0's recap for every worktree checkout and needs its own test run on a feature-branch fixture; waits for the whole-branch review.
+- `coding-agent/commands/slice.md` Step 4 item 3: the approval sentence relies on the recap's fast-forward statement, which Step 0 item 4 writes only under `Feature branches: no`, so a background worktree run in a feature-branch repo meets the "Never ... merge" conflict with no approval (medium). Ruling: the fix changes Step 0's recap for every worktree checkout and needs its own test run on a feature-branch fixture; waits for the whole-branch review. (sent: docs/held-findings.md: A background slice in a feature-branch repo flags or refuses the landing fast-forward)
