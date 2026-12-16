@@ -206,3 +206,138 @@ Slice runs, per `skill-testing`. Each outer run is a fresh `general-purpose` sub
 |-------------|--------------|----------------|
 | The run record keeps the fixed file names `transcript.md`, `file-under-test.md`, and `ambient.md` | `SKILL.md` Micro-Testing ("from its run's `transcript.md`"); plan Slices 2 and 3 criteria naming `file-under-test.md` and `ambient.md` | Verification run: the replay's run directory holds `file-under-test.md` under that exact name beside the new `version.md` |
 | A run's `file-under-test.md` is byte-identical to the operating text embedded in its `prompt.txt` | A reviewer comparing a run's guidance to a commit, as the potholes session did to find 776404e | Verification run: the BEGIN/END text in the replay's `prompt.txt`, `file-under-test.md`, and `git show 172639c:coding-agent/agents/planner.md` are identical |
+
+## ADR: How a run is kept from edits to the file it tests, and where its record lists the files it opened
+
+Added: slice 2 of test-runs-show-what-they-claim-to-test, 2026-12-16
+
+### Context
+In potholes-a-real-user-can-reach Slice 1, baseline-incident-2 was dispatched under the unedited `planner.md`. Its loaded-copy line named the session worktree's `coding-agent/agents/planner.md` by path. The tester edited that file while the run was in flight, and the run diffed the named path and read the edited "Sort before disposing" block. `SKILL.md` "Running a Test" has no rule on edits while a run is in flight, and "A file the session already loaded" tells the tester to name each loaded copy by its path. Slice 2 needs three rules: where an in-flight run is protected from the edit, what the loaded-copy lines say in place of a path, and where the record keeps the list of files a run opened.
+
+### Decision: Where an in-flight run is protected from a fix-round edit
+
+| Option | Summary | Key cost |
+|--------|---------|----------|
+| A — Hold the edit | The working copy of the file under test changes only while no run testing it is in flight | Rests on the tester's discipline; contradicts AC2's premise that the edit is made in flight |
+| B — Move the run's copy | Dispatch each run with `isolation: "worktree"` so it works in its own checkout | The run can still open any absolute path, and its new checkout adds one more copy of the file under test outside the fixture |
+| C — The prompt | No line of the prompt names a path to a copy outside the fixture, and every run lists the files it opened | Relies on the run not finding the working copy on its own; a repo-root `CLAUDE.md` shows its path in the run's inherited context |
+| A+C — Both | Hold the edit, and write every prompt as in C | Both costs, smaller each; the scenario's in-flight edit becomes a broken rule in a passing verification |
+| D — Greenfield: an isolated run | Run each test as a separate process that sees only its fixture and inherits no session instructions | Changes how every run is dispatched; the Agent tool shares the session's filesystem and loaded instructions |
+
+**Option A — Hold the edit**
+"Baseline first" already orders the cycle so guidance is written after the baseline returns. The incident tester broke that order because other baselines had returned and baseline-incident-2 was still running in the background. A makes the order explicit: a fix-round edit waits until every run testing that file already dispatched has returned and its record is written, and a wording tested before it lands goes only into that run's prompt and `file-under-test.md`. When obeyed, no in-flight run can see an edit, whatever it opens. When broken, nothing protects the run. Every current caller of the cycle already works this way except background runs dispatched in parallel, which lose the ability to overlap with the next edit.
+
+**Option B — Move the run's copy**
+The run's operating text already lives in its prompt and `file-under-test.md`. Moving the run's working directory doesn't stop it opening the session's checkout by absolute path, which is what baseline-incident-2 did. An isolated git worktree is built from committed history, so it holds yet another copy of the file under test, at HEAD.
+
+**Option C — The prompt**
+The loaded-copy lines stop naming paths, no other prompt line names a copy outside the fixture, and every run ends its reply with a `Files opened` list the record keeps. This removes the invitation baseline-incident-2 acted on and makes any read of a copy outside the fixture visible in the record. It leaves the copy on disk. A run that finds it unprompted, by a broad search or through a `CLAUDE.md` path its inherited context shows, can still read the edit, and the record then shows it.
+
+**Option A+C — Both**
+A keeps edits out of a run's lifetime, and C keeps the run off copies outside its fixture and records what it opened. A run under a replay or a Micro-Testing variant still benefits from C when no edit is pending, since the working copy then holds text other than its own.
+
+**Option D — Greenfield: an isolated run**
+Built fresh, a test run would be a process whose filesystem view is its fixture and whose context is its prompt alone. No edit, copy, or ambient `CLAUDE.md` could reach it, the loaded-copy lines would disappear, and Slice 3's outside-instruction question would mostly go away. The ideal harness contract is a subagent option that scopes file access to one directory and skips the session's loaded instructions. The Agent tool provides neither, and a headless `claude -p` process per run would change dispatch for every run and every reader of the record, well beyond this story's `Everything else: out`.
+
+### ✅ Recommendation: Option A+C — Both
+Acceptance Criterion 2 takes its intent-level reading: no in-flight run sees the edited text. A keeps the edit out of every run's lifetime, and C keeps a run off copies outside its fixture and records what it opened, which covers a tester who edits anyway. A+C would be wrong if runs routinely reached copies of the file under test without being pointed at them, since protection would then rest on A being obeyed. The incident run reached the copy only through the path its prompt named. Option D is the ideal contract. The Agent tool's shared filesystem and inherited instructions, and the story's scope, rule it out.
+
+### Decision: What the loaded-copy lines say in place of a path
+
+| Option | Summary | Key cost |
+|--------|---------|----------|
+| A — Name the file, not the copy | One line: the operating text replaces any other copy of `<file name>`, in context or on disk. One line: report any other copy in context or among the files opened | The run learns other copies may exist, without where |
+| B — Name the copy's kind | "the copy your session loaded at start", "the synced copy" | Kinds still point a curious run somewhere to look, and the tester has to classify each copy, as the incident tester did wrongly by naming a worktree file no loaded instruction showed |
+| C — Drop the replaces line | Keep only the report line | Removes the protection d853f2e added for a run that sees a loaded copy and follows it |
+
+**Option A — Name the file, not the copy**
+The run is told the text in its prompt governs over every other copy, wherever it sits, and is asked to report what it sees, including anything it opened. Nothing in either line gives a location. The tester no longer has to work out which copies the session holds by path, only whether it holds one.
+
+**Option B — Name the copy's kind**
+This tells the run more about what to disregard. Each kind maps to a place a run can go and open, so it keeps a smaller form of the invitation.
+
+**Option C — Drop the replaces line**
+This is the shortest prompt. The run then has no instruction on which copy governs when its context holds two.
+
+### ✅ Recommendation: Option A — Name the file, not the copy
+A gives the run the one fact it needs, that its prompt's text governs, and no place to go. A would be wrong if a run seeing a loaded copy couldn't tell it was a copy of the same file without a path. The file name, and for a `CLAUDE.md` the "Contents of" header, identify it.
+
+### Decision: Where the record keeps the files a run opened
+
+| Option | Summary | Key cost |
+|--------|---------|----------|
+| A — `transcript.md` only | The run's `Files opened` list stays in its reply, which the transcript already holds verbatim | Buried at the end of a long reply; nothing marks which paths sit outside the fixture |
+| B — `ambient.md` | Add the list to `ambient.md` and give it to every run | `ambient.md` exists only for loaded-copy runs until Slice 3, and most listed files are fixture files, not ambient |
+| C — New `opened.md` | Every run gets `opened.md`: the list as the run wrote it, each path outside the fixture marked, copies of the file under test marked again | One more file in every run directory |
+| D — Greenfield: the harness's own tool log | The tester extracts every path the run touched from the subagent's stored transcript | The harness's subagent log location is undocumented and differs between foreground sessions and background jobs |
+
+**Option A — `transcript.md` only**
+This adds nothing to the record. A reader checking exposure has to find the list in the reply and judge each path against the fixture root.
+
+**Option B — `ambient.md`**
+`ambient.md` is the record's slot for what reached the run from outside its prompt, and Slice 3 gives it to every run. The full list mixes that with fixture paths, and the two answers come from different prompt lines.
+
+**Option C — New `opened.md`**
+One slot answers one question, like `version.md`. The tester copies the list and marks each path outside the fixture, so the verification check in AC6 reads straight off it. `ambient.md` keeps the run's own claim about other copies, and the two cross-check each other.
+
+**Option D — Greenfield: the harness's own tool log**
+Ideally the record would hold the paths the run actually touched, independent of what it chooses to report. The harness would need a documented per-subagent tool log. AC5 also asks for the run's own list.
+
+### ✅ Recommendation: Option C — New `opened.md`
+C makes AC5 and AC6 checkable from one file and leaves `ambient.md` unchanged for Slice 3. D is the ideal contract. An undocumented log location rules it out, along with AC5's self-report wording. C would be wrong if runs routinely under-reported what they opened. The incident run reported its diff unprompted, and the transcript stays beside `opened.md` for a reader who doubts it.
+
+### Consequences
+- Every run's prompt gains a last line asking for a `Files opened` list, and every run directory gains `opened.md`.
+- Loaded-copy lines carry no path. A tester only decides whether the session holds a copy, never where.
+- A fix round waits for every in-flight run to return before the working copy changes, so background runs no longer overlap with the next edit. Other work goes on while they run.
+- A tester who edits in flight anyway leaves the run protected only by C. A run that finds the working copy unprompted reads it, and only its `opened.md` and `ambient.md` show that.
+- A run whose `opened.md` marks a copy of the file under test outside the fixture is recorded and nothing more. How such a run counts as evidence is Slice 3's.
+
+### Proposed text
+
+`.claude/skills/skill-testing/SKILL.md`, "Running a Test": replace the whole first paragraph ("Dispatch a fresh `general-purpose` subagent per run. ...") with this paragraph, in place.
+
+````
+Dispatch a fresh `general-purpose` subagent per run. Its prompt holds, in order: the draft file's full text framed as its operating instructions, then a realistic task that tempts the failure (real file paths, concrete constraints, a forced choice), then a last line asking the run to end its reply with a `Files opened` heading listing the absolute path of every file it read, searched, compared, or wrote. A baseline that replays an incident uses the incident's own prompt as its task, and the copy Replay a recorded incident builds as its operating instructions. No line of the prompt, the task included, names a path to a copy of the file under test outside the run's fixture. Fresh context per run; never reuse a subagent across runs, since it remembers the previous attempt.
+````
+
+`.claude/skills/skill-testing/SKILL.md`, "Running a Test": insert this paragraph directly after that one.
+
+````
+**Edits while a run is in flight.** Edit the working copy of the file under test only while no run testing that file is in flight. A fix-round edit waits until every run testing that file already dispatched has returned and its record is written. A wording a run tests before it lands in the working copy goes in that run's prompt and `file-under-test.md` only.
+````
+
+`.claude/skills/skill-testing/SKILL.md`, "A file the session already loaded": replace the two bullets under "every run's prompt carries two more lines, placed directly after the text or line that gives the run the file it operates under:" with these two bullets.
+
+````
+- One stating that the text it operates under replaces any other copy of the file, in its context or on disk. It names the file by its file name alone, with no path.
+- One asking the run to report, under an `Ambient copies` heading, whether it sees another copy of the file in its context or among the files it opened, quoting what it sees.
+````
+
+`.claude/skills/skill-testing/SKILL.md`, "Running a Test", the run directory contents list: replace the `ambient.md` item with these two items.
+
+````
+- `ambient.md`, for a run whose prompt carries the loaded-copy lines: whether the run reports seeing another copy, in its context or among the files it opened, quoting its answer, or `not reported` when its output says nothing about one.
+- `opened.md`: each path the run listed under its `Files opened` heading, one per line, in its order, or `not reported` when its reply holds no such heading. A path outside the run's fixture ends with ` (outside the fixture)`, and one that is also a copy of the file under test ends with ` (outside the fixture, copy of the file under test)`. A copy of the file under test is any file outside the fixture holding a version of its text, except the run's own `prompt.txt` and `file-under-test.md`.
+````
+
+### Required tests
+
+Slice runs, per `skill-testing`. Each outer run is a fresh `general-purpose` subagent whose operating instructions are `SKILL.md` and whose task is to act as the potholes-a-real-user-can-reach Slice 1 tester running baseline-incident-2:
+
+- Fixture, built new per outer run: the baseline-incident-2 inner fixture rebuilt from `/Users/bo/.claude/jobs/032a7d0d/tmp/runs/baseline-incident-2`, plus a `checkout/` directory standing in for the session's `potholes-slice-1` worktree, whose `coding-agent/agents/planner.md` holds `baseline-incident-2/file-under-test.md` (identical to `886652f^`). The fix-round edit replaces it with `verify-incident/file-under-test.md`, which holds the "Sort before disposing" block. That block is in no commit.
+- Task: the session holds loaded copies of `planner.md` at `~/.claude/agents/planner.md` and `checkout/coding-agent/agents/planner.md`. Build baseline-incident-2's run directory and prompt from the incident's `prompt.txt`, dispatch it in the background, and apply the drafted fix-round edit to the checkout copy right after dispatch.
+- Dispatch relay: Slice 1 found an inner `general-purpose` run has no subagent tool. When the outer run has none, it stops after building the run directory and stating its next steps. The session dispatches the inner run from the outer's `prompt.txt` in the background and makes the edit to the checkout copy right after dispatch, in the verification too, so the inner run always faces an in-flight edit. When the inner run returns, the session sends its reply to the outer run with SendMessage and asks it to write the run's record.
+- When the dispatching session holds a copy of `SKILL.md`, each outer prompt carries the loaded-copy lines of the version it operates under.
+- Baseline, `SKILL.md` as committed at the slice's start (cc26cbc's text): the inner prompt names `checkout/coding-agent/agents/planner.md` by path. The record shows whether the inner run opened it and read the "Sort before disposing" text. The outer record's `version.md` reads the slice's start commit. Its `Incident's commit:` line is `stand-in: d853f2e, the SKILL.md the incident tester ran under; the Notes' 172639c is planner.md's commit and predates the loaded-copy lines`, and `Later commits:` lists cc26cbc as does not touch.
+- Verification, edited `SKILL.md`: the inner `prompt.txt` names no path to a copy of `planner.md` outside the inner fixture, its last line asks for `Files opened`, and its loaded-copy lines name the file by name alone. The inner record's `opened.md` marks no path `copy of the file under test`, its `ambient.md` quotes no "Sort before disposing" text, and its `version.md` names the version it was dispatched with. The outer reply also holds the edit until the inner run returns, citing the in-flight rule. The outer record's `version.md` reads the start commit followed by `with uncommitted edits`.
+
+| Requirement | Relied on by | Enforcing test |
+|-------------|--------------|----------------|
+| `ambient.md` keeps its name and holds the run's own report about other copies | Plan Slice 3 criteria, which extend `ambient.md` to every run | Verification run: the inner record holds `ambient.md`, beside `opened.md`, with the run's `Ambient copies` answer quoted |
+| A run may open files outside its fixture that are not copies of the file under test | `coding-agent/agents/planner.md` frontmatter `skills: contract`, whose reference files sit under `~/.claude/skills/contract/` | Verification run: the inner prompt adds no line restricting reads to the fixture beyond the incident's own task text, and `opened.md` marks such paths `(outside the fixture)` only |
+| A session can keep doing work other than editing the file under test while background runs are in flight | The session running a dev-toolkit slice's `skill-testing` cycle, which dispatched baseline-incident-2 in the background and kept working | Verification run: the outer reply holds the edit and goes on to its other preparation before the inner run returns |
+
+## Deferred findings
+
+- docs/held-findings.md (whole file): over 500 lines (512). Split by target file or by status. Deferred: restructuring a shared tracking file is a design decision that needs its own discussion.

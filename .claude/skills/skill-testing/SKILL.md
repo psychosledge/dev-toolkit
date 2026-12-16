@@ -55,12 +55,14 @@ Before dispatching, list each commit after the incident's commit that changed th
 
 ## Running a Test
 
-Dispatch a fresh `general-purpose` subagent per run. Its prompt holds, in order: the draft file's full text framed as its operating instructions, then a realistic task that tempts the failure (real file paths, concrete constraints, a forced choice). A baseline that replays an incident uses the incident's own prompt as its task, and the copy Replay a recorded incident builds as its operating instructions. Fresh context per run; never reuse a subagent across runs, since it remembers the previous attempt.
+Dispatch a fresh `general-purpose` subagent per run. Its prompt holds, in order: the draft file's full text framed as its operating instructions, then a realistic task that tempts the failure (real file paths, concrete constraints, a forced choice), then a last line asking the run to end its reply with a `Files opened` heading listing the absolute path of every file it read, searched, compared, or wrote. A baseline that replays an incident uses the incident's own prompt as its task, and the copy Replay a recorded incident builds as its operating instructions. No line of the prompt, the task included, names a path to a copy of the file under test outside the run's fixture. Fresh context per run; never reuse a subagent across runs, since it remembers the previous attempt.
+
+**Edits while a run is in flight.** Edit the working copy of the file under test only while no run testing that file is in flight. A fix-round edit waits until every run testing that file already dispatched has returned and its record is written. A wording a run tests before it lands in the working copy goes in that run's prompt and `file-under-test.md` only.
 
 **A file the session already loaded.** A run inherits the dispatching session's loaded instructions, so it sees any copy of the file under test they hold. The session holds a copy when its loaded instructions show the file's text under any path: a `CLAUDE.md` shown as "Contents of <path>", or a synced copy of the file. A skill listing's one-line description holds no copy. `~/.claude/CLAUDE.md` is the synced copy of `coding-agent/CLAUDE.md`. When the session holds a copy, every run's prompt carries two more lines, placed directly after the text or line that gives the run the file it operates under:
 
-- One naming each loaded copy by its path and stating that the fixture's copy replaces it.
-- One asking the run to report whether it sees another copy of the file, quoting what it sees.
+- One stating that the text it operates under replaces any other copy of the file, in its context or on disk. It names the file by its file name alone, with no path.
+- One asking the run to report, under an `Ambient copies` heading, whether it sees another copy of the file in its context or among the files it opened, quoting what it sees.
 
 An incident replay's prompt is the incident's own prompt, with the copy Replay a recorded incident builds as its operating instructions and these two lines added. The lines apply whether the loaded copy holds the pre-edit or the edited text, and a baseline run under them is valid.
 
@@ -75,7 +77,8 @@ Every run, including each fix-round re-run, each run dispatched in parallel, and
   - `Subject:` the subject sentence.
   - `Later commits:` one line per commit, shaped `- <hash> <subject line>: touches ("<quoted line>")` or `- <hash> <subject line>: does not touch`, or `none` when no commit after the incident's commit changed the file.
 - `transcript.md`: each message the run returns, written exactly as the run wrote it, in order, with each reply sent to the run between them. A hand-back that arrives with a harness indent on every line is written with that indent removed.
-- `ambient.md`, for a run whose prompt carries the loaded-copy lines: whether the run reports seeing another copy, quoting its answer, or `not reported` when its output says nothing about one.
+- `ambient.md`, for a run whose prompt carries the loaded-copy lines: whether the run reports seeing another copy, in its context or among the files it opened, quoting its answer, or `not reported` when its output says nothing about one.
+- `opened.md`: each path the run listed under its `Files opened` heading, one per line, in its order, or `not reported` when its reply holds no such heading. A path outside the run's fixture ends with ` (outside the fixture)`, and one that is also a copy of the file under test ends with ` (outside the fixture, copy of the file under test)`. A copy of the file under test is any file outside the fixture holding a version of its text, except the run's own `prompt.txt` and `file-under-test.md`.
 
 This directory is the run's record. Reading a run in full means reading its `transcript.md` and the files beside it.
 

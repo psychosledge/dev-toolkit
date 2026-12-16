@@ -501,3 +501,12 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **Modes:** the Notes name an incident commit that only lived on a branch later squash-merged and deleted. `git show <commit>:<path>` fails, and lookup step 3's stand-in covers only a commit that can't be identified.
 - **Resume when:** an incident replay's named commit is unreachable in the repo.
 - **From:** story test-runs-show-what-they-claim-to-test.
+
+## A replay runs under the wrong version of the file under test when the story's Notes name the incident's commit for a different file
+
+- **File:** .claude/skills/skill-testing/SKILL.md, "Replay a recorded incident", commit lookup step 1
+- **Priority:** high
+- **Modes:** step 1 takes the commit the story's Notes name for the incident, even when the Notes name it as another file's version. Replaying baseline-incident-2 with `SKILL.md` as the file under test, step 1 picks 172639c, the incident's `planner.md` version. `SKILL.md` at 172639c predates the loaded-copy lines (d853f2e) the incident depends on, and the incident tester ran under d853f2e.
+- **Proposed fix:** step 1 counts a Notes-named commit only when the Notes name it for the file under test. Otherwise the lookup falls through to step 2 or 3.
+- **Resume when:** an incident replay's file under test differs from the file whose version the story's Notes name.
+- **From:** story test-runs-show-what-they-claim-to-test.
