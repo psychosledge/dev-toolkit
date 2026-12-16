@@ -483,3 +483,11 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **Modes:** `git worktree remove` refuses a worktree holding untracked, non-ignored files, such as build output from the Step 2 bootstrap. The slice has landed, but the worktree and temp branch stay and the run reports an error.
 - **Resume when:** a real worktree slice's cleanup fails after landing.
 - **From:** story background-slice-runs-in-a-worktree.
+
+## A replay finds no incident-time file when a developer replays an incident whose file under test was renamed or moved since
+
+- **File:** .claude/skills/skill-testing/SKILL.md, "Replay a recorded incident"
+- **Priority:** low
+- **Modes:** a replay builds the incident-time copy from git at the file's current path. When the file under test was renamed or moved after the incident, that path doesn't exist at the incident's commit, and the guidance states no way to find the old path.
+- **Resume when:** an incident replay's file under test was renamed or moved since the incident.
+- **From:** story test-runs-show-what-they-claim-to-test.
