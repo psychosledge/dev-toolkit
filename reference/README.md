@@ -17,4 +17,19 @@ Jesse Vincent's cross-harness development methodology plugin.
   - `skills/systematic-debugging/` supporting files (`root-cause-tracing.md`, `defense-in-depth.md`, `condition-based-waiting.md`)
   - `tests/systematic-debugging/pressure-scenarios/` (worked examples of pressure-scenario tests)
 
-To refresh: clone the source repo, replace this directory with the new tree minus `.git`, and update the snapshot commit and date here.
+## skill-factory/
+
+Lada Kesseler's skill-authoring workspace and the skills it produced.
+
+- Source: https://github.com/lexler/skill-factory
+- Snapshot: commit `dafc979e9d25adba45d8e4c3da3c99219b49dbf1` (2026-11-17), `.git` removed
+- License: Apache-2.0 (LICENSE file in the snapshot). `docs/knowledge/writing-for-agents/` is MIT, vendored from mattpocock/skills. `docs/knowledge/anthropic-skill-creator/` carries its own LICENSE.txt.
+- Analyzed 2026-12-16 against the coding-agent workloop. Nothing adopted yet.
+- Richest files for later exploration:
+  - `output_skills/testing/tdd/SKILL.md` and `references/zombies.md` (predictive TDD: state the expected failure or pass before every run; ZOMBIES test-case discovery; tracing a test that passed without going red)
+  - `docs/knowledge/writing-for-agents/` (completion criteria, premature completion, context pointers, when to split a document)
+  - `docs/create_evals-process.md` (assertions drafted before any run, pilot before fan-out, old-skill baseline)
+  - `output_skills/practices/hotspots/` (git-history hotspot ranking with a do-not-refactor list)
+  - `output_skills/ai/claude-code/refactoring-team/references/lenses/` (23 refactoring lenses with reviewer guides)
+
+To refresh a snapshot: clone its source repo, replace its directory with the new tree minus `.git`, and update the snapshot commit and date here.
