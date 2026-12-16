@@ -32,4 +32,20 @@ Lada Kesseler's skill-authoring workspace and the skills it produced.
   - `output_skills/practices/hotspots/` (git-history hotspot ranking with a do-not-refactor list)
   - `output_skills/ai/claude-code/refactoring-team/references/lenses/` (23 refactoring lenses with reviewer guides)
 
+## ponytail/
+
+Dietrich Gebert's "lazy senior dev" ruleset (smallest complete change), packaged for many coding-agent harnesses.
+
+- Source: https://github.com/dietrichgebert/ponytail
+- Snapshot: commit `c01848810e995f356b91dfcf5d1d24fa8c5dda67` (2026-12-14), `.git` and `assets/` (README images) removed
+- License: MIT (LICENSE file in the snapshot)
+- Analyzed 2026-12-05 at commit `ebd8654` against the coding-agent workloop. Nothing adopted yet.
+- Richest files for later exploration:
+  - `skills/ponytail/SKILL.md` (reuse ladder for the smallest complete change, "never cut" safety floor, closing line on what was skipped or not checked)
+  - `skills/ponytail-review/SKILL.md` and `skills/ponytail-audit/SKILL.md` (no concrete case, no finding; scale checks against stated expected load; four-part plain-English findings)
+  - `skills/ponytail-task-to-pr/SKILL.md` (task to PR with fresh-agent review rounds and a rejected-findings decisions list)
+  - `skills/ponytail-debt/SKILL.md` (`shortcut:` comment markers harvested into a debt ledger, flagging markers with no upgrade trigger)
+  - `benchmarks/results/2026-10-07-agentic.md` and `benchmarks/agentic/` (arm isolation, hidden checks, mutation-scored tests, blind reply judge)
+  - `benchmarks/results/2026-06-17-agentic-safety.md` (bare YAGNI prompts dropping safety guards; a hook leaking into the baseline arm)
+
 To refresh a snapshot: clone its source repo, replace its directory with the new tree minus `.git`, and update the snapshot commit and date here.
