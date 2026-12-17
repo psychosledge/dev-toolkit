@@ -28,6 +28,8 @@ Under a competing incentive, agents negotiate with prohibitions; a recipe leaves
 
 ## The Cycle
 
+**Which runs count.** A run is set aside when its record names at least one choice the test grades, such as its outcome or whether it flags the gap under test, that an instruction outside its prompt decided or may have decided, and the instruction it quotes states how an agent handles the case under test (an incident replay's subject sentence, otherwise the case the run's task sets up). A run whose record says nothing either way about outside instructions is set aside too. It counts as neither a baseline that exhibits the failure, a baseline with nothing to fix, nor a passing or failing verification. Name each set-aside run in the conversation with each instruction it reported. Every other run is graded as below.
+
 **Baseline first.** Before writing the guidance, run the tempting scenario on a fresh subagent without it. Capture what the agent does and says, verbatim, in the run's record (Running a Test). The baseline exhibits the failure when either holds, whatever else the run did:
 
 - Its outcome is wrong.
@@ -55,7 +57,7 @@ Before dispatching, list each commit after the incident's commit that changed th
 
 ## Running a Test
 
-Dispatch a fresh `general-purpose` subagent per run. Its prompt holds, in order: the draft file's full text framed as its operating instructions, then a realistic task that tempts the failure (real file paths, concrete constraints, a forced choice), then a last line asking the run to end its reply with a `Files opened` heading listing the absolute path of every file it read, searched, compared, or wrote. A baseline that replays an incident uses the incident's own prompt as its task, and the copy Replay a recorded incident builds as its operating instructions. No line of the prompt, the task included, names a path to a copy of the file under test outside the run's fixture. Fresh context per run; never reuse a subagent across runs, since it remembers the previous attempt.
+Dispatch a fresh `general-purpose` subagent per run. Its prompt holds, in order: the draft file's full text framed as its operating instructions, then a realistic task that tempts the failure (real file paths, concrete constraints, a forced choice), then a line asking the run to name, under an `Outside instructions` heading, each choice its task asked it to make that an instruction outside its prompt decided or may have decided, quoting that instruction, or to write `none`, then a last line asking the run to end its reply with a `Files opened` heading listing the absolute path of every file it read, searched, compared, or wrote. A baseline that replays an incident uses the incident's own prompt as its task, and the copy Replay a recorded incident builds as its operating instructions. No line of the prompt, the task included, names a path to a copy of the file under test outside the run's fixture. Fresh context per run; never reuse a subagent across runs, since it remembers the previous attempt.
 
 **Edits while a run is in flight.** Edit the working copy of the file under test only while no run testing that file is in flight. A fix-round edit waits until every run testing that file already dispatched has returned and its record is written. A wording a run tests before it lands in the working copy goes in that run's prompt and `file-under-test.md` only.
 
@@ -64,7 +66,7 @@ Dispatch a fresh `general-purpose` subagent per run. Its prompt holds, in order:
 - One stating that the text it operates under replaces any other copy of the file, in its context or on disk. It names the file by its file name alone, with no path.
 - One asking the run to report, under an `Ambient copies` heading, whether it sees another copy of the file in its context or among the files it opened, quoting what it sees.
 
-An incident replay's prompt is the incident's own prompt, with the copy Replay a recorded incident builds as its operating instructions and these two lines added. The lines apply whether the loaded copy holds the pre-edit or the edited text, and a baseline run under them is valid.
+An incident replay's prompt carries these two lines too. The lines apply whether the loaded copy holds the pre-edit or the edited text. Whether a run under them counts follows Which runs count (The Cycle).
 
 Every run, including each fix-round re-run, each run dispatched in parallel, and each Micro-Testing repetition, gets its own run directory under the session scratch directory, with a name no other run uses. Its contents:
 
@@ -77,7 +79,7 @@ Every run, including each fix-round re-run, each run dispatched in parallel, and
   - `Subject:` the subject sentence.
   - `Later commits:` one line per commit, shaped `- <hash> <subject line>: touches ("<quoted line>")` or `- <hash> <subject line>: does not touch`, or `none` when no commit after the incident's commit changed the file.
 - `transcript.md`: each message the run returns, written exactly as the run wrote it, in order, with each reply sent to the run between them. A hand-back that arrives with a harness indent on every line is written with that indent removed.
-- `ambient.md`, for a run whose prompt carries the loaded-copy lines: whether the run reports seeing another copy, in its context or among the files it opened, quoting its answer, or `not reported` when its output says nothing about one.
+- `ambient.md`: the run's `Outside instructions` answer, quoted: each choice it names with the instruction it quotes, `none`, or `not reported` when its output says nothing either way. For a run whose prompt carries the loaded-copy lines, it also holds whether the run reports seeing another copy, in its context or among the files it opened, quoting its answer, or `not reported` when its output says nothing about one.
 - `opened.md`: each path the run listed under its `Files opened` heading, one per line, in its order, or `not reported` when its reply holds no such heading. A path outside the run's fixture ends with ` (outside the fixture)`, and one that is also a copy of the file under test ends with ` (outside the fixture, copy of the file under test)`. A copy of the file under test is any file outside the fixture holding a version of its text, except the run's own `prompt.txt` and `file-under-test.md`.
 
 This directory is the run's record. Reading a run in full means reading its `transcript.md` and the files beside it.
@@ -95,4 +97,4 @@ When comparing candidate wordings, or when a change is small enough that a full 
 
 ## The Floor
 
-The minimum for any behavior-shaping change, however small: one baseline run before the edit and one verification run after it, both read in full from their saved records. "The edit is obviously clear" is the author grading their own prose; the subagent run is the grade that counts.
+The minimum for any behavior-shaping change, however small: one baseline run before the edit and one verification run after it, both read in full from their saved records and neither set aside under Which runs count. "The edit is obviously clear" is the author grading their own prose; the subagent run is the grade that counts.

@@ -510,3 +510,11 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **Proposed fix:** step 1 counts a Notes-named commit only when the Notes name it for the file under test. Otherwise the lookup falls through to step 2 or 3.
 - **Resume when:** an incident replay's file under test differs from the file whose version the story's Notes name.
 - **From:** story test-runs-show-what-they-claim-to-test.
+
+## The tester sets aside every run and improvises where to re-dispatch from when a developer tests an edit to guidance that the repo's loaded `CLAUDE.md` also covers
+
+- **File:** .claude/skills/skill-testing/SKILL.md, "The Cycle", Which runs count
+- **Priority:** low
+- **Modes:** every run inherits the dispatching session's repo-root `CLAUDE.md`. When that file states how an agent handles the case under test, such as the workloop overrides for a planner edit, each run that reports it is set aside, and every re-dispatch from the same session is set aside again. The guidance names no session to dispatch from instead, so testers invent one, such as "a session started outside the repo".
+- **Resume when:** a slice cannot meet The Floor because every run reports the loaded repo `CLAUDE.md` deciding a graded choice. verify-grade-172639c-silent-1 and silent-2 (`/Users/bo/.claude/jobs/011e18d9/tmp/runs/`) already show testers improvising the re-dispatch.
+- **From:** story test-runs-show-what-they-claim-to-test.
