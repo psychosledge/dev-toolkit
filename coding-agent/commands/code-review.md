@@ -182,11 +182,12 @@ Every re-ask on the last group (after "show me X", "go deep", a queued fix, or a
 - 2–3 sentence summary of the full change
 - Any remaining issues not already addressed during the walk-through:
   - **Blockers** (failing tests, unmet AC)
-  - **Owner Mode:** one numbering runs through every list below, in this order, one line per item with its label. Each item appears once, under the heading its disposition names, and keeps that disposition unless the human calls out its number.
+  - **Owner Mode:** one numbering runs through every list below, and the lists appear in this order. Each item is one bullet that opens with its number as a bold label, then its label, such as `- **#6** (fix now) ...`. An item keeps the number the walk gave it. An item first shown here takes the next number above every number given so far. Each item appears once, under the heading its disposition names, and keeps that disposition unless the human calls out its number.
   - **Owner Mode:** the fix-now queue, numbered as built during the walk, with any `covered by` or `overlaps` mark. This is the human's one look at the batch before Step 3 runs it.
   - **Owner Mode:** Optional improvements: items with no `fix now`, `defer`, `skip`, or `pothole` recommendation. Items first shown here (verifier refactoring suggestions, test coverage gaps) get their numbers here and follow the same rule, so a `fix now` one is listed under the fix-now queue and a `defer` one under Deferred.
-  - **Kill-Matrix removal candidates**, from the verifier's `## Kill-Matrix` section, one numbered line each under their own heading. **Owner Mode:** a candidate joins the fix-now queue only when the human calls out its number. **Reviewer Mode:** each candidate is a draft `Suggestion` comment.
+  - **Kill-Matrix removal candidates**, from the verifier's `## Kill-Matrix` section, one numbered line each under their own heading. **Owner Mode:** each candidate is a bullet in the one numbering's form, such as `- **#7** ...`, and joins the fix-now queue only when the human calls out its number. A candidate a queued item makes moot stays under this heading with a `covered by #N` mark and stays out of the fix-now queue. **Reviewer Mode:** each candidate is a draft `Suggestion` comment.
   - **Owner Mode:** a `Deferred (recorded in Step 3b)` heading, with each item whose disposition is `defer`, from any source.
+  - **Owner Mode:** a `Skipped` heading, with each item whose disposition is `skip`.
   - **Owner Mode:** a `Potholes` heading, with each item labeled `pothole`. Calling out a pothole's number can change its disposition.
   - Comment audit tally: comments removed (wrong), removed (weak), kept. **Reviewer Mode:** plus any bundled `Suggestion` raised here for a weak-comment pattern that recurred three or more times across the review.
   - If nothing remains: "No outstanding issues — the implementation looks clean."
@@ -208,7 +209,7 @@ The fix-now queue counts as approved once the human answers "fix" at consolidati
 
 **The fix-now queue runs as one batch, in one response:**
 1. Invoke the **coder** subagent once with every queue item, each with its exact file and issue. A `covered by #N` item goes in as context on #N. An `overlaps #N` item is listed next to #N.
-2. After the coder finishes, do one combined re-walk: for each item, show the updated code and say what changed in one line. A `covered by #N` item names the change in #N that resolved it.
+2. After the coder finishes, do one combined re-walk: for each item, open with the bold number label the fix-now queue showed, such as `**#6**`, then show the updated code and say what changed in one line. A `covered by #N` item names the change in #N that resolved it.
 3. Add the changed files to the fix session list.
 4. Ask once: "Good? Anything else to adjust?" Adjustments the human asks for run as another batch through these four steps.
 
