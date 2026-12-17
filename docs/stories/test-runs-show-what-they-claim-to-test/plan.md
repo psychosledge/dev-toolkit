@@ -65,6 +65,7 @@ Story: `docs/stories/test-runs-show-what-they-claim-to-test/story.md`, whose `##
 ## Potholes
 
 - A replay finds no incident-time copy when a developer replays an incident whose commit was on a branch that was squash-merged and deleted: pothole (low) (sent: docs/held-findings.md: A replay finds no incident-time copy when a developer replays an incident whose commit was on a branch that was squash-merged and deleted)
+- The tester sets aside every run and improvises where to re-dispatch from when a developer tests an edit to guidance that the repo's loaded `CLAUDE.md` also covers: pothole (low) (sent: docs/held-findings.md: The tester sets aside every run and improvises where to re-dispatch from when a developer tests an edit to guidance that the repo's loaded `CLAUDE.md` also covers)
 
 ## Walkthrough Checklist
 
