@@ -518,3 +518,11 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **Modes:** every run inherits the dispatching session's repo-root `CLAUDE.md`. When that file states how an agent handles the case under test, such as the workloop overrides for a planner edit, each run that reports it is set aside, and every re-dispatch from the same session is set aside again. The guidance names no session to dispatch from instead, so testers invent one, such as "a session started outside the repo".
 - **Resume when:** a slice cannot meet The Floor because every run reports the loaded repo `CLAUDE.md` deciding a graded choice. verify-grade-172639c-silent-1 and silent-2 (`/Users/bo/.claude/jobs/011e18d9/tmp/runs/`) already show testers improvising the re-dispatch.
 - **From:** story test-runs-show-what-they-claim-to-test.
+
+## A plan covers a break in an early slice that a later slice of the same plan repairs
+
+- **File:** coding-agent/agents/planner.md, Step 6 item 3 disposition ladder
+- **Priority:** low
+- **Modes:** a developer plans a story whose scaffolding slice leaves existing behavior broken until a later slice lands. The rung for modes the plan's own slices break names "the slice whose change causes it", so the plan adds a criterion to the scaffolding slice for a break the later slice already repairs.
+- **Resume when:** a real plan puts a criterion in an early slice for a regression a later slice of the same plan fixes.
+- **From:** story plans-keep-gaps-they-create-in-scope.
