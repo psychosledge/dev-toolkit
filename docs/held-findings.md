@@ -566,3 +566,15 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **Baselines:** 2026-12-18, baseline-postcommit and verify-postcommit (`/Users/bo/.claude/jobs/0e383aa5/tmp/runs/`) both ran the post-commit order correctly. The tester kept the edit and flagged the gap.
 - **Resume when:** a real fix loop applies a review-requested edit whose baseline shows nothing to fix and the tester keeps or reverts it without asking.
 - **From:** gap report, background-slices-land-plan-and-close Slice 2 review.
+
+## Test runs see the edited file under test in their gitStatus, or a tester launches headless Claude sessions to avoid it
+
+- **File:** .claude/skills/skill-testing/SKILL.md, "Running a Test"
+- **Priority:** low
+- **Modes:**
+  - Runs dispatched with the Agent tool from a worktree inherit it as their working directory, so their gitStatus snapshot lists the modified file under test. The loaded-copy rule counts file text only and says nothing about a path in that snapshot.
+  - The guidance names no way to give a run a working directory outside the dispatching session's worktree, so a tester asked for one improvises, such as headless `claude -p --permission-mode auto` sessions launched from a script.
+- **Proposed fix:** name one dispatch method, or state that Agent-tool dispatch from the worktree is acceptable, and add that a path to the file under test in a run's gitStatus snapshot is recorded under Ambient copies and does not by itself set the run aside.
+- **Baselines:** 2026-12-18, 3 of 4 verification runs saw ` M coding-agent/commands/plan.md` in their gitStatus and none opened it. The verifier counted all of them. The headless sessions followed an orchestrator brief that asked for runs outside the worktree, which the skill does not require. Records in `/Users/bo/.claude/jobs/0ffc827f/tmp/runs/`.
+- **Resume when:** a test run opens the file under test through a working-tree path, or a tester launches processes outside the Agent tool without an instruction asking for it.
+- **From:** gap report, background-replan-from-latest-trunk Slice 1 review.
