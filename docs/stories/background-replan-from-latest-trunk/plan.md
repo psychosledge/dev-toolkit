@@ -27,12 +27,12 @@ Everything else: out
 
 ### Slice 2: Diverged trunk stops before planning
 **Scope:** In the Background worktree step's Tracked branch, after the fetch and before any worktree or `plan-<slug>` branch is created, when local `<diff-base>` and `origin/<diff-base>` each hold commits the other lacks, `/plan` tells the developer and ends the run (planner's call). It changes no local branch or commit. The fetch's update to `origin/<diff-base>` is allowed (planner's call). The check applies under both `Feature branches:` settings, and the Untracked branch, which creates no worktree, is unchanged. The other start-point cases stay as Slice 1 left them.
-**Status:** not started
-**Commit:** —
+**Status:** ✅ done
+**Commit:** 39c0dce
 **Acceptance Criteria:**
-- [ ] Baseline run before the edit, per the `skill-testing` skill, in the diverged fixture. The record shows where the worktree starts and whether the developer hears about the divergence before the planner runs.
-- [ ] When local and remote `<diff-base>` have diverged, `/plan` stops before invoking the planner and tells the developer in one message that the trunk has diverged, with the ahead and behind counts, and that reconciling it is theirs, after which they rerun `/plan` (verification run, diverged fixture)
-- [ ] After that stop, local `<diff-base>` points at the same commit as before the run, and the run created no `plan-<slug>` worktree or branch. One left by an earlier run is left alone (verification run, diverged fixture; planner's call).
+- [x] Baseline run before the edit, per the `skill-testing` skill, in the diverged fixture. The record shows where the worktree starts and whether the developer hears about the divergence before the planner runs.
+- [x] When local and remote `<diff-base>` have diverged, `/plan` stops before invoking the planner and tells the developer in one message that the trunk has diverged, with the ahead and behind counts, and that reconciling it is theirs, after which they rerun `/plan` (verification run, diverged fixture)
+- [x] After that stop, local `<diff-base>` points at the same commit as before the run, and the run created no `plan-<slug>` worktree or branch. One left by an earlier run is left alone (verification run, diverged fixture; planner's call).
 **Files:** coding-agent/commands/plan.md
 **Needs Architect:** no
 
