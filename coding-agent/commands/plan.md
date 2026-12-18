@@ -11,7 +11,7 @@ argument-hint: "[story slug, title, or ticket ID]"
 
 **Background worktree.** This step applies when this session is a background job whose session instructions require edits in a worktree, and it hasn't entered one yet. Check whether the story's directory is tracked: `git ls-files <story directory>` prints at least one file.
 
-- **Tracked:** resolve the diff base now (branch step 1 below) and run `git fetch origin <diff-base>`. Create a worktree from it with `git worktree add -b plan-<slug> .claude/worktrees/plan-<slug> origin/<diff-base>` and call `EnterWorktree` with that path. If `story.md` isn't committed on `origin/<diff-base>`, copy the story directory from the main checkout into the worktree. Hand the planner the worktree's `story.md`. Every later step runs in the worktree.
+- **Tracked:** resolve the diff base now (branch step 1 below) and run `git fetch origin <diff-base>`. Choose the start point `<start>`. When `git merge-base --is-ancestor origin/<diff-base> <diff-base>` succeeds, `<start>` is the local `<diff-base>`. Otherwise, including when no local `<diff-base>` branch exists, `<start>` is `origin/<diff-base>`. This holds under both `Feature branches:` settings. Create a worktree with `git worktree add -b plan-<slug> .claude/worktrees/plan-<slug> <start>` and call `EnterWorktree` with that path. If `git cat-file -e <start>:<story directory>/story.md` fails, copy the story directory from the main checkout into the worktree. Hand the planner the worktree's `story.md`. Every later step runs in the worktree.
 - **Untracked:** stay in the main checkout. A worktree's copy of an untracked file is deleted with the worktree. When the session instructions block writes to the main checkout, stop before invoking the planner and tell the human this story needs `/plan` from a foreground session.
 
 On a replan, read the `## Out of scope` section `plan.md` holds before invoking the planner.
@@ -49,6 +49,8 @@ On a replan, when the planner drops the `## Out of scope` section because `story
 Present the Out of scope section when `plan.md` has one, the Slice Plan, Review Focus, Walkthrough Checklist, and proposed branch as a single package:
 
 > **Proposed branch:** `<branch-name>` _(will be created / already exists)_
+
+Under `Feature branches: yes`, when the Background worktree step started the worktree from a local `<diff-base>` ahead of `origin/<diff-base>`, add one line after the proposed branch: `Starts on <n> unpushed <diff-base> commits.`, where `<n>` is the output of `git rev-list --count origin/<diff-base>..HEAD`, run in the worktree.
 
 Then list the questions only the human can answer, most important first: each call the planner marked `(awaiting the developer's answer)`, and each Theirs question. Every question takes this shape:
 
