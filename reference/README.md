@@ -49,3 +49,13 @@ Dietrich Gebert's "lazy senior dev" ruleset (smallest complete change), packaged
   - `benchmarks/results/2026-06-17-agentic-safety.md` (bare YAGNI prompts dropping safety guards; a hook leaking into the baseline arm)
 
 To refresh a snapshot: clone its source repo, replace its directory with the new tree minus `.git`, and update the snapshot commit and date here.
+
+## Linked sources
+
+Web sources the workloop draws on, kept as links and not vendored.
+
+### Impatient Programming: XP revisited
+
+- Source: https://impatientprogramming.org/xp-revisited/
+- Related pages: https://impatientprogramming.org/rules/ (Rules 13, 20, 26, 27, 28), https://impatientprogramming.org/tools/tests-that-bite/ (mutation-testing tools for Rule 26), https://impatientprogramming.org/case-studies/born-at-zar/
+- Adopted from it: the Contract's `Enabled: executable` mode, from the "The metaphor finally has a home!" section. The `kill-matrix` skill matches its Rule 26: "keep a test only if it catches something no other test catches." The pages read on 2026-12-18 never say whether a test that fails Rule 26 is removed automatically or flagged for a human.
