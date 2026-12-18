@@ -25,7 +25,7 @@ Never treat these as the same file or apply one in place of the other.
 - Behavior-shaping edits to files under `coding-agent/` or `.claude/`, or to this `CLAUDE.md`, follow the `skill-testing` skill before commit: one baseline subagent run before the edit, one verification run after. Mechanical and reference-only edits ship without a test.
 - `.claude/` holds this repo's own tooling (`/sync-global`, `skill-testing`). It is never synced to `~/.claude/`.
 - `reference/` holds vendored third-party material for study, with provenance in `reference/README.md`. It is never synced to `~/.claude/`, and its scripts are never executed.
-- `docs/stories/<slug>/` is tracked while the story is in flight. Delete the directory in the commit that lands its last slice. Under `/auto-slice`, the deletion lands in its own commit after the slice's landing commit. Under `/auto-story`, it lands after the whole-branch review.
+- `docs/stories/<slug>/` is tracked while the story is in flight. Delete the directory in the commit that lands its last slice. Under `/slice` in a worktree, the deletion lands in its own commit after the slice's plan-update commit, in the same landing as the slice. Under `/auto-slice`, the deletion lands in its own commit after the slice's landing commit. Under `/auto-story`, it lands after the whole-branch review.
 - `docs/stories/README.md` lists the in-flight stories in order. Remove a story's entry when its directory is deleted, and delete the README with the last one.
 
 ## Workloop overrides

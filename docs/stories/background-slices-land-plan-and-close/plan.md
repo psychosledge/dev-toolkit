@@ -46,6 +46,12 @@ Everything else: out
 - The whole-branch `/code-review` in a background `/auto-story` writes fix commits and `plan.md` findings in the main checkout, and the guard refuses them: out of scope: pre-existing
 - A resumed run after a landing stop reruns the slice because its plan commit sits on the kept temp branch: excluded
 
+## Potholes
+
+- The review reports a blocker on the story-deletion AC when a developer runs the last slice of a story whose AC deletes its directory: pothole (high) (sent: docs/held-findings.md: The review reports a blocker on the story-deletion AC of a gated `/slice` worktree last slice)
+- The run reports an edit refused in the developer's checkout when a developer runs a background slice on a story whose files were never committed: pothole (high) (sent: docs/held-findings.md: A background slice on an uncommitted story edits `plan.md` in the developer's checkout after landing)
+- The run reports an edit refused in the developer's checkout when a developer's final background slice fails a pre-release CI check: pothole (low) (sent: docs/held-findings.md: A failed pre-release CI check on a background final slice gets its fix in the developer's checkout)
+
 ## Walkthrough Checklist
 
 ### Confirmed by test runs

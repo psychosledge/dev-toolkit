@@ -523,3 +523,27 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **Modes:** rung (b) matches "a mode whose every breached floor rule is named by a card `Opt-out:` bullet". A planner that reads the clause as true for a mode that breaches no floor rule files it as `opted out:` with no rule named, and rung (c) never sees it.
 - **Resume when:** a plan run gives a mode with no breached floor rule an `opted out:` disposition.
 - **From:** story plans-keep-gaps-they-create-in-scope.
+
+## The review reports a blocker on the story-deletion AC of a gated `/slice` worktree last slice
+
+- **File:** coding-agent/commands/slice.md, Step 3 held-deletion sentence; coding-agent/commands/code-review.md, Step 1 verifier invocation
+- **Priority:** high
+- **Modes:** Step 3 tells `/code-review` the story-directory deletion is held, and nothing tells the verifier the deletion AC is pending. The verifier reports the unmet AC as a blocker. A developer who clears it by deleting in the approved commit leaves Step 4 with no `plan.md`. `/auto-slice` Step 3 already tells its verifier the AC counts as pending.
+- **Resume when:** a real gated `/slice` worktree last slice with a deletion AC gets a blocker on that AC.
+- **From:** story background-slices-land-plan-and-close.
+
+## A background slice on an uncommitted story edits `plan.md` in the developer's checkout after landing
+
+- **File:** coding-agent/commands/slice.md, Step 0 item 4 tracked check; Step 4 story-outside-the-repo bullet
+- **Priority:** high
+- **Modes:** `git ls-files <story directory>` prints nothing for a story directory inside the repo that was never committed, so the run classes it as outside the repo. Step 4 then updates `plan.md` in the main checkout after the worktree return, and a background job's guard refuses the edit.
+- **Resume when:** a real background slice runs on a story directory inside the repo with no committed files.
+- **From:** story background-slices-land-plan-and-close.
+
+## A failed pre-release CI check on a background final slice gets its fix in the developer's checkout
+
+- **File:** coding-agent/commands/slice.md, Step 5 items 4 and 5
+- **Priority:** low
+- **Modes:** Step 5 runs after the worktree return removed the worktree. A failed CI check goes back through coder, verifier, and a new commit with no checkout named, so a background run writes the fix in the main checkout and the guard refuses it.
+- **Resume when:** a real background final slice in a repo with CI fails a check at Step 5.
+- **From:** story background-slices-land-plan-and-close.
