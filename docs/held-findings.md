@@ -526,3 +526,11 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **Modes:** a developer plans a story whose scaffolding slice leaves existing behavior broken until a later slice lands. The rung for modes the plan's own slices break names "the slice whose change causes it", so the plan adds a criterion to the scaffolding slice for a break the later slice already repairs.
 - **Resume when:** a real plan puts a criterion in an early slice for a regression a later slice of the same plan fixes.
 - **From:** story plans-keep-gaps-they-create-in-scope.
+
+## A plan files a mode that breaches no floor rule as `opted out:` with no rule named
+
+- **File:** coding-agent/agents/planner.md, Step 6 item 3 disposition ladder, rung (b)
+- **Priority:** low
+- **Modes:** rung (b) matches "a mode whose every breached floor rule is named by a card `Opt-out:` bullet". A planner that reads the clause as true for a mode that breaches no floor rule files it as `opted out:` with no rule named, and rung (c) never sees it.
+- **Resume when:** a plan run gives a mode with no breached floor rule an `opted out:` disposition.
+- **From:** story plans-keep-gaps-they-create-in-scope.

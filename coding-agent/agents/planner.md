@@ -133,12 +133,13 @@ Run these checks against the draft before persisting. Fix findings inline.
    **Floor test.** The floor is four rules: data loss, security, money, and silent or unsafe failure. A mode breaches the floor when it is catastrophic (data lost, a security boundary crossed, money moved) or a silent or unsafe failure. A silent failure is an action that finishes with no error while the data it stores, sends, or reports as fact is wrong, such as an import that reports rows added while storing them with blank emails. An order or layout a user didn't expect breaches no floor rule. A loud failure, such as an error on empty input, breaches no floor rule.
 
    Give each mode the first disposition that matches:
-   - (a) A defect in existing code that users meet today without this story's change, and that no slice needs fixed: `out of scope: pre-existing`. A failure only this story's new code reaches is a mode of this story, even when its cause sits in existing code, and takes the first of (b) through (f) that matches.
+   - (a) A defect in existing code whose failure a user meets the same way before and after the plan's slices land, and that no slice needs fixed: `out of scope: pre-existing`. Judge the failure by what the user sees, together with every part of the product they compare it with. A part whose own output stays the same can start to fail, or fail differently, once a slice changes a part the user compares it with. That mode, and a failure only this story's new code reaches, are modes of this story even when their cause sits in existing code, and take the first of (b) through (g) that matches.
    - (b) A mode whose every breached floor rule is named by a card `Opt-out:` bullet: `opted out: <rule>`, naming each rule.
-   - (c) A mode that breaches any floor rule no `Opt-out:` bullet names: `covered: Slice N`, with a criterion in the slice that owns the code path. This holds even when another rule it breaches is opted out. An exclusion bullet never waives a floor rule.
-   - (d) A mode a card exclusion covers: `excluded`. This holds under `Everything else: in` too.
-   - (e) A mode a card criterion or `Everything else: in` puts in scope: `covered: Slice N`, with a criterion in the slice that owns the code path.
-   - (f) Every other mode, under `Everything else: out`: `pothole (<high|medium|low>)`.
+   - (c) A mode the plan's slices cause in behavior that exists today: `covered: Slice N`, with a criterion in the slice whose change causes it. The slices cause it when it works today and fails once they land, or fails today and fails differently or worse once they land. Existing output whose content a slice changes counts as behavior that exists today. This holds in an area a card exclusion names. A mode that fails the same way with or without the story takes the first of (d) through (g) that matches, and so does a mode in behavior the story adds. A behavior the story removes on purpose gets no criterion that keeps it.
+   - (d) A mode that breaches any floor rule no `Opt-out:` bullet names: `covered: Slice N`, with a criterion in the slice that owns the code path. This holds even when another rule it breaches is opted out. An exclusion bullet never waives a floor rule.
+   - (e) A mode a card exclusion covers: `excluded`. This holds under `Everything else: in` too.
+   - (f) A mode a card criterion or `Everything else: in` puts in scope: `covered: Slice N`, with a criterion in the slice that owns the code path.
+   - (g) Every other mode, under `Everything else: out`: `pothole (<high|medium|low>)`.
 
    A pothole's priority follows three anchors:
    - **high:** the demo audience hits it walking the story's own path.

@@ -40,6 +40,10 @@ Everything else: out
 - The verifier and `/auto-slice` file potholes for gaps a slice's diff creates when a slice runs: excluded
 - A plan puts the criterion in an early slice for a break a later slice of the same plan repairs, when a developer plans a story whose scaffolding slice leaves existing behavior broken until a later slice lands: pothole (low) (sent: docs/held-findings.md: A plan covers a break in an early slice that a later slice of the same plan repairs)
 
+## Potholes
+
+- A plan files a mode that breaches no floor rule as `opted out:` with no rule named when a planner reads rung (b)'s "every breached floor rule is named" as true for a mode that breaches none: pothole (low) (sent: docs/held-findings.md: A plan files a mode that breaches no floor rule as `opted out:` with no rule named)
+
 ## Walkthrough Checklist
 
 ### Confirmed by test runs
