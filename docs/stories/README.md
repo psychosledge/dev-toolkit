@@ -1,6 +1,5 @@
 # In-flight stories
 
-- `plans-keep-gaps-they-create-in-scope`
 - `each-pothole-comes-with-a-recommendation`
 - `background-replan-from-latest-trunk`
 - `weigh-doing-nothing-before-queueing`
