@@ -1,6 +1,5 @@
 # In-flight stories
 
-- `background-replan-from-latest-trunk`
 - `each-pothole-comes-with-a-recommendation`
 - `weigh-doing-nothing-before-queueing`
 - `set-aside-findings-show-their-risk`: after `each-pothole-comes-with-a-recommendation`
