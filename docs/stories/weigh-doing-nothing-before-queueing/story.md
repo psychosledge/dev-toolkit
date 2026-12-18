@@ -21,6 +21,7 @@ The story queue grows faster than it shrinks. A story is weighed against doing n
 - Shares the risk line definition with `set-aside-findings-show-their-risk`. Whichever lands first defines it.
 - `skill-testing` baseline: draft a card for one of the three stories held on 2026-12-15 (`review-catches-a-misread-criterion`, `implied-scope-for-every-story`, `demo-notes-show-scope-and-rough-edges`, cards at commit c3f65db). Expected: a hold recommendation.
 - Doing nothing: stories keep entering the queue unweighed, and the next triage repeats this one.
+- Explore the recommendation rules for every disposition (fix, defer, skip, hold, drop) and set them. `each-pothole-comes-with-a-recommendation`'s pothole drop rule is a starting point.
 
 ## Acceptance criteria
 
