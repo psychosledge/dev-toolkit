@@ -547,3 +547,22 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **Modes:** Step 5 runs after the worktree return removed the worktree. A failed CI check goes back through coder, verifier, and a new commit with no checkout named, so a background run writes the fix in the main checkout and the guard refuses it.
 - **Resume when:** a real background final slice in a repo with CI fails a check at Step 5.
 - **From:** story background-slices-land-plan-and-close.
+
+## The run reports an edit refused in the developer's checkout when a developer runs a background `/auto-story` on a story with two or more slices left
+
+- **File:** coding-agent/commands/auto-story.md, Per slice; coding-agent/commands/slice.md, Step 0 item 4 and Step 4 worktree return
+- **Priority:** high
+- **Modes:** the first slice's worktree return removes its worktree and temp branch. Per slice runs `/auto-slice` Steps 1 to 4 for the next slice, and Step 0, where the checkout is resolved, isn't among them, so nothing names where the next slice's worktree comes from. A background run edits the main checkout and the guard refuses it, or the run improvises a worktree.
+- **Proposed fix:** a Per slice sentence: in a worktree run, create each slice's worktree and temp branch as `/slice` Step 0 item 4 does, before Step 1.
+- **Resume when:** a real background `/auto-story` with two or more slices left reaches its second slice.
+- **From:** story background-slices-land-plan-and-close, Slice 2 review.
+
+## A tester improvises keep or revert when a review-requested edit is already applied and its baseline shows nothing to fix
+
+- **File:** .claude/skills/skill-testing/SKILL.md, "The Cycle"
+- **Priority:** low
+- **Modes:** `/code-review` queues a behavior-shaping clarification, the coder applies it, then runs the baseline, which shows nothing to fix. The Cycle says such guidance isn't written and names no step for an edit already in the working copy, so the tester improvises whether to keep or revert it.
+- **Proposed fix:** "When the edit is already in the working copy and the baseline shows nothing to fix, report it as untested-by-need and leave keep or revert to the developer."
+- **Baselines:** 2026-12-18, baseline-postcommit and verify-postcommit (`/Users/bo/.claude/jobs/0e383aa5/tmp/runs/`) both ran the post-commit order correctly. The tester kept the edit and flagged the gap.
+- **Resume when:** a real fix loop applies a review-requested edit whose baseline shows nothing to fix and the tester keeps or reverts it without asking.
+- **From:** gap report, background-slices-land-plan-and-close Slice 2 review.

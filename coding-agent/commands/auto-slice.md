@@ -50,7 +50,7 @@ Same as `/slice` Step 2: invoke the **coder** (or a **general-purpose** subagent
 
 **Step 3 — Verify with a capped fix loop**
 
-When this slice's AC or the repo's `CLAUDE.md` deletes the story directory in the slice's landing commit, hold the deletion. Leave the directory in that commit, leave that AC unticked, and tell the verifier that the AC is held, so it counts as pending and raises no blocker. Step 5 lands the deletion, or End of run step 4 under `/auto-story`.
+When this slice's AC or the repo's `CLAUDE.md` deletes the story directory in the slice's landing commit, hold the deletion. Leave the directory in that commit, leave that AC unticked, and tell the verifier that the AC is held, so it counts as pending and raises no blocker. Step 5 says where the deletion lands, or End of run step 4 under `/auto-story`.
 
 Invoke the **verifier** (Owner Mode). Act on its report without pausing. Its `## Potholes` lines take the Potholes bullet at every priority.
 
@@ -68,9 +68,24 @@ When the verifier reports no blockers, commit with a clear message. A commit is 
 
 **Post-commit command.** When an AC names a command to run after the commit, such as a sync, and that command defines an autonomous-run path, run that path. Pass it every hash in the plan's `**Commit:**` fields, all slices included. The order is: commit, then the `/slice` Step 4 plan update with that AC left unticked, then the command's autonomous-run path, then tick that AC. A stop leaves that AC unticked.
 
+**Worktree run on a tracked story.** When the checkout is a worktree and the story is tracked (`/slice` Step 0 item 4), make every commit of this slice in the worktree on the temp branch, in this order, then run `/slice` Step 4's worktree return once:
+
+1. The slice commit.
+2. The `/slice` Step 4 plan-update commit, `Mark Slice N done in the <slug> plan`, with any post-commit command AC left unticked.
+3. Each post-commit command's autonomous-run path, run in the worktree, then a commit on the temp branch that ticks its AC in `plan.md`. A stop here ends the run before the worktree return, and the worktree and temp branch stay with every commit made on them.
+4. When Step 3 held the story directory's deletion and the run is a standalone `/auto-slice`, the close commit `/slice` Step 4 describes: `Land <slug>`, which deletes the story directory and makes the index change the AC or the repo's `CLAUDE.md` names. Under `/auto-story`, the deletion stays held for End of run step 4.
+
+No step after the worktree return edits a file in the main checkout for this story.
+
 **Step 5 — End report**
 
-When Step 3 held the story directory's deletion, close the story first: commit `plan.md` if it has uncommitted changes, then make a separate commit that deletes the directory and makes any index change the AC or the repo's `CLAUDE.md` names. Item 1 adds that commit's hash, and item 7 takes the walkthrough checklist from `plan.md` as last committed.
+When Step 3 held the story directory's deletion, the story is closed by the time the report is presented. Where the close is made follows the checkout and the story's location from `/slice` Step 0 item 4:
+
+- **Worktree, tracked story:** the close is Step 4's `Land <slug>` commit, made in the worktree before `/slice` Step 4's worktree return. This step makes no commit.
+- **Worktree, story outside the repo:** no close is made. Step 4 updated `plan.md` where the story lives.
+- **This checkout:** close the story first: commit `plan.md` if it has uncommitted changes, then make a separate commit that deletes the directory and makes any index change the AC or the repo's `CLAUDE.md` names.
+
+When a close commit is made, item 1 adds its hash. Item 7 reads the walkthrough checklist from `plan.md` as last committed, with `git show` when the story directory is gone.
 
 Present, in order:
 
