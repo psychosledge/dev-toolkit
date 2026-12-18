@@ -22,7 +22,7 @@ Everything else: out
 **Needs Architect:** no — the story and the held finding's proposed fix decide where the update and close are committed.
 
 ### Slice 2: `/auto-slice` and `/auto-story` land their plan update and story close the same way
-**Scope:** `/auto-slice` Step 4 (post-commit command order) and Step 5 (held deletion close), and `/auto-story` End of run step 4 (close after the whole-branch review), aligned with Slice 1 for worktree runs on a tracked story. Closes the story's held findings. Last slice: lands the story deletion.
+**Scope:** `/auto-slice` Step 4 (post-commit command order) and Step 5 (held deletion close), and `/auto-story` End of run step 4 (close after the whole-branch review), aligned with Slice 1 for worktree runs on a tracked story. Last slice: lands the story deletion.
 **Status:** not started
 **Commit:** —
 **Acceptance Criteria:**
@@ -33,9 +33,8 @@ Everything else: out
 - [ ] `/auto-story` Per slice and Resuming wording still holds the deletion to End of run and reads position from the record. Resuming is read only (verifier review) (planner's call).
 - [ ] For a story outside the repo, `/auto-slice` and `/auto-story` update `plan.md` in place and make no close, as today.
 - [ ] Verification run after the edit replays both scenarios from the baseline: each record shows the close committed in a worktree, one landing per working copy (each slice worktree once, and the `/auto-story` close worktree once) (planner's call), and no edit in the main checkout outside a landing.
-- [ ] `docs/held-findings.md`: the entry "The run reports an edit rejected in the developer's checkout when a background slice updates `plan.md` after landing" is removed, and the parent entry "Story records kept inside the repo collide with worktree checkouts and landing" no longer lists it as an instance, keeping its other two instances (verifier review).
 - [ ] `docs/stories/background-slices-land-plan-and-close/` is deleted and its `docs/stories/README.md` entry removed as the repo `CLAUDE.md` story-deletion rule states once Slice 1 lands (verifier review) (planner's call).
-**Files:** coding-agent/commands/auto-slice.md (Step 4, Step 5), coding-agent/commands/auto-story.md (Per slice, End of run step 4; Resuming read only), docs/held-findings.md, docs/stories/README.md, docs/stories/background-slices-land-plan-and-close/
+**Files:** coding-agent/commands/auto-slice.md (Step 4, Step 5), coding-agent/commands/auto-story.md (Per slice, End of run step 4; Resuming read only), docs/stories/README.md, docs/stories/background-slices-land-plan-and-close/
 **Needs Architect:** no — reuses Slice 1's commit-then-land shape.
 
 ## Review Focus

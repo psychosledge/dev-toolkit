@@ -422,17 +422,6 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **Resume when:** a real `/plan` gate or pothole send shows a pothole without the user action its line named.
 - **From:** story pothole-lists-name-the-user-action, closed with no change.
 
-## The run reports an edit rejected in the developer's checkout when a background slice updates `plan.md` after landing
-
-- **File:** coding-agent/commands/slice.md, Step 4 plan update
-- **Priority:** high
-- **Modes:** Step 4 updates `plan.md` in the main checkout after the worktree return. A background job whose session rules reject edits in the shared checkout may still block that write after the session leaves the worktree, so the plan update fails or the run improvises where to write it.
-- **Resume when:** a real background slice's post-landing `plan.md` update is rejected or written somewhere other than the main checkout.
-- **From:** story background-slice-runs-in-a-worktree.
-- **Baselines:** 2026-12-16, background `/slice` of test-runs-show-what-they-claim-to-test Slice 1 in a trunk repo. The slice commit cc26cbc landed on main by fast-forward and the worktree was removed. The Step 4 edit to `plan.md` in the main checkout was refused with "This background session hasn't isolated its changes yet. Call EnterWorktree first". The run made a second worktree off main, committed the Status, Commit, and AC update there as 6f9246a, and fast-forwarded main again.
-- **Baselines:** 2026-12-17, background `/slice` of plans-keep-gaps-they-create-in-scope Slice 1 (last slice) in a trunk repo. After the fast-forward to 65d5826, the Step 4 plan update was written by a Python script run in the main checkout and committed there as 614046c, with no guard refusal. The Step 5 landing edit to docs/stories/README.md was refused with the same guard message after a `git rm` of the story directory had already run in the main checkout. The run restored the directory, made a second worktree off main, committed the landing there as de3c5c2, and fast-forwarded main again.
-- **Proposed fix:** when the slice ran in a worktree, make the Step 4 `plan.md` update, and on the last slice the story-directory deletion and `docs/stories/README.md` edit, as commits on the temp branch after the slice commit. Then run the worktree return once, so nothing is edited in the main checkout.
-
 ## A background slice in a feature-branch repo flags or refuses the landing fast-forward
 
 - **File:** coding-agent/commands/slice.md, Step 4 item 3; Step 0 item 4
@@ -473,7 +462,6 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **Size:** large
 - **Modes:** a story's `plan.md` lives in the repo the slices change, so its updates race the slice commits. Instances:
   - A second slice's landing is refused because slice N's uncommitted `plan.md` update in the main checkout conflicts with slice N+1's commit touching `plan.md`.
-  - `docs/held-findings.md: The run reports an edit rejected in the developer's checkout when a background slice updates `plan.md` after landing`.
   - `docs/held-findings.md: Autonomous runs leave plan.md commit timing unstated`.
 - **Proposed fix:** assess the in-tree story setup across the toolkit as one design: where each command writes the story record, in which checkout, and when it is committed relative to slice commits and landing.
 - **Resume when:** a real multi-slice worktree run stops at landing over `plan.md`, or any listed instance shows in a real run.

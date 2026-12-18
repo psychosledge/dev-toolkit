@@ -27,7 +27,7 @@ A background slice does its work in a separate working copy so the developer's o
 - Touch points: `coding-agent/commands/slice.md` Step 4 (worktree return order, "The plan update below happens in the main checkout"), Step 5. `coding-agent/commands/auto-slice.md` Step 4 (runs `/slice` Step 4) and Step 5 (held deletion commit). `coding-agent/commands/auto-story.md` End of run step 4 (held deletion after the whole-branch review, when no slice worktree remains).
 - `/slice` Step 4 currently states no commit for the `plan.md` update. The fix makes that commit explicit for worktree runs.
 - Stop paths: Step 4 items 2 and 3 stop with the temp branch kept. With the plan commits on the temp branch, a stop keeps them there too.
-- Parent held finding: "Story records kept inside the repo collide with worktree checkouts and landing". This story resolves one of its listed instances. Update that entry's instance list when this lands.
+- Parent held finding: "Story records kept inside the repo collide with worktree checkouts and landing". This story resolves one of its listed instances.
 - skill-testing: replay both baselines as the before/after scenario. The `/auto-story` close replays the 2026-12-17 landing.
 
 ## Acceptance criteria
