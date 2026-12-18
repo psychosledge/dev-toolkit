@@ -194,7 +194,7 @@ Every re-ask on the last group (after "show me X", "go deep", a queued fix, or a
 
 **Owner Mode:** The consolidation question depends on the fix-now queue. It never mentions committing. "Approve to commit?" is asked only in Step 4.
 
-- Fix-now queue has items: "Anything else to address? Call out by number to queue an item or change an item's disposition, or say 'fix' to run #1–#N." The question names the queue's numbers, listing each one when they aren't contiguous ("say 'fix' to run #1, #2, and #5"). On "fix", Step 3 starts.
+- Fix-now queue has items: "Anything else to address? Call out by number to queue an item or change an item's disposition, or say 'continue' to run #1–#N." The question names the queue's numbers, listing each one when they aren't contiguous ("say 'continue' to run #1, #2, and #5"). On "continue", Step 3 starts.
 - Fix-now queue is empty: "Anything else to address? Call out by number, or say 'continue'." A called-out item joins the fix-now queue, and the question becomes the one above. On "continue", skip Step 3 and go to Step 3b.
 
 **Reviewer Mode:** Ask: "Any comments to add or edit? Call out by number, or say 'continue' to move to per-comment wording review." This is a scope check, not a posting decision — Step 3 still walks each comment individually for exact wording before anything posts. Never use the word "post" in this question; it is reserved for Step 3's own gate.
@@ -205,7 +205,7 @@ Every re-ask on the last group (after "show me X", "go deep", a queued fix, or a
 
 Keep a running list of files changed during this fix session.
 
-The fix-now queue counts as approved once the human answers "fix" at consolidation. It holds every fix queued during the walk and every item called out at consolidation.
+The fix-now queue counts as approved once the human answers "continue" at consolidation. It holds every fix queued during the walk and every item called out at consolidation.
 
 **The fix-now queue runs as one batch, in one response:**
 1. Invoke the **coder** subagent once with every queue item, each with its exact file and issue. A `covered by #N` item goes in as context on #N. An `overlaps #N` item is listed next to #N.
@@ -224,7 +224,7 @@ The label must be `yes` or `no`, keyed to what the fix session changed:
 
 If **yes**: recompute the fingerprint and compare it to the verifier baseline from Step 1. If it is unchanged (no commits and no working-tree edits since the last verifier run), the full verifier report is still valid — skip re-invoking the verifier and proceed directly to the targeted re-walk below. If it changed, re-invoke the **verifier** subagent as a clean pass, passing it the list of files changed during this fix session and every finding from this review's earlier verifier runs with its disposition (fixed, declined, deferred, recorded). The verifier's Clean Pass section sets the scope. Update the verifier baseline.
 
-Either way, walk through the files changed during this fix session using the same per-group format from Step 2 (show code, explain, surface verifier findings, give recommendations). If new issues come up, handle them at the per-group decision point, which queues fixes as in Step 2c. After the last file, consolidate the new queue per Step 2e, and on "fix" run it through the four steps above, then offer another clean pass. Repeat until the human is satisfied or declines.
+Either way, walk through the files changed during this fix session using the same per-group format from Step 2 (show code, explain, surface verifier findings, give recommendations). If new issues come up, handle them at the per-group decision point, which queues fixes as in Step 2c. After the last file, consolidate the new queue per Step 2e, and on "continue" run it through the four steps above, then offer another clean pass. Repeat until the human is satisfied or declines.
 
 If **no**: proceed to Step 3b.
 
