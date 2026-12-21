@@ -24,7 +24,8 @@ The input's shape picks the mode:
 2. One line per authoring principle below (epic test, product framing, PM-legible prose, outcome-level acceptance criteria): ✅ when it passes; ❌ plus the specific problem when it doesn't.
 3. For each ❌, the replacement text for that part of the ticket, paste-ready in a fenced block, for the human to apply in the tracker. An epic gets a proposed split instead: each piece as a full card (Story structure below) in its own fenced block, paste-ready as a new ticket.
 4. The Out of scope section (Story structure below), drafted from the ticket text as draft mode drafts it, with its `## Out of scope` heading, paste-ready in a fenced block for the ticket. Pasting it is the developer's call.
-5. When a brainstorm design is pending (Process step 5), the line saying where it is saved.
+5. The ticket's Doing nothing, Incident, and Risk lines, in the Notes shapes (Story structure below), judged from the ticket as Process step 4 judges them. They are information for the developer: no hold recommendation goes with them, and `story.md` does not record them.
+6. When a brainstorm design is pending (Process step 5), the line saying where it is saved.
 
 ---
 
@@ -52,7 +53,11 @@ Each section below is a `## <name>` heading in the card.
 
 **What needs to happen** — A tight bullet list of the high-level work required, in plain language. Systems and repos may be named when they help the reader understand scope, but implementation mechanics stay out.
 
-**Notes** *(include when relevant)* — Implementer-facing context only: related ticket numbers, repo names, known dependencies, open questions. This is the only section where technical specifics belong.
+**Notes** *(required on every card)*: implementer-facing context, such as related ticket numbers, repo names, known dependencies, open questions. The section ends with these three lines, in this order:
+
+- `- Doing nothing: <one sentence: what happens if the story never ships>`
+- `- Incident: <the run, review, use, or baseline the input names>`, or `- Incident: none`
+- `- Risk: <High|Medium|Low>. <one sentence>`, shaped and rated per the `risk-line` skill
 
 **Acceptance criteria** — Outcome-level bullets, verifiable without engineering knowledge, in this order:
 
@@ -80,7 +85,7 @@ Everything else: out
 1. Read the input from $ARGUMENTS or conversation context, and pick the mode (Input modes above). In confirm mode, steps 2 to 5 take the shape of the Confirm mode output.
 2. Check the input against the epic test above. If it describes multiple independently-valuable outcomes, say so and propose splitting into N separate story cards instead of one. Draft each independently (full Story structure per card), present the set together, and let the human approve the split — don't default to bundling just because the input arrived as one request.
 3. If the input is ambiguous, ask focused clarifying questions before drafting — not a list.
-4. Draft the story using the structure above.
+4. Draft the story using the structure above. Each card gets its own Doing nothing, Incident, and Risk lines for its own outcome. The Incident line names an incident only when it is a real incident per the `risk-line` skill, and reads `- Incident: none` otherwise.
 5. Present the draft and ask what to adjust. When the conversation holds an ADR the architect returned as unsaved, and no `/story` run in this conversation has saved it yet, a brainstorm design is pending: the draft's Notes carry the line ``Design: `design.md` in this directory.``, and the presentation says the design is saved as that story's `design.md` on approval. When the input splits into several cards, the design goes with the card whose outcome it most directly decides, and the presentation names that card.
 6. Iterate until the human approves. Approval requires the Out of scope section. At the gate:
    - When a draft-mode card has proposed criteria, every presentation of the card for approval lists the proposed criteria below the card as their own list numbered from 1, followed by the line "Approving keeps every proposed criterion you don't cut." When the input splits into several cards, one list numbers the proposed criteria of the whole set continuously, each card's criteria under its title. Each proposed criterion keeps its number for the whole gate. A proposed criterion kept or cut before approval stays in the list at its number, marked kept or cut. The developer keeps or cuts each one by its number in that list or by quote, and an approval keeps every proposed criterion it does not cut. A kept criterion stays on the card with ` (proposed)` removed. A cut criterion leaves the card and adds no exclusion bullet. Every proposed criterion is kept or cut before story.md is written, and the written story.md contains no `(proposed)`.

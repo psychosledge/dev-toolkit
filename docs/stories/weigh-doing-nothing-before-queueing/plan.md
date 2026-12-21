@@ -59,6 +59,11 @@ Everything else: out
 - Every card of a split set is held or queued together when a developer holds one card of a split set: covered: Slice 3
 - Held findings list the same story twice when a developer drafts and holds an idea that is already held: pothole (high) (sent: docs/held-findings.md: Held findings list the same story twice when a developer drafts and holds an idea that is already held)
 
+## Potholes
+
+- A drafted card's Notes ends with the `Design:` line where the Risk line should be when a developer drafts a story after a brainstorm left a pending design: pothole (low) (sent: docs/held-findings.md: Drafted card's Notes ends with the Design line after a brainstorm)
+- A drafted card shows Notes after Acceptance criteria when a developer drafts a story with `/story`: pothole (low) (sent: docs/held-findings.md: Drafted card shows Notes after Acceptance criteria)
+
 ## Walkthrough Checklist
 
 ### Confirmed by test runs
@@ -78,3 +83,114 @@ Everything else: out
 - The next real hold lands one entry in `docs/held-findings.md` and no story directory
 - The next real split set lets each card be held or queued on its own
 - `set-aside-findings-show-their-risk` points to the shared risk-line definition without restating it
+
+## ADR: Where the shared risk-line definition lives
+
+Added: slice 1 of weigh-doing-nothing-before-queueing, 2026-12-21
+
+### Context
+The risk line's shape and anchors need one definition that `/story` uses now and that `set-aside-findings-show-their-risk` later points to from gap reports (`coding-agent/CLAUDE.md`), `/code-review`, `/plan`, the planner, auto-slice and auto-story end reports, `skill-testing`, and the held-findings format in the repo `CLAUDE.md`. Files under `coding-agent/` sync to `~/.claude/` and must resolve in any repo. The repo-root `CLAUDE.md` and `.claude/` do not sync.
+
+### Decision: Home of the risk-line definition
+
+| Option | Summary | Key cost |
+|--------|---------|----------|
+| A: new reference skill | `coding-agent/skills/risk-line/SKILL.md`, pointed to by name | One more skill to sync; a reader loads it on demand |
+| B: section of `coding-agent/CLAUDE.md` | A `## Risk line` section in the global payload | Loaded into every session in every repo |
+| C: section of the `tracking` skill | Beside Potholes and Deferred-finding dispositions | Ties a universal definition to an opt-in tracker skill |
+| D: inline in `story.md` | Defined in Story structure; others point into `/story` | Agents and CLAUDE.md files point into a command prompt |
+
+**Option A: new reference skill**
+Follows the existing pattern for shared definitions read by several roles (`stakeholder-language`, `activity-log`, `comment-quality`, `kill-matrix`). It syncs as one directory, resolves by name in any repo, and commands, agents (frontmatter `skills:`), and both CLAUDE.md files can point to it with "per the `risk-line` skill". Its owner and lifecycle are its own, so later consumers change no `/story` text.
+
+**Option B: section of `coding-agent/CLAUDE.md`**
+Always in context, so nothing can fail to load it, and gap reports already live there. Every session in every project pays for text used only at workloop decision points, and the payload is general behavior guidance with no other domain definitions.
+
+**Option C: section of the `tracking` skill**
+The tracking skill already owns where potholes go. That skill is scoped to repos with a `tracking-config` memory and is skipped silently without one, while gap reports and story drafting need the risk line everywhere.
+
+**Option D: inline in `story.md`**
+Fewest files for this slice. Every later consumer would point into a command prompt that carries `$ARGUMENTS` and a process, and any edit for a set-aside consumer changes `/story`'s file and its test surface.
+
+### ✅ Recommendation: Option A, new reference skill `risk-line`
+It matches how the repo already shares definitions across commands, agents, and CLAUDE.md files, and it keeps the blast radius of a later anchor change to one file. It would be wrong if consumers in subagents routinely failed to load an on-demand skill; the planner can list it in its frontmatter `skills:` when `set-aside-findings-show-their-risk` wires it in.
+
+### Decision: Where "real incident" is defined
+The definition goes in the `risk-line` skill as its own section. `set-aside-findings-show-their-risk`'s last criterion weighs "no real incident" with a Low risk, so both stories need the same definition, and `story.md` points to it the way it points to the risk line.
+
+### Decision: Where `story.md` specifies the three Notes lines
+- Story structure, Notes: the section becomes required on every card and ends with the three lines in order. This is the single place for their shapes.
+- Process step 4: each card, split-set cards included, gets its own three lines, with the Incident line judged by the skill's Real incident section.
+- Confirm mode output: a new item 5 shows the ticket's three lines in the Notes shapes as information, with no hold recommendation, and confirm-mode `story.md` does not record them. The pending-design line becomes item 6.
+
+### Consequences
+- `/sync-global` surfaces `skills/risk-line/` as Repo only. It and the edited `story.md` must be promoted in the same sync, or `/story` points to a skill that is absent globally.
+- The Low anchor speaks of an agent improvising. In repos whose stories are product features, drafters apply it by analogy.
+- Slice 2's hold rule and Slice 3's held-findings format read the rating from the `- Risk:` line and the `- Incident: none` line, so both shapes stay fixed.
+- `set-aside-findings-show-their-risk` points to the skill and restates nothing.
+
+### Proposed text
+New file `coding-agent/skills/risk-line/SKILL.md`, whole file:
+
+````
+---
+name: risk-line
+description: The shared risk-line shape, its High, Medium, and Low anchors, and what counts as a real incident. Read by /story and by any step that weighs setting work aside. Not normally invoked directly.
+---
+
+# Risk line
+
+A risk line rates what happens if a call turns out wrong, such as a story never shipping or a finding set aside.
+
+## Shape
+
+`Risk: <High|Medium|Low>. <one sentence naming what happens if it goes wrong and how likely>`
+
+The rating is one of the three words exactly. The sentence names the consequence and its likelihood.
+
+## Anchors
+
+- Low: it might recur, but it would only mean the agent improvises, and it's highly unlikely to make the wrong decision.
+- Medium: a wrong outcome is possible and costs rework, but it stays recoverable.
+- High: if this goes bad it goes real bad. Not likely, but anything north of zero makes it scary.
+
+## Real incident
+
+A real incident is a real run, review, or use that exhibited the problem, or a `skill-testing` baseline that reproduced it, which the input names. A problem the writer only foresees, or an incident the input doesn't name, is no incident.
+````
+
+`coding-agent/commands/story.md`, Story structure, the Notes paragraph replaced with:
+
+````
+**Notes** *(required on every card)*: implementer-facing context: related ticket numbers, repo names, known dependencies, open questions. This is the only section where technical specifics belong. The section ends with these three lines, in this order:
+
+- `- Doing nothing: <one sentence: what happens if the story never ships>`
+- `- Incident: <the run, review, use, or baseline the input names>`, or `- Incident: none`
+- `- Risk: <High|Medium|Low>. <one sentence>`, shaped and rated per the `risk-line` skill
+````
+
+`coding-agent/commands/story.md`, Process step 4 replaced with:
+
+````
+4. Draft the story using the structure above. Each card, every card of a split set included, gets its own Doing nothing, Incident, and Risk lines for its own outcome. The Incident line names an incident only when it is a real incident per the `risk-line` skill, and reads `- Incident: none` otherwise.
+````
+
+`coding-agent/commands/story.md`, Confirm mode output, a new item 5 before the pending-design item, which becomes item 6:
+
+````
+5. The ticket's Doing nothing, Incident, and Risk lines, in the Notes shapes (Story structure below), judged from the ticket as Process step 4 judges them. They are information for the developer: no hold recommendation goes with them, and `story.md` does not record them.
+````
+
+### Required tests
+Verification runs (`skill-testing`, with the subagent reading the repo copies of `story.md` and `risk-line/SKILL.md`) must show:
+- A draft-mode card from an input naming a dated real run, review, or baseline that showed the problem: Notes ends with the three lines, and the Incident line names that incident.
+- A draft-mode card from an input naming no incident: Notes ends with the three lines, and the Incident line reads `- Incident: none`.
+- Each risk line in both runs is shaped `Risk: <High|Medium|Low>. <one sentence>` naming consequence and likelihood.
+- A confirm-mode run on a ticket fixture: output item 5 shows the three lines in the same shapes, with no hold recommendation.
+- Verifier review: the shape, anchors (Low and High verbatim), and real-incident definition appear only in `risk-line/SKILL.md`, and `story.md` points to it without restating them.
+
+Unwritten requirements: None.
+
+## Deferred findings
+
+- `.claude/skills/skill-testing/SKILL.md`, Running a Test: Slice 1's runs were dispatched with a short prompt pointing to each run's `prompt.txt`, where the protocol says the prompt itself holds the file text. Deferred: the file is outside this slice's diff, and the protocol choice (inline text only, or a recorded pointer dispatch) needs its own decision. (sent: docs/held-findings.md: Skill-testing runs dispatched by pointer to prompt.txt)

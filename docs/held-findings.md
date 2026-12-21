@@ -595,3 +595,29 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **Modes:** a developer drafts an idea that already has a held entry, accepts the hold, and the gate writes a second entry for the same story.
 - **Resume when:** a real `/story` hold writes an entry for a story `docs/held-findings.md` already holds.
 - **From:** story weigh-doing-nothing-before-queueing.
+
+## Skill-testing runs dispatched by pointer to prompt.txt
+
+- **File:** .claude/skills/skill-testing/SKILL.md, Running a Test
+- **Priority:** low
+- **Modes:** a coder dispatches each run with a short prompt telling the subagent to read its run directory's `prompt.txt`, so `prompt.txt` no longer equals the prompt as dispatched and the operating text reaches the run as a tool result.
+- **Proposed fix:** add one sentence to Running a Test choosing between two rules: the dispatched prompt holds the full text inline, or a dispatch pointing to the run's own `prompt.txt` is allowed and recorded as such in `version.md`.
+- **Baselines:** 2026-12-21, weigh-doing-nothing-before-queueing Slice 1: 5 of 5 runs (1 baseline, 4 verification) were dispatched by pointer. Records stayed complete, `opened.md` listed only each run's own `prompt.txt`, and every run complied.
+- **Resume when:** a pointer-dispatched run complies less than an inline dispatch of the same text, or the developer asks for the protocol choice.
+- **From:** gap report, weigh-doing-nothing-before-queueing Slice 1 /code-review.
+
+## Drafted card's Notes ends with the Design line after a brainstorm
+
+- **File:** coding-agent/commands/story.md, Process step 5 and Story structure (Notes)
+- **Priority:** low
+- **Modes:** a drafted card's Notes ends with the `Design:` line where the Risk line should be when a developer drafts a story after a brainstorm left a pending design. Process step 5 adds the Design line to Notes with no position, and Story structure says Notes ends with the Doing nothing, Incident, and Risk lines.
+- **Resume when:** a real `/story` draft after a brainstorm places the `Design:` line after the Risk line, or a later step misreads the card's lines because of it.
+- **From:** story weigh-doing-nothing-before-queueing.
+
+## Drafted card shows Notes after Acceptance criteria
+
+- **File:** coding-agent/commands/story.md, Story structure
+- **Priority:** low
+- **Modes:** a drafted card shows Notes after Acceptance criteria when a developer drafts a story with `/story`. Story structure lists the sections but never says the card follows that order. A Slice 1 verification run (verify-b-no-incident, 2026-12-21) placed Notes after Acceptance criteria.
+- **Resume when:** a real `/story` draft orders sections differently from Story structure and a reader or later step trips on it.
+- **From:** story weigh-doing-nothing-before-queueing.
