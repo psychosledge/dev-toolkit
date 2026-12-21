@@ -32,12 +32,12 @@ Everything else: out
 
 ### Slice 3: Stories held on 2026-12-15 rate Low
 **Scope:** the `risk-line` skill's anchors rate the three stories the developer held on 2026-12-15 Low, so the hold rule fires for them. Slice 2's replays rated these cards Medium in 5 of 6 runs, with `Incident: none` in all 6. The Low and High anchor sentences keep the developer's wording verbatim; the change adds to the anchors. `story.md` and the hold rule are unchanged. `set-aside-findings-show-their-risk` reads the same anchors.
-**Status:** not started
-**Commit:** —
+**Status:** ✅ done
+**Commit:** 334a9e0
 **Acceptance Criteria:**
-- [ ] The `risk-line` skill's Anchors section separates Low from Medium for an outcome that costs rework, with the Low and High sentences unchanged. (planner's call: the wording)
-- [ ] A `skill-testing` baseline runs `/story` three times on each of the three cards at c3f65db (`review-catches-a-misread-criterion`, `implied-scope-for-every-story`, `demo-notes-show-scope-and-rough-edges`) under the skill as Slice 1 left it, recording each rating. The verification replays the same nine runs under the edited skill, and every run rates its card Low with `Incident: none` and a hold recommendation.
-- [ ] A verification run on an input whose doing-nothing outcome produces a wrong result before anyone uses it, with no incident named, rates Medium or High and shows no hold recommendation.
+- [x] The `risk-line` skill's Anchors section separates Low from Medium for an outcome that costs rework, with the Low and High sentences unchanged. (planner's call: the wording)
+- [x] A `skill-testing` baseline runs `/story` three times on each of the three cards at c3f65db (`review-catches-a-misread-criterion`, `implied-scope-for-every-story`, `demo-notes-show-scope-and-rough-edges`) under the skill as Slice 1 left it, recording each rating. The verification replays the same nine runs under the edited skill, and every run rates its card Low with `Incident: none` and a hold recommendation.
+- [x] A verification run on an input whose doing-nothing outcome produces a wrong result before anyone uses it, with no incident named, rates Medium or High and shows no hold recommendation.
 **Files:** coding-agent/skills/risk-line/SKILL.md (Anchors)
 **Needs Architect:** no
 
