@@ -85,3 +85,7 @@ Everything else: out
 ### Worth watching in next real use
 - A real `/code-review` consolidation in dev-toolkit gives each pothole a recommendation the developer accepts without asking for one
 - A real consolidation in another repo with `Everything else: in` leans small introduced potholes toward fix
+
+## Deferred findings
+
+- `coding-agent/commands/code-review.md` (whole file, 308 lines; Step 2e `Potholes` heading and Step 4 Potholes paragraph): the file passed 300 lines with the per-pothole recommendation rules. Moving the pothole rules into a reference file beside the command changes structure across Step 2e and Step 4 and needs its own design discussion. (sent: docs/held-findings.md: Pothole rules make code-review.md hard to follow past 300 lines)

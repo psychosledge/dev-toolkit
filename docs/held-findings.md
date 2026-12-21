@@ -578,3 +578,12 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **Baselines:** 2026-12-18, 3 of 4 verification runs saw ` M coding-agent/commands/plan.md` in their gitStatus and none opened it. The verifier counted all of them. The headless sessions followed an orchestrator brief that asked for runs outside the worktree, which the skill does not require. Records in `/Users/bo/.claude/jobs/0ffc827f/tmp/runs/`.
 - **Resume when:** a test run opens the file under test through a working-tree path, or a tester launches processes outside the Agent tool without an instruction asking for it.
 - **From:** gap report, background-replan-from-latest-trunk Slice 1 review.
+
+## Pothole rules make code-review.md hard to follow past 300 lines
+
+- **File:** coding-agent/commands/code-review.md, Step 2e `Potholes` heading and Step 4 Potholes paragraph
+- **Priority:** low
+- **Modes:** an agent applying Step 2e or Step 4 misses a pothole rule stated in the other step.
+- **Proposed fix:** move the pothole rules (consolidation recommendation inputs, the match, the gate template) into a reference file beside the command, and point Step 2e and Step 4 at it.
+- **Resume when:** a real `/code-review` run applies one step's pothole rule while missing the other's, or the file grows further.
+- **From:** each-pothole-comes-with-a-recommendation Slice 1 review, deferred finding.
