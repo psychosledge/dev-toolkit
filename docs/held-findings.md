@@ -587,3 +587,11 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **Proposed fix:** move the pothole rules (consolidation recommendation inputs, the match, the gate template) into a reference file beside the command, and point Step 2e and Step 4 at it.
 - **Resume when:** a real `/code-review` run applies one step's pothole rule while missing the other's, or the file grows further.
 - **From:** each-pothole-comes-with-a-recommendation Slice 1 review, deferred finding.
+
+## Held findings list the same story twice when a developer drafts and holds an idea that is already held
+
+- **File:** coding-agent/commands/story.md, Process steps 6 to 8 (held-story recording)
+- **Priority:** high
+- **Modes:** a developer drafts an idea that already has a held entry, accepts the hold, and the gate writes a second entry for the same story.
+- **Resume when:** a real `/story` hold writes an entry for a story `docs/held-findings.md` already holds.
+- **From:** story weigh-doing-nothing-before-queueing.
