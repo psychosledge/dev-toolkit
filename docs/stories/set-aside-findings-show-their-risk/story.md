@@ -13,6 +13,7 @@ Reviews and plans rate potholes by how likely a user is to hit them, and they gi
 - One shared definition of the risk line: High, Medium, or Low, then one sentence naming what happens if it goes wrong and how likely that is.
 - The risk line appears on gap reports, on code review findings that are deferred, skipped, or sent as potholes, on planning potholes and the known-issues question, on held findings, and on gaps a skill test accepts without fixing.
 - Priority stays where it is today, alongside the risk line.
+- Where a recommendation sets a finding aside, it weighs the same two questions the story gate does: whether a real incident showed the problem, and its risk. A finding with no incident and a Low risk leans toward holding or dropping it, and the reason names both.
 
 ## Notes
 
@@ -21,6 +22,8 @@ Reviews and plans rate potholes by how likely a user is to hit them, and they gi
 - Priority measures likelihood and reach. Risk adds consequence and recoverability.
 - Sits next to the recommendation reason from `each-pothole-comes-with-a-recommendation`. Plan after that story lands.
 - Shares the risk line definition with `weigh-doing-nothing-before-queueing`.
+- Extends `weigh-doing-nothing-before-queueing`'s hold rule from the story gate to every set-aside recommendation. Plan after that story lands.
+- Explore which dispositions the lean applies to (fix, defer, skip, hold, drop). The pothole drop lean from `each-pothole-comes-with-a-recommendation` is a starting point.
 - Doing nothing: the developer keeps triaging set-aside findings without seeing their consequence. Risk: Medium. A rare finding whose failure is costly gets dropped alongside harmless ones, and nothing on screen tells them apart.
 
 ## Acceptance criteria
@@ -32,6 +35,7 @@ Reviews and plans rate potholes by how likely a user is to hit them, and they gi
 - A developer reading a skill test's result sees a risk line on each gap the test accepted without fixing.
 - Every risk line follows the same shape and names both the consequence and its likelihood.
 - A developer reading an auto-slice or auto-story end report sees the same risk line on each finding it set aside.
+- A finding with no real incident behind it and a Low risk is recommended for holding or dropping, with a reason naming both.
 
 ## Out of scope
 
