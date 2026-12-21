@@ -74,6 +74,7 @@ Everything else: out
 
 - A drafted card's Notes ends with the `Design:` line where the Risk line should be when a developer drafts a story after a brainstorm left a pending design: pothole (low) (sent: docs/held-findings.md: Drafted card's Notes ends with the Design line after a brainstorm)
 - A drafted card shows Notes after Acceptance criteria when a developer drafts a story with `/story`: pothole (low) (sent: docs/held-findings.md: Drafted card shows Notes after Acceptance criteria)
+- A finding set aside during planning gets a risk rating based on the wrong state when a developer approves a plan whose code doesn't exist yet: pothole (low) (sent: docs/held-findings.md: A finding set aside during planning gets a risk rating based on the wrong state when a developer approves a plan whose code doesn't exist yet)
 
 ## Walkthrough Checklist
 

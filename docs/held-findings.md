@@ -621,3 +621,11 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **Modes:** a drafted card shows Notes after Acceptance criteria when a developer drafts a story with `/story`. Story structure lists the sections but never says the card follows that order. A Slice 1 verification run (verify-b-no-incident, 2026-12-21) placed Notes after Acceptance criteria.
 - **Resume when:** a real `/story` draft orders sections differently from Story structure and a reader or later step trips on it.
 - **From:** story weigh-doing-nothing-before-queueing.
+
+## A finding set aside during planning gets a risk rating based on the wrong state when a developer approves a plan whose code doesn't exist yet
+
+- **File:** coding-agent/skills/risk-line/SKILL.md, Anchors
+- **Priority:** low
+- **Modes:** the Low and Medium test asks "what exists today" and doesn't say whether that means the current repo or the work as planned, so a finding set aside at the plan gate can be rated on either.
+- **Resume when:** a real `/plan` run rates a set-aside finding on the current repo where the planned work was meant, or two runs rate the same planned finding differently because of it.
+- **From:** story weigh-doing-nothing-before-queueing.

@@ -19,6 +19,13 @@ The rating is one of the three words exactly.
 - Medium: a wrong outcome is possible and costs rework, but it stays recoverable.
 - High: if this goes bad it goes real bad. Not likely, but anything north of zero makes it scary.
 
+When the outcome costs rework but stays recoverable, what exists today decides between Low and Medium:
+
+- Low: what exists is right as far as it goes and only lacks something, such as a check, a reminder, or information. The rework comes only if a person or agent then slips or decides without it.
+- Medium: what exists produces a wrong result by itself, with nobody making a mistake.
+
+Either way, the risk sentence also says how likely that outcome is, separately from what would cause it.
+
 ## Real incident
 
 A real incident is a real run, review, or use that exhibited the problem, or a `skill-testing` baseline that reproduced it, which the input names. A problem the writer only foresees, or an incident the input doesn't name, is no incident.
