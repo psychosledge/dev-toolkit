@@ -20,13 +20,13 @@ Everything else: out
 
 ### Slice 2: Low-stakes stories come with a hold recommendation
 **Scope:** at the approval gate, a drafted card with no real incident and a Low risk is presented with a recommendation to hold it and the incident that would bring it back. Every other card is presented as today. The gate's outcomes are unchanged in this slice: until Slice 4 lands, approving a card with a hold recommendation queues it as today (planner's call). The story sets recommendation rules for the story gate's two outcomes, queue and hold, and leaves code review's fix, defer, skip, hold, and drop rules as they are. Rules for every disposition go to a follow-up story drafted with `/story` after this plan lands.
-**Status:** not started
-**Commit:** —
+**Status:** ✅ done
+**Commit:** d572c22
 **Acceptance Criteria:**
-- [ ] A drafted card with no real incident and a Low risk is presented with a hold recommendation that names the trigger that would bring it back, phrased as held findings' `**Resume when:**` field. For a story whose doing-nothing outcome is a failure, the trigger is `a real <run, review, or use> shows <the problem>`. For a story whose doing-nothing outcome is a missed improvement, it is the event that makes the story worth doing, such as a named story landing or the developer asking for it. (planner's call)
-- [ ] A drafted card with a real incident, or a Medium or High risk, is presented with no hold recommendation.
-- [ ] A `skill-testing` baseline gives `/story` the text of `git show c3f65db:docs/stories/demo-notes-show-scope-and-rough-edges/story.md` as its input under `story.md` as Slice 1 left it, and records whether a hold recommendation appears; the expected baseline shows none. The verification run replays the same input under the edited file and produces a hold recommendation naming a resume incident. A verification card rated anything but Low with no incident fails the run. The rating varies between runs; Slice 3 makes it reliable. (planner's call)
-- [ ] A `skill-testing` verification run drafts a card from an input naming a real incident and shows no hold recommendation.
+- [x] A drafted card with no real incident and a Low risk is presented with a hold recommendation that names the trigger that would bring it back, phrased as held findings' `**Resume when:**` field. For a story whose doing-nothing outcome is a failure, the trigger is `a real <run, review, or use> shows <the problem>`. For a story whose doing-nothing outcome is a missed improvement, it is the event that makes the story worth doing, such as a named story landing or the developer asking for it. (planner's call)
+- [x] A drafted card with a real incident, or a Medium or High risk, is presented with no hold recommendation.
+- [x] A `skill-testing` baseline gives `/story` the text of `git show c3f65db:docs/stories/demo-notes-show-scope-and-rough-edges/story.md` as its input under `story.md` as Slice 1 left it, and records whether a hold recommendation appears; the expected baseline shows none. The verification run replays the same input under the edited file and produces a hold recommendation naming a resume incident. A verification card rated anything but Low with no incident fails the run. The rating varies between runs; Slice 3 makes it reliable. (planner's call)
+- [x] A `skill-testing` verification run drafts a card from an input naming a real incident and shows no hold recommendation.
 **Files:** coding-agent/commands/story.md (Process steps 5 and 6)
 **Needs Architect:** no
 
