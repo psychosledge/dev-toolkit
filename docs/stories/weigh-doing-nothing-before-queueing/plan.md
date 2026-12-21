@@ -138,7 +138,7 @@ The definition goes in the `risk-line` skill as its own section. `set-aside-find
 ### Consequences
 - `/sync-global` surfaces `skills/risk-line/` as Repo only. It and the edited `story.md` must be promoted in the same sync, or `/story` points to a skill that is absent globally.
 - The Low anchor speaks of an agent improvising. In repos whose stories are product features, drafters apply it by analogy.
-- Slice 2's hold rule and Slice 3's held-findings format read the rating from the `- Risk:` line and the `- Incident: none` line, so both shapes stay fixed.
+- Slice 2's hold rule and Slice 4's held-findings format read the rating from the `- Risk:` line and the `- Incident: none` line, so both shapes stay fixed.
 - `set-aside-findings-show-their-risk` points to the skill and restates nothing.
 
 ### Proposed text
