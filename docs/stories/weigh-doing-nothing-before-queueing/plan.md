@@ -5,16 +5,16 @@ Everything else: out
 
 ### Slice 1: Drafted cards state what happens if the story never ships
 **Scope:** `/story` draft mode adds a doing-nothing outcome, an incident line, and a risk line to every drafted card, and the risk line's shape and anchors get one shared definition. No hold recommendation and no change to the approval gate's outcomes. Confirm mode shows the same three lines for the ticket as information, and a confirmed ticket never gets a hold recommendation in Slices 2 and 3.
-**Status:** not started
-**Commit:** —
+**Status:** ✅ done
+**Commit:** c0097e7
 **Acceptance Criteria:**
-- [ ] A card drafted in draft mode states what happens if the story never ships, whether a real incident prompted it, and a risk line shaped `Risk: <High|Medium|Low>. <one sentence naming what happens if it goes wrong and how likely>`.
-- [ ] The three lines sit in the card's Notes as `- Doing nothing: <one sentence>`, `- Incident: <the run, review, use, or baseline the input names>` or `- Incident: none`, and `- Risk: ...`, matching this story's own card. (planner's call)
-- [ ] A real incident is a real run, review, or use that exhibited the problem, or a `skill-testing` baseline that reproduced it, which the input names. A problem the drafter only foresees, or an incident the input doesn't name, is recorded as no incident.
-- [ ] The risk line's shape and its anchors are defined once, in a file `set-aside-findings-show-their-risk` (`docs/stories/set-aside-findings-show-their-risk/story.md`) can point to without restating them. Low and High carry the developer's anchors from this story's Notes, verbatim: "Low: it might recur, but it would only mean the agent improvises, and it's highly unlikely to make the wrong decision." "High: if this goes bad it goes real bad. Not likely, but anything north of zero makes it scary." Medium is a wrong outcome that is possible and costs rework but stays recoverable.
-- [ ] Each card of a split set carries its own three lines.
-- [ ] Confirm mode's output shows the ticket's doing-nothing outcome, incident, and risk line in the same shapes, and makes no hold recommendation.
-- [ ] A `skill-testing` verification run drafts one card from an input naming an incident and one from an input naming none, and each card shows the three lines with its incident stated correctly. A third run confirms a ticket fixture and shows the three lines with no hold recommendation. An input naming an incident names a dated real run, review, or baseline that showed the problem. (planner's call)
+- [x] A card drafted in draft mode states what happens if the story never ships, whether a real incident prompted it, and a risk line shaped `Risk: <High|Medium|Low>. <one sentence naming what happens if it goes wrong and how likely>`.
+- [x] The three lines sit in the card's Notes as `- Doing nothing: <one sentence>`, `- Incident: <the run, review, use, or baseline the input names>` or `- Incident: none`, and `- Risk: ...`, matching this story's own card. (planner's call)
+- [x] A real incident is a real run, review, or use that exhibited the problem, or a `skill-testing` baseline that reproduced it, which the input names. A problem the drafter only foresees, or an incident the input doesn't name, is recorded as no incident.
+- [x] The risk line's shape and its anchors are defined once, in a file `set-aside-findings-show-their-risk` (`docs/stories/set-aside-findings-show-their-risk/story.md`) can point to without restating them. Low and High carry the developer's anchors from this story's Notes, verbatim: "Low: it might recur, but it would only mean the agent improvises, and it's highly unlikely to make the wrong decision." "High: if this goes bad it goes real bad. Not likely, but anything north of zero makes it scary." Medium is a wrong outcome that is possible and costs rework but stays recoverable.
+- [x] Each card of a split set carries its own three lines.
+- [x] Confirm mode's output shows the ticket's doing-nothing outcome, incident, and risk line in the same shapes, and makes no hold recommendation.
+- [x] A `skill-testing` verification run drafts one card from an input naming an incident and one from an input naming none, and each card shows the three lines with its incident stated correctly. A third run confirms a ticket fixture and shows the three lines with no hold recommendation. An input naming an incident names a dated real run, review, or baseline that showed the problem. (planner's call)
 **Files:** coding-agent/commands/story.md (Confirm mode output, Story structure, Process step 4), the shared risk-line definition's file (architect picks)
 **Needs Architect:** yes — where the shared risk-line definition lives, given `set-aside-findings-show-their-risk` will reuse it from gap reports, code review, plan, and held findings.
 
