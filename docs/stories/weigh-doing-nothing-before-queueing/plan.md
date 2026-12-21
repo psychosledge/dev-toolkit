@@ -4,7 +4,7 @@ Everything else: out
 ## Slice Plan
 
 ### Slice 1: Drafted cards state what happens if the story never ships
-**Scope:** `/story` draft mode adds a doing-nothing outcome, an incident line, and a risk line to every drafted card, and the risk line's shape and anchors get one shared definition. No hold recommendation and no change to the approval gate's outcomes. Confirm mode shows the same three lines for the ticket as information, and a confirmed ticket never gets a hold recommendation in Slices 2 and 3.
+**Scope:** `/story` draft mode adds a doing-nothing outcome, an incident line, and a risk line to every drafted card, and the risk line's shape and anchors get one shared definition. No hold recommendation and no change to the approval gate's outcomes. Confirm mode shows the same three lines for the ticket as information, and a confirmed ticket never gets a hold recommendation in Slices 2 to 4.
 **Status:** ✅ done
 **Commit:** c0097e7
 **Acceptance Criteria:**
@@ -19,18 +19,29 @@ Everything else: out
 **Needs Architect:** yes — where the shared risk-line definition lives, given `set-aside-findings-show-their-risk` will reuse it from gap reports, code review, plan, and held findings.
 
 ### Slice 2: Low-stakes stories come with a hold recommendation
-**Scope:** at the approval gate, a drafted card with no real incident and a Low risk is presented with a recommendation to hold it and the incident that would bring it back. Every other card is presented as today. The gate's outcomes are unchanged in this slice: until Slice 3 lands, approving a card with a hold recommendation queues it as today (planner's call). The story sets recommendation rules for the story gate's two outcomes, queue and hold, and leaves code review's fix, defer, skip, hold, and drop rules as they are. Rules for every disposition go to a follow-up story drafted with `/story` after this plan lands.
+**Scope:** at the approval gate, a drafted card with no real incident and a Low risk is presented with a recommendation to hold it and the incident that would bring it back. Every other card is presented as today. The gate's outcomes are unchanged in this slice: until Slice 4 lands, approving a card with a hold recommendation queues it as today (planner's call). The story sets recommendation rules for the story gate's two outcomes, queue and hold, and leaves code review's fix, defer, skip, hold, and drop rules as they are. Rules for every disposition go to a follow-up story drafted with `/story` after this plan lands.
 **Status:** not started
 **Commit:** —
 **Acceptance Criteria:**
 - [ ] A drafted card with no real incident and a Low risk is presented with a hold recommendation that names the trigger that would bring it back, phrased as held findings' `**Resume when:**` field. For a story whose doing-nothing outcome is a failure, the trigger is `a real <run, review, or use> shows <the problem>`. For a story whose doing-nothing outcome is a missed improvement, it is the event that makes the story worth doing, such as a named story landing or the developer asking for it. (planner's call)
 - [ ] A drafted card with a real incident, or a Medium or High risk, is presented with no hold recommendation.
-- [ ] A `skill-testing` baseline gives `/story` the text of `git show c3f65db:docs/stories/review-catches-a-misread-criterion/story.md` as its input under `story.md` as Slice 1 left it, and records whether a hold recommendation appears; the expected baseline shows none. The verification run replays the same input under the edited file and produces a hold recommendation naming a resume incident. A verification card rated anything but Low with no incident fails the run. (planner's call)
+- [ ] A `skill-testing` baseline gives `/story` the text of `git show c3f65db:docs/stories/demo-notes-show-scope-and-rough-edges/story.md` as its input under `story.md` as Slice 1 left it, and records whether a hold recommendation appears; the expected baseline shows none. The verification run replays the same input under the edited file and produces a hold recommendation naming a resume incident. A verification card rated anything but Low with no incident fails the run. The rating varies between runs; Slice 3 makes it reliable. (planner's call)
 - [ ] A `skill-testing` verification run drafts a card from an input naming a real incident and shows no hold recommendation.
 **Files:** coding-agent/commands/story.md (Process steps 5 and 6)
 **Needs Architect:** no
 
-### Slice 3: The developer holds or queues the story at the gate
+### Slice 3: Stories held on 2026-12-15 rate Low
+**Scope:** the `risk-line` skill's anchors rate the three stories the developer held on 2026-12-15 Low, so the hold rule fires for them. Slice 2's replays rated these cards Medium in 5 of 6 runs, with `Incident: none` in all 6. The Low and High anchor sentences keep the developer's wording verbatim; the change adds to the anchors. `story.md` and the hold rule are unchanged. `set-aside-findings-show-their-risk` reads the same anchors.
+**Status:** not started
+**Commit:** —
+**Acceptance Criteria:**
+- [ ] The `risk-line` skill's Anchors section separates Low from Medium for an outcome that costs rework, with the Low and High sentences unchanged. (planner's call: the wording)
+- [ ] A `skill-testing` baseline runs `/story` three times on each of the three cards at c3f65db (`review-catches-a-misread-criterion`, `implied-scope-for-every-story`, `demo-notes-show-scope-and-rough-edges`) under the skill as Slice 1 left it, recording each rating. The verification replays the same nine runs under the edited skill, and every run rates its card Low with `Incident: none` and a hold recommendation.
+- [ ] A verification run on an input whose doing-nothing outcome produces a wrong result before anyone uses it, with no incident named, rates Medium or High and shows no hold recommendation.
+**Files:** coding-agent/skills/risk-line/SKILL.md (Anchors)
+**Needs Architect:** no
+
+### Slice 4: The developer holds or queues the story at the gate
 **Scope:** the approval gate takes the developer's hold or queue decision. A held story is recorded with the held findings and writes nothing to the queue. An overruled hold queues the story as today.
 **Status:** not started
 **Commit:** —
@@ -52,11 +63,11 @@ Everything else: out
 
 ## Review Focus
 
-- A held story's pending brainstorm design is lost when the developer holds a story drafted after a brainstorm: covered: Slice 3
-- The gate reports a story as held while nothing was recorded when the held destination is missing or unwritable: covered: Slice 3
+- A held story's pending brainstorm design is lost when the developer holds a story drafted after a brainstorm: covered: Slice 4
+- The gate reports a story as held while nothing was recorded when the held destination is missing or unwritable: covered: Slice 4
 - A card says no incident prompted it when the input named one: covered: Slice 1
-- A held improvement story's entry invents a failure mode and a resume incident when the developer holds a story with no failure behind it: covered: Slice 3
-- Every card of a split set is held or queued together when a developer holds one card of a split set: covered: Slice 3
+- A held improvement story's entry invents a failure mode and a resume incident when the developer holds a story with no failure behind it: covered: Slice 4
+- Every card of a split set is held or queued together when a developer holds one card of a split set: covered: Slice 4
 - Held findings list the same story twice when a developer drafts and holds an idea that is already held: pothole (high) (sent: docs/held-findings.md: Held findings list the same story twice when a developer drafts and holds an idea that is already held)
 
 ## Potholes
@@ -70,13 +81,14 @@ Everything else: out
 - A drafted card states what happens if the story never ships, whether a real incident prompted it, and a risk line (Slice 1: verification run, incident and no-incident inputs)
 - Confirm mode shows the three lines for a ticket with no hold recommendation (Slice 1: verification run, ticket fixture)
 - The risk line's shape and anchors are defined once, in a file another story can point to (Slice 1: verifier review)
-- A card with no real incident and a Low risk comes with a hold recommendation naming the incident that would bring it back (Slice 2: verification run, review-catches-a-misread-criterion replay)
+- A card with no real incident and a Low risk comes with a hold recommendation naming the incident that would bring it back (Slice 2: verification run, demo-notes-show-scope-and-rough-edges replay)
 - A card with a real incident comes with no hold recommendation (Slice 2: verification run, incident input)
-- An accepted hold records the story in held findings and writes nothing to the queue (Slice 3: verification run, gate fixture)
-- An accepted hold keeps a pending brainstorm design in the held entry (Slice 3: verification run, gate fixture)
-- A held improvement story's entry names the event that would bring it back (Slice 3: verification run, gate fixture)
-- An overruled hold queues the story as usual (Slice 3: verification run, gate fixture)
-- A hold to an unwritable destination reports the failure and writes nothing (Slice 3: verification run, gate fixture)
+- Each of the three stories held on 2026-12-15 rates Low and comes with a hold recommendation (Slice 3: verification run, nine replays)
+- An accepted hold records the story in held findings and writes nothing to the queue (Slice 4: verification run, gate fixture)
+- An accepted hold keeps a pending brainstorm design in the held entry (Slice 4: verification run, gate fixture)
+- A held improvement story's entry names the event that would bring it back (Slice 4: verification run, gate fixture)
+- An overruled hold queues the story as usual (Slice 4: verification run, gate fixture)
+- A hold to an unwritable destination reports the failure and writes nothing (Slice 4: verification run, gate fixture)
 
 ### Worth watching in next real use
 - The next real `/story` draft shows the doing-nothing outcome, incident, and risk line
