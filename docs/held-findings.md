@@ -646,3 +646,19 @@ Failure modes no real run has shown yet, and stories held at the `/story` gate. 
 - **Proposed fix:** move Backlog entries and Deferred-finding dispositions into a reference file in the same skill directory, and update the pointers in `story.md`, `plan.md`, and `code-review.md`.
 - **Resume when:** a real run misses or misapplies a backlog, pothole, or held-story rule stated in the file.
 - **From:** story weigh-doing-nothing-before-queueing, Slice 4 review.
+
+## A held finding shows an older risk rating than the commit gate did when a developer reviews a change that altered the risk of an already-sent pothole
+
+- **File:** coding-agent/commands/code-review.md, Step 4 Potholes; coding-agent/skills/tracking/SKILL.md, Sending potholes
+- **Priority:** high
+- **Modes:** `/code-review` rates a pothole again from the diff and updates its risk line in `plan.md`. Sending potholes skips a line that already carries a `(sent: ...)` annotation, so the destination entry keeps the earlier rating.
+- **Resume when:** a real `/code-review` changes the risk of an already-sent pothole and its held-findings entry still shows the earlier rating.
+- **From:** story set-aside-findings-show-their-risk.
+
+## A tech-debt entry shows a guessed risk line when a developer plans a story touching a file whose backlog entry says too little to judge
+
+- **File:** coding-agent/commands/plan.md, tech-debt fold question
+- **Priority:** low
+- **Modes:** the main session writes a risk line for each matching tech-debt entry. An entry that states too little to judge the consequence or its likelihood gets a rating with nothing behind it.
+- **Resume when:** a real `/plan` fold question shows a risk line whose rating the backlog entry doesn't support.
+- **From:** story set-aside-findings-show-their-risk.
