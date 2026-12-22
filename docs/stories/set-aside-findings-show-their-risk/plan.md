@@ -155,14 +155,20 @@ Terms and rules every slice shares:
 - An already-sent pothole loses its risk line or its sent reference when a developer replans a story: covered: Slice 3
 - A held finding has no risk line when a developer holds a pothole in a repo whose own entry format names no risk field: covered: Slice 4
 - A held finding shows an older risk rating than the commit gate did when a developer reviews a change that altered the risk of an already-sent pothole: pothole (high) (sent: docs/held-findings.md: A held finding shows an older risk rating than the commit gate did when a developer reviews a change that altered the risk of an already-sent pothole)
+  - Risk: Medium. Someone could prioritize from an outdated rating, which is unlikely because it needs a later change to alter the risk.
 - A tech-debt entry shows a guessed risk line when a developer plans a story touching a file whose backlog entry says too little to judge: pothole (low) (sent: docs/held-findings.md: A tech-debt entry shows a guessed risk line when a developer plans a story touching a file whose backlog entry says too little to judge)
+  - Risk: Low. A developer could weigh a guess as fact, which is unlikely because the entry's thin detail is visible beside it.
 
 ## Potholes
 
 - The commit gate says nothing about a finding whose queued fix was abandoned when a developer leaves out a non-pothole fix during the fix loop without naming a new disposition: pothole (low) (sent: docs/held-findings.md: The commit gate says nothing about a finding whose queued fix was abandoned when a developer leaves out a non-pothole fix during the fix loop without naming a new disposition)
+  - Risk: Low. An unfixed problem could be forgotten, which is unlikely because the developer just chose to leave it out.
 - A plan still shows a risk line under a pothole that was fixed when a developer fixes a pothole whose `plan.md` line already had one: pothole (low) (sent: docs/held-findings.md: A plan still shows a risk line under a pothole that was fixed when a developer fixes a pothole whose `plan.md` line already had one)
+  - Risk: Low. A reader could think a fixed problem is still open, which is possible but quickly cleared up by checking the code.
 - The review's list of changed files leaves out new files when a developer reviews work that adds a file not yet added to git: pothole (high) (sent: docs/held-findings.md: The review's list of changed files leaves out new files when a developer reviews work that adds a file not yet added to git)
+  - Risk: Medium. A new file could be committed without being walked through, which is plausible whenever a change adds one.
 - A finding lands in an arbitrary group when a developer reviews a change with a finding in a file outside the diff: pothole (low) (sent: docs/held-findings.md: A finding lands in an arbitrary group when a developer reviews a change with a finding in a file outside the diff)
+  - Risk: Low. The finding appears in an odd place but is still shown, so a wrong decision is highly unlikely.
 
 ## Walkthrough Checklist
 

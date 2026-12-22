@@ -29,3 +29,9 @@ Either way, the risk sentence also says how likely that outcome is, separately f
 ## Real incident
 
 A real incident is a real run, review, or use that exhibited the problem, or a `skill-testing` baseline that reproduced it, which the input names. A problem the writer only foresees, or an incident the input doesn't name, is no incident.
+
+When a code review judges a finding, including one it inherits from `plan.md`:
+
+- The input is the diff, the verifier's report, `story.md`, `plan.md`, a matching held-findings entry, and the developer's messages.
+- The review under way is no incident for a finding it raised.
+- An earlier verifier or autonomous review that only raised the finding from reading the code is no incident.
