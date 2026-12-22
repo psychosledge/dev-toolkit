@@ -17,24 +17,24 @@ Terms and rules every slice shares:
 
 ### Slice 1: A code review shows a risk line on every finding it sets aside
 **Scope:** `/code-review` Owner Mode. A risk line appears under each `defer`, `skip`, and `pothole` recommendation during the walk, under each deferred, skipped, held, and dropped item at consolidation, under each entry Step 3b records, and under each item at the commit gate. The commit gate gains a list of deferred and skipped findings, since it lists only potholes today. Recommendations stay as they are until Slice 2. Unchanged: Reviewer Mode, the verifier's report, pothole priority, Kill-Matrix removal candidates and Optional improvements (they carry no recommendation), backlog entry format for deferred findings, and the entries sent to the potholes destination (Slice 4).
-**Status:** not started
-**Commit:** —
+**Status:** ✅ done
+**Commit:** f40273a
 **Acceptance Criteria:**
-- [ ] Baseline and verification runs use one review fixture whose findings include a deferred finding, a skipped finding, a held pothole, a dropped pothole, and a finding fixed now. The baseline's record shows what each of consolidation and the commit gate says about them.
-- [ ] Verification run, walk: each finding recommended `defer`, `skip`, or `pothole` shows a risk line at either depth.
-- [ ] Verification run, consolidation: each item under Deferred and Skipped, and each pothole recommended `hold` or `drop`, shows a risk line below it, and each pothole's priority is unchanged.
-- [ ] Verification run, commit gate: the message lists every deferred, skipped, held, and dropped finding by its `#N` number, each with its risk line, and asks nothing about any single one.
-- [ ] Verification run, commit gate: "Approve to commit?" is the message's last line, after every list and after the destination question when one is asked.
-- [ ] Verification run, commit gate with deferred or skipped findings and no potholes: the findings are listed with risk lines, and no pothole destination is named or asked for.
-- [ ] The commit gate's deferred and skipped lists hold this review's findings only. Entries earlier slices or autonomous runs left under `## Deferred findings` are neither listed nor rated again. (planner's call)
-- [ ] Verification runs: every risk line names both the consequence and how likely it is, and is rated by the `risk-line` skill's anchors.
-- [ ] Verification run, override: a finding the developer moves from `fix now` to `defer` or `skip`, or a pothole moved from `fix` to `hold` or `drop`, shows a risk line from the next message that lists it.
-- [ ] Verification run, approval: each finding recorded under `plan.md`'s `## Deferred findings`, and each held or dropped pothole's line in `plan.md`, under Review Focus or `## Potholes`, has its risk line nested below it. A line that had none gains one in place. Skipped findings are still not recorded.
-- [ ] Verification run, `plan.md` fixture with a hand-written risk line on a pothole: the pothole is rated again from the diff. When the rating or outcome changed, the line in `plan.md` is updated. (planner's call)
-- [ ] A Kill-Matrix removal candidate shows no risk line in `/code-review`, including one an autonomous run recorded with a risk line. (planner's call)
-- [ ] The main session writes the risk line from the facts in the verifier's report. The verifier review confirms `coding-agent/agents/verifier.md` is unchanged.
-- [ ] The verifier review confirms Reviewer Mode, pothole priority rules, and destination resolution are unchanged.
-- [ ] The edit is committed and synced via `/sync-global`.
+- [x] Baseline and verification runs use one review fixture whose findings include a deferred finding, a skipped finding, a held pothole, a dropped pothole, and a finding fixed now. The baseline's record shows what each of consolidation and the commit gate says about them.
+- [x] Verification run, walk: each finding recommended `defer`, `skip`, or `pothole` shows a risk line at either depth.
+- [x] Verification run, consolidation: each item under Deferred and Skipped, and each pothole recommended `hold` or `drop`, shows a risk line below it, and each pothole's priority is unchanged.
+- [x] Verification run, commit gate: the message lists every deferred, skipped, held, and dropped finding by its `#N` number, each with its risk line, and asks nothing about any single one.
+- [x] Verification run, commit gate: "Approve to commit?" is the message's last line, after every list and after the destination question when one is asked.
+- [x] Verification run, commit gate with deferred or skipped findings and no potholes: the findings are listed with risk lines, and no pothole destination is named or asked for.
+- [x] The commit gate's deferred and skipped lists hold this review's findings only. Entries earlier slices or autonomous runs left under `## Deferred findings` are neither listed nor rated again. (planner's call)
+- [x] Verification runs: every risk line names both the consequence and how likely it is, and is rated by the `risk-line` skill's anchors.
+- [x] Verification run, override: a finding the developer moves from `fix now` to `defer` or `skip`, or a pothole moved from `fix` to `hold` or `drop`, shows a risk line from the next message that lists it.
+- [x] Verification run, approval: each finding recorded under `plan.md`'s `## Deferred findings`, and each held or dropped pothole's line in `plan.md`, under Review Focus or `## Potholes`, has its risk line nested below it. A line that had none gains one in place. Skipped findings are still not recorded.
+- [x] Verification run, `plan.md` fixture with a hand-written risk line on a pothole: the pothole is rated again from the diff. When the rating or outcome changed, the line in `plan.md` is updated. (planner's call)
+- [x] A Kill-Matrix removal candidate shows no risk line in `/code-review`, including one an autonomous run recorded with a risk line. (planner's call)
+- [x] The main session writes the risk line from the facts in the verifier's report. The verifier review confirms `coding-agent/agents/verifier.md` is unchanged.
+- [x] The verifier review confirms Reviewer Mode, pothole priority rules, and destination resolution are unchanged.
+- [x] The edit is committed and synced via `/sync-global`.
 **Files:** coding-agent/commands/code-review.md
 **Needs Architect:** no. The definition exists, and the story places the writing in the main session.
 **Scaffolding for:** [Slice 3: A plan's potholes and known issues show their risk], [Slice 4: Held findings carry their risk line], [Slice 5: Autonomous run reports show the same risk line] — `plan.md` starts holding each set-aside finding's risk line, which these slices write or read.
