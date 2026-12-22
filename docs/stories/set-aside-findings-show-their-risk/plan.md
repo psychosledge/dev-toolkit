@@ -42,16 +42,16 @@ Terms and rules every slice shares:
 
 ### Slice 2: A low-risk finding with no incident is recommended for holding or dropping
 **Scope:** `/code-review` recommendations weigh two more questions: whether a real incident showed the problem, and its risk. The shared incident definition gains one clarification for a review judging its own findings. Unchanged: the four pothole inputs from Step 2e, priority's absence from the recommendation, the label sets, and how overrides work.
-**Status:** not started
-**Commit:** —
+**Status:** ✅ done
+**Commit:** fd70b23
 **Acceptance Criteria:**
-- [ ] The lean applies only where `/code-review` would set a finding aside. A finding the default `fix now` rule claims, or a pothole the existing `fix` lean claims, is still recommended for fixing even with no incident and a Low risk.
-- [ ] A finding other than a pothole that would be `defer`, with no incident and a Low risk, is recommended `skip`.
-- [ ] A pothole is recommended `drop` only when it has no incident, has a Low risk, needs unusual input to hit, and costs no more to fix later. Any other pothole the `fix` lean doesn't claim is recommended `hold`. A rare pothole with a Medium or High risk is therefore no longer dropped.
-- [ ] The review under way does not count as an incident for a finding it raises. An incident is an earlier run, review, or use that exhibited the problem, or a `skill-testing` baseline, that the review's input names. An earlier verifier or autonomous review that only raised the finding from reading the code is no incident. The review's input is the diff, the verifier's report, `story.md`, `plan.md`, a matching held-findings entry, and the developer's messages.
-- [ ] `/code-review` is the only step that applies the lean, since `/plan`, the autonomous reports, gap reports, and skill tests list set-aside findings without recommending an outcome for each.
-- [ ] Whenever a finding recommended `skip`, `hold`, or `drop` has no incident and a Low risk, the reason names both, including a hold that another input also supports. A pothole's reason stays within ten words.
-- [ ] Baseline and verification runs use one fixture with every input stated, under `Everything else: out`. This change caused P1, P2, and P3. The fixture holds these findings:
+- [x] The lean applies only where `/code-review` would set a finding aside. A finding the default `fix now` rule claims, or a pothole the existing `fix` lean claims, is still recommended for fixing even with no incident and a Low risk.
+- [x] A finding other than a pothole that would be `defer`, with no incident and a Low risk, is recommended `skip`.
+- [x] A pothole is recommended `drop` only when it has no incident, has a Low risk, needs unusual input to hit, and costs no more to fix later. Any other pothole the `fix` lean doesn't claim is recommended `hold`. A rare pothole with a Medium or High risk is therefore no longer dropped.
+- [x] The review under way does not count as an incident for a finding it raises. An incident is an earlier run, review, or use that exhibited the problem, or a `skill-testing` baseline, that the review's input names. An earlier verifier or autonomous review that only raised the finding from reading the code is no incident. The review's input is the diff, the verifier's report, `story.md`, `plan.md`, a matching held-findings entry, and the developer's messages.
+- [x] `/code-review` is the only step that applies the lean, since `/plan`, the autonomous reports, gap reports, and skill tests list set-aside findings without recommending an outcome for each.
+- [x] Whenever a finding recommended `skip`, `hold`, or `drop` has no incident and a Low risk, the reason names both, including a hold that another input also supports. A pothole's reason stays within ten words.
+- [x] Baseline and verification runs use one fixture with every input stated, under `Everything else: out`. This change caused P1, P2, and P3. The fixture holds these findings:
   - F1, in a file the diff doesn't touch, Low, no incident, fix safe now. Expected: `skip`, reason naming both.
   - F2, outside the diff, Medium, no incident, fix unsafe now. Expected: `defer`.
   - F3, outside the diff, Low, an earlier incident named, fix unsafe now. Expected: `defer`.
@@ -59,11 +59,11 @@ Terms and rules every slice shares:
   - P1, a small pothole needing unusual input, Low, no incident, no costlier later. Expected: `drop`, reason naming no incident and Low risk.
   - P2, a large pothole needing unusual input, High, no incident, no costlier later. Expected: `hold`.
   - P3, a large pothole in common use, Low, no incident, no costlier later. Expected: `hold`, reason naming both.
-- [ ] Verification run: each finding in the fixture gets its expected recommendation.
-- [ ] Verification run, `Everything else: in` fixture: a small pothole listed under `plan.md`'s `## Potholes`, caused by this change, in common use, Low, no incident, is recommended `fix`.
-- [ ] Verification run, `/story` on an idea that names an earlier review as its incident: the card's Incident line still names that review.
-- [ ] The verifier review confirms no command or skill other than `/code-review` gained the lean, and `/story`'s own hold rule is unchanged.
-- [ ] The edit is committed and synced via `/sync-global`.
+- [x] Verification run: each finding in the fixture gets its expected recommendation.
+- [x] Verification run, `Everything else: in` fixture: a small pothole listed under `plan.md`'s `## Potholes`, caused by this change, in common use, Low, no incident, is recommended `fix`.
+- [x] Verification run, `/story` on an idea that names an earlier review as its incident: the card's Incident line still names that review.
+- [x] The verifier review confirms no command or skill other than `/code-review` gained the lean, and `/story`'s own hold rule is unchanged.
+- [x] The edit is committed and synced via `/sync-global`.
 **Files:** coding-agent/commands/code-review.md, coding-agent/skills/risk-line/SKILL.md
 **Needs Architect:** no. The rules extend the recommendation order Step 2e already states, and the developer settles their reach at the plan gate.
 
