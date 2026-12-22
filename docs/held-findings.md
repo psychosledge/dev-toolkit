@@ -662,3 +662,35 @@ Failure modes no real run has shown yet, and stories held at the `/story` gate. 
 - **Modes:** the main session writes a risk line for each matching tech-debt entry. An entry that states too little to judge the consequence or its likelihood gets a rating with nothing behind it.
 - **Resume when:** a real `/plan` fold question shows a risk line whose rating the backlog entry doesn't support.
 - **From:** story set-aside-findings-show-their-risk.
+
+## The commit gate says nothing about a finding whose queued fix was abandoned when a developer leaves out a non-pothole fix during the fix loop without naming a new disposition
+
+- **File:** coding-agent/commands/code-review.md, Step 3 fix loop and Step 4
+- **Priority:** low
+- **Modes:** a `fix` pothole that leaves the queue unfixed is held with the reason "fix abandoned". Nothing covers any other queued finding left unfixed, so it has no disposition, no record, and no line at the commit gate.
+- **Resume when:** a real `/code-review` reaches the commit gate with an abandoned non-pothole fix that no list shows.
+- **From:** story set-aside-findings-show-their-risk, Slice 1 review.
+
+## A plan still shows a risk line under a pothole that was fixed when a developer fixes a pothole whose `plan.md` line already had one
+
+- **File:** coding-agent/commands/code-review.md, Step 4 approval steps
+- **Priority:** low
+- **Modes:** the approval steps update held and dropped potholes only. A fixed pothole's `plan.md` line keeps its risk line and is never marked fixed, so a later review of the story lists it again.
+- **Resume when:** a real `/code-review` lists a pothole an earlier review of the same story fixed.
+- **From:** story set-aside-findings-show-their-risk, Slice 1 review.
+
+## The review's list of changed files leaves out new files when a developer reviews work that adds a file not yet added to git
+
+- **File:** coding-agent/commands/code-review.md, Before Starting, scope commands
+- **Priority:** high
+- **Modes:** `git diff --stat` and `git diff --name-only` against the merge-base omit untracked files, so a new file can be missing from the groups the developer walks.
+- **Resume when:** a real `/code-review` walk leaves out an untracked file the slice added.
+- **From:** story set-aside-findings-show-their-risk, Slice 1 review.
+
+## A finding lands in an arbitrary group when a developer reviews a change with a finding in a file outside the diff
+
+- **File:** coding-agent/commands/code-review.md, Step 2 grouping and Step 2c
+- **Priority:** low
+- **Modes:** findings surface with the group that holds their file, and no rule names a group for a file outside the diff. Most Slice 1 test runs flagged this.
+- **Resume when:** a real `/code-review` leaves such a finding out of the walk, or the developer can't tell why it sits in its group.
+- **From:** story set-aside-findings-show-their-risk, Slice 1 review.

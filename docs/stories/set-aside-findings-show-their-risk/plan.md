@@ -157,6 +157,13 @@ Terms and rules every slice shares:
 - A held finding shows an older risk rating than the commit gate did when a developer reviews a change that altered the risk of an already-sent pothole: pothole (high) (sent: docs/held-findings.md: A held finding shows an older risk rating than the commit gate did when a developer reviews a change that altered the risk of an already-sent pothole)
 - A tech-debt entry shows a guessed risk line when a developer plans a story touching a file whose backlog entry says too little to judge: pothole (low) (sent: docs/held-findings.md: A tech-debt entry shows a guessed risk line when a developer plans a story touching a file whose backlog entry says too little to judge)
 
+## Potholes
+
+- The commit gate says nothing about a finding whose queued fix was abandoned when a developer leaves out a non-pothole fix during the fix loop without naming a new disposition: pothole (low) (sent: docs/held-findings.md: The commit gate says nothing about a finding whose queued fix was abandoned when a developer leaves out a non-pothole fix during the fix loop without naming a new disposition)
+- A plan still shows a risk line under a pothole that was fixed when a developer fixes a pothole whose `plan.md` line already had one: pothole (low) (sent: docs/held-findings.md: A plan still shows a risk line under a pothole that was fixed when a developer fixes a pothole whose `plan.md` line already had one)
+- The review's list of changed files leaves out new files when a developer reviews work that adds a file not yet added to git: pothole (high) (sent: docs/held-findings.md: The review's list of changed files leaves out new files when a developer reviews work that adds a file not yet added to git)
+- A finding lands in an arbitrary group when a developer reviews a change with a finding in a file outside the diff: pothole (low) (sent: docs/held-findings.md: A finding lands in an arbitrary group when a developer reviews a change with a finding in a file outside the diff)
+
 ## Walkthrough Checklist
 
 ### Confirmed by test runs
@@ -183,3 +190,7 @@ Terms and rules every slice shares:
 - The risk line changes a real triage decision at a commit gate or plan gate
 - Risk ratings on real findings spread across High, Medium, and Low
 - A real review skips a Low-risk finding with no incident, and the developer agrees with the skip
+
+## Deferred findings
+
+- `.claude/skills/skill-testing/SKILL.md:31`: "Which runs count" doesn't say whether a run counts when the file under test itself invokes the skill that decided a graded choice. Deferred: the file is outside Slice 1's diff, and Slice 7 edits it. (code review, Slice 1)

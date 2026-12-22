@@ -121,13 +121,27 @@ The Contract changes group is first in the depth plan. When its section has no e
 - When a group shows code a queued item will change, say so in one line before that code or finding, such as `Queued #3 changes handleRetry (lines 40–58).`, and describe or show the code as it stands now, with no fix applied.
 - A finding that a queued item makes moot joins the queue as `covered by #3`. A finding that still applies keeps its usual disposition, and is marked `overlaps #3` when it joins the queue.
 
+**Risk lines (Owner Mode).** A finding is set aside when its recommendation or disposition is `defer`, `skip`, `pothole`, `hold`, or `drop`. Every message that lists a set-aside finding, from the walk to the commit gate, shows its risk line as a nested bullet directly below the finding's own line, which keeps its shape:
+
+```
+- <the finding's own line>
+  - Risk: <High|Medium|Low>. <one sentence>
+```
+
+- In the walk, a finding's own line is its Recommendation line, or a pothole's one line at design depth.
+- Invoke the `risk-line` skill before writing the first one, and write each by its shape and anchors.
+- You write it, from the facts in the verifier's report, or from the facts you found when the finding is yours. When those facts don't settle how likely the outcome is, the sentence says the likelihood is unknown. Don't investigate further for it.
+- A finding the human moves to `defer`, `skip`, `hold`, or `drop` has a risk line from the next message that lists it. A finding whose disposition is `fix now` or `fix` has none.
+- A pothole whose `plan.md` line already has a risk line is rated again from the diff. Keep the recorded risk line when its rating and outcome both still hold, and write a new one when either changed. The first message that shows a new one says in one line that it replaces the recorded risk line, and why.
+- A Kill-Matrix removal candidate never shows a risk line, whatever its disposition, even when `plan.md` records one below its entry. That entry stays as it is. A candidate the human never calls out isn't listed at the commit gate. An Optional improvement shows no risk line.
+
 **Design depth** (Owner Mode default):
 
 1. Name the group and its purpose in one sentence.
 2. State the behavior delta — what observably changed for a user or a calling system, mapped to the AC it implements where one applies.
 3. Trace **one concrete example** through the change: a representative input or scenario with real values, followed step by step to its outcome. Skip only for groups with no runtime behavior (renames, comments, formatting, config-value changes).
 4. Give the design narrative: the shape of the solution, the invariants it adds or relies on, the ADR it executes (when the plan has one), the alternative that was rejected, and what would make this design wrong.
-5. Present the group's findings as a queue, not a per-finding walkthrough: one line each for low-priority issues, and the comment audit as counts (`Comment audit: 2 remove — weak, 1 keep`). Every `Remove` verdict and every low-priority finding other than a `pothole` on a line this diff touches is queued as an approved `fix now` for Step 3 by default — say so in one line, with each item's queue number, instead of asking per item. Every other finding, at any priority, gets a number and a full-depth-style Recommendation line. A `Fix now` recommendation joins the queue under that number, and a `defer` or `skip` one stays as listed. A finding labeled `pothole` (full-depth step 9) is one line with its number, label, size, priority, and `<what a user would see> when <ordinary user action>`, as in step 9's Recommendation line, and is never queued by default. Kill-Matrix removal candidates are never queued by default; they wait for the consolidation.
+5. Present the group's findings as a queue, not a per-finding walkthrough: one line each for low-priority issues, and the comment audit as counts (`Comment audit: 2 remove — weak, 1 keep`). Every `Remove` verdict and every low-priority finding other than a `pothole` on a line this diff touches is queued as an approved `fix now` for Step 3 by default — say so in one line, with each item's queue number, instead of asking per item. Every other finding, at any priority, gets a number and a full-depth-style Recommendation line. A `Fix now` recommendation joins the queue under that number, and a `defer` or `skip` one stays as listed, with its risk line below it. A finding labeled `pothole` (full-depth step 9) is one line with its number, label, size, priority, and `<what a user would see> when <ordinary user action>`, as in step 9's Recommendation line, then its risk line below it, and is never queued by default. Kill-Matrix removal candidates are never queued by default; they wait for the consolidation.
 6. No code blocks in a design-depth response — the code is pull, not push. With findings, close with: "Continue accepts these: <numbers> queued, <numbers> deferred, <numbers> skipped, <numbers> potholes. Call out a number to change one. ('show me X' pastes the code; 'go deep' re-presents this group at full depth.)" Name only the parts that have items. With no findings, close with: "Continue? ('show me X' pastes the code; 'go deep' re-presents this group at full depth.)" Then wait. On the last group, close with Step 2d's last-group question instead. On "show me X", paste that code verbatim (exact file path and line range, 10–40 lines, actual file contents) and re-ask. On "go deep", re-present the group at full depth. Pushback on a comment-audit `Keep` verdict triggers the same comment-quality investigation as full-depth step 10. A fix the human calls out joins the fix-now queue.
 
 **Full depth** (every Reviewer Mode group; an Owner Mode group that met an escalation trigger — restate the trigger under the group's title):
@@ -146,12 +160,19 @@ The Contract changes group is first in the depth plan. When its section has no e
 
    **Owner Mode** — give your recommendation on its own line:
    > **Recommendation:** Fix now — [one-sentence reason]
+
+   A `defer`, `skip`, or `pothole` recommendation has its risk line directly below it:
+   > **Recommendation:** Defer — [one-sentence reason]
+   >   - Risk: <High|Medium|Low>. <one sentence>
+
    The label must be `fix now`, `defer`, `skip`, or `pothole`. Be direct: "Fix now — untested behavior in a TDD project is a blocker"; "Skip — cosmetic preference in a recovery-only path". Both `Remove — wrong` and `Remove — weak` comment-audit verdicts get `Fix now` — removing a comment is free, so there's no reason to defer or skip it. A `Keep` verdict needs no recommendation line; it's not a finding.
 
    Default to `fix now` for any finding on a line, function, or file this slice's diff already touches — the marginal cost is near zero, and work that gets deferred rarely gets picked up later on its own priority. `Defer` requires a concrete reason the fix is unsafe or disproportionate right now: a blast radius wider than this slice, a design decision that needs its own discussion, or a file this diff doesn't otherwise touch. "Not part of this ticket" alone doesn't qualify as a defer reason.
 
    Under `Everything else: out` (Before Starting), a completeness gap gets `pothole`, even on a line this diff touches. A completeness gap is an input, case, or failure mode outside the acceptance criteria that the code leaves unhandled and that breaches no floor rule (data loss, security, money, silent or unsafe failure). Each verifier `## Potholes` line is one, and so is each such gap the review finds. A gap a card exclusion covers isn't raised. A quality or correctness defect in written code, an unmet criterion, and a floor breach take the rules above. A floor breach whose every breached rule an `Opt-out:` bullet names gets `pothole` under either boundary.
    > **Recommendation:** Pothole (<size>) — <what a user would see> when <ordinary user action>
+   >   - Risk: <High|Medium|Low>. <one sentence>
+
    The text describes what a user would see and names the ordinary action by a user of the product that runs into it, with no file or function name. A verifier pothole's line carries the verifier's user action as written. Size is `small` (fits inside an existing slice), `medium` (a slice of its own), or `large` (a story of its own). A verifier pothole keeps the verifier's priority. A review-found pothole is high when the demo audience hits it walking the story's own path, medium for common use outside that path, and low when it needs unusual input. A pothole priority rule in the repo's `CLAUDE.md` replaces these three. Consolidation (Step 2e) lists every pothole with a recommendation.
 
    **Reviewer Mode** — draft a proposed PR comment on its own line:
@@ -186,14 +207,17 @@ Every re-ask on the last group (after "show me X", "go deep", a queued fix, or a
   - **Owner Mode:** the fix-now queue, numbered as built during the walk, with any `covered by` or `overlaps` mark. This is the human's one look at the batch before Step 3 runs it.
   - **Owner Mode:** Optional improvements: items with no `fix now`, `defer`, `skip`, or `pothole` recommendation. Items first shown here (verifier refactoring suggestions, test coverage gaps) get their numbers here and follow the same rule, so a `fix now` one is listed under the fix-now queue and a `defer` one under Deferred.
   - **Kill-Matrix removal candidates**, from the verifier's `## Kill-Matrix` section, one numbered line each under their own heading. **Owner Mode:** each candidate is a bullet in the one numbering's form, such as `- **#7** ...`, and joins the fix-now queue only when the human calls out its number. A candidate a queued item makes moot stays under this heading with a `covered by #N` mark and stays out of the fix-now queue. **Reviewer Mode:** each candidate is a draft `Suggestion` comment.
-  - **Owner Mode:** a `Deferred (recorded in Step 3b)` heading, with each item whose disposition is `defer`, from any source.
-  - **Owner Mode:** a `Skipped` heading, with each item whose disposition is `skip`.
-  - **Owner Mode:** a `Potholes` heading. Its first line reads "Call out `#N fix`, `#N hold`, or `#N drop` to change a pothole." It lists every pothole from four sources: each verifier `## Potholes` line from this review's verifier runs, each item labeled `pothole`, each line under `plan.md`'s `## Potholes`, and each Review Focus `pothole (<priority>)` line. Two potholes match when they describe the same failure a user would see, within the story. Matching entries merge into one. A `plan.md` line marked `(dropped)` is not listed, and neither is any pothole that matches one. A pothole the walk numbered that is left out because it matches a `(dropped)` line gets one line under the heading, `#N matches a pothole dropped earlier, so it isn't listed.` A merged pothole keeps the earliest number already given, and shows the `plan.md` line's text, priority, and annotation when one of its sources is a `plan.md` line. Each pothole is one bullet:
-    `- **#N** (<fix|hold|drop>) <what a user would see> when <ordinary user action> (<priority>, <size>) — <reason>`
+  - **Owner Mode:** a `Deferred (recorded in Step 3b)` heading, with each item whose disposition is `defer`, from any source, and its risk line below it unless it is a removal candidate.
+  - **Owner Mode:** a `Skipped` heading, with each item whose disposition is `skip`, and its risk line below it unless it is a removal candidate.
+  - **Owner Mode:** a `Potholes` heading. Its first line reads "Call out `#N fix`, `#N hold`, or `#N drop` to change a pothole." It lists every pothole from four sources: each verifier `## Potholes` line from this review's verifier runs, each item labeled `pothole`, each line under `plan.md`'s `## Potholes`, and each Review Focus `pothole (<priority>)` line. Two potholes match when they describe the same failure a user would see, within the story. Matching entries merge into one. A `plan.md` line marked `(dropped)` is not listed, and neither is any pothole that matches one. A pothole the walk numbered that is left out because it matches a `(dropped)` line gets one line under the heading, `#N matches a pothole dropped earlier, so it isn't listed.` A merged pothole keeps the earliest number already given, and shows the `plan.md` line's text, priority, and annotation when one of its sources is a `plan.md` line. Each pothole is one bullet, and a `hold` or `drop` pothole has its risk line below it:
+    ```
+    - **#N** (<fix|hold|drop>) <what a user would see> when <ordinary user action> (<priority>, <size>) — <reason>
+      - Risk: <High|Medium|Low>. <one sentence>
+    ```
     The recommendation weighs four inputs: the pothole's size, whether this change caused it, whether it lands on the story's own path or sign-off, and whether landing the story makes a later fix costlier. This change caused a pothole when its code path lies in lines this diff adds or changes. For a `plan.md` line, judge its size and cause from the diff. Priority and a `(sent: …)` annotation play no part in the recommendation. Check the drop lean first: a pothole that needs unusual input to hit, and costs no more to fix later than now, leans `drop` under either boundary, and its reason names both. Otherwise:
     - A small pothole this change caused leans `fix`. A large pothole leans `hold`.
     - Under `Everything else: out`, the lean is `hold`, and a `fix` recommendation needs a reason beyond size: the story's path, its sign-off, or a costlier later fix.
-    The reason is at most ten words and names the input that decided it. A `(sent: …)` annotation follows the reason, and nothing else does. A pothole the human overrides shows `<your choice> (you; recommended <label>, <reason>)` in place of its label and reason. A `fix` pothole is also listed in the fix-now queue by number, as `- **#N** (fix) pothole, see Potholes`.
+    The reason is at most ten words and names the input that decided it. A `(sent: …)` annotation follows the reason, and nothing else does on that line. A pothole the human overrides shows `<your choice> (you; recommended <label>, <reason>)` in place of its label and reason. A `fix` pothole is also listed in the fix-now queue by number, as `- **#N** (fix) pothole, see Potholes`.
   - Comment audit tally: comments removed (wrong), removed (weak), kept. **Reviewer Mode:** plus any bundled `Suggestion` raised here for a weak-comment pattern that recurred three or more times across the review.
   - If nothing remains: "No outstanding issues — the implementation looks clean."
 
@@ -240,7 +264,7 @@ If **no**: proceed to Step 3b.
 Before committing, settle where every deferred finding from this review goes.
 
 1. **Collect deferred findings.** Gather every finding from Step 2 (and any surfaced during the Fix Loop) whose final disposition is `defer` — recommended defer and left unfixed, or explicitly deferred by the human. Also include any comment-audit `Keep` verdict that, after pushback investigation (Step 2b), resolved to identified tech debt rather than removal or correction. Skip anything disposed as `fix now` (already handled above), `skip` (not real debt, no record needed), or `pothole` (Step 4 presents it).
-2. **Record each one in the story.** Append it to this story's `docs/stories/<slug>/plan.md` under a `## Deferred findings` heading (on the first entry, create the heading, and `plan.md` too when the story has none), with file and lines, a one-line issue, and why it's deferred: the concrete reason it's unsafe or disproportionate to fix now (blast radius wider than this slice, a design decision needing its own discussion, or a file outside this diff), never "not part of this ticket".
+2. **Record each one in the story.** Append it to this story's `docs/stories/<slug>/plan.md` under a `## Deferred findings` heading (on the first entry, create the heading, and `plan.md` too when the story has none), with file and lines, a one-line issue, and why it's deferred: the concrete reason it's unsafe or disproportionate to fix now (blast radius wider than this slice, a design decision needing its own discussion, or a file outside this diff), never "not part of this ticket". The entry is one line, with the finding's risk line nested directly below it, as `  - Risk: <High|Medium|Low>. <one sentence>`. A Kill-Matrix removal candidate's entry has none. The risk line stays in `plan.md`. A backlog entry, ticket, or debt file entry for the finding keeps its own format.
 3. **Run the disposition pass.** With a `tracking-config` or `debt-tracking-config` memory configuring a source, match the deferred findings against the backlog or board per the `tracking` skill's `## Deferred-finding dispositions` section: one batch pass per configured source, every match and non-match presented with that section's three dispositions, drafts approved before any shared item changes, and each confirmed outcome recorded beside the finding's entry under `## Deferred findings` in that section's annotation syntax. With no configured source, ask where each finding goes: a debt file in the repo, a new ticket (created through a tracker connector only on the human's go-ahead, otherwise presented as a paste-ready title and description), or nowhere beyond the plan. Never write to a destination the human didn't choose.
 4. **Resolved items.** If a fix made during this review resolves something already recorded in the backlog or a debt file, point it out and ask whether to remove or close it. An entry that a pothole line's `(sent: …)` annotation names is never offered.
 
@@ -262,25 +286,36 @@ Confirm which comments posted successfully. Do not make any code changes to the 
 
 ### Owner Mode — Commit
 
-Once the human is satisfied, ask for explicit commit approval:
+Once the human is satisfied, ask for explicit commit approval in one message. It lists every finding this review set aside, by its consolidation `#N` number, and asks nothing about any single one. Each has its risk line, unless it is a Kill-Matrix removal candidate. "Approve to commit?" is the message's last line, after every list and after the destination question when one is asked. A list with no items is left out. With nothing set aside, the message is only any sent-entry line (Potholes, below), then "Approve to commit?"
 
-> "Approve to commit?"
+**Deferred and skipped findings.** These lists hold this review's findings only. An entry that an earlier slice or an autonomous run left under `## Deferred findings` is neither listed nor rated again. A finding the human moved shows `(you; recommended <label>)` as its `<reason>`, or `(you)` for a Kill-Matrix removal candidate, followed by the human's reason when they gave one.
 
-**Potholes.** The same message lists the held and dropped potholes before the question, by their consolidation `#N` numbers, and asks nothing about any single pothole. A held pothole is one whose disposition is `hold`. A `fix` pothole that left the fix-now queue unfixed is held, with the reason "fix abandoned". A pothole the human overrode shows `<your choice> (you; recommended <label>, <reason>)`. A fixed pothole is not listed. When a fixed or dropped pothole carries a `(sent: …)` annotation, one line says its entry still sits at that reference.
+**Potholes.** The held and dropped potholes follow. A held pothole is one whose disposition is `hold`. A `fix` pothole that left the fix-now queue unfixed is held, with the reason "fix abandoned". A pothole the human overrode shows `<your choice> (you; recommended <label>, <reason>)`. A fixed pothole is not listed. When a fixed or dropped pothole carries a `(sent: …)` annotation, one sent-entry line says its entry still sits at that reference.
 
+> Deferred, recorded in `plan.md`:
+> - **#4** <one-line issue> (`<file>:<lines>`) — <reason>
+>   - Risk: <High|Medium|Low>. <one sentence>
+>
+> Skipped, not recorded:
+> - **#6** <one-line issue> (`<file>:<lines>`) — <reason>
+>   - Risk: <High|Medium|Low>. <one sentence>
+>
 > **Potholes.** <where they go>
 > Held:
 > - **#3** (high) <what a user would see> when <ordinary user action> — <reason>
+>   - Risk: <High|Medium|Low>. <one sentence>
 > - **#2** hold (you; recommended fix, <reason>) (low) <what a user would see> when <ordinary user action>
+>   - Risk: <High|Medium|Low>. <one sentence>
 >
 > Dropped, marked `(dropped)` in `plan.md` and not sent:
 > - **#5** (low) <what a user would see> when <ordinary user action> — <reason> (sent: <reference>)
+>   - Risk: <High|Medium|Low>. <one sentence>
 >
 > #5's entry still sits at `<reference>`.
 >
 > Approve to commit?
 
-Resolve the destination per the `tracking` skill's Potholes paragraph. `<where they go>` reads "On approval, held potholes go to `<destination>`." for a path or `backlog`, with "with one go-ahead for the batch" added for a remote board. For `backlog`, `<destination>` names the file or board it resolves to, as "`backlog` (`docs/backlog.md`)", or `backlog` alone when none is configured. When the destination is a file that doesn't exist, add "`<path>` doesn't exist, so the send will fail unless you create it or name another destination." When it is `backlog` with no configured source, add "No backlog source is configured, so the send will fail unless you configure one or name another destination." For `plan only` and `drop` it reads "Held potholes stay in `plan.md`." With no `Potholes:` field in the `workloop-config` memory, or an unrecognized one, ask in the same message where potholes go, from a repo-relative path, `plan only`, or `drop`, plus `backlog` when a disposition source is configured. Recommend the file the repo's `CLAUDE.md` names for potholes when it names one, and `plan only` otherwise, saved as `Potholes:` in the `workloop-config` memory. A reply can keep the value for this run and decline the save. `<where they go>` then reads "On approval, held potholes go where you answer below."
+With no held or dropped pothole, leave out the Potholes block except any sent-entry line, and neither name nor ask for a destination. Otherwise resolve the destination per the `tracking` skill's Potholes paragraph. `<where they go>` reads "On approval, held potholes go to `<destination>`." for a path or `backlog`, with "with one go-ahead for the batch" added for a remote board. For `backlog`, `<destination>` names the file or board it resolves to, as "`backlog` (`docs/backlog.md`)", or `backlog` alone when none is configured. When the destination is a file that doesn't exist, add "`<path>` doesn't exist, so the send will fail unless you create it or name another destination." When it is `backlog` with no configured source, add "No backlog source is configured, so the send will fail unless you configure one or name another destination." For `plan only` and `drop` it reads "Held potholes stay in `plan.md`." With no `Potholes:` field in the `workloop-config` memory, or an unrecognized one, ask in the same message where potholes go, from a repo-relative path, `plan only`, or `drop`, plus `backlog` when a disposition source is configured. Recommend the file the repo's `CLAUDE.md` names for potholes when it names one, and `plan only` otherwise, saved as `Potholes:` in the `workloop-config` memory. A reply can keep the value for this run and decline the save. `<where they go>` then reads "On approval, held potholes go where you answer below."
 
 A reply that answers the destination question without answering the commit question gets its answer recorded, then "Approve to commit?" asked alone.
 
@@ -289,9 +324,10 @@ On approval, before committing:
 1. When the reply kept the `Potholes:` save, write the value to the `workloop-config` memory.
 2. Write each held or dropped pothole that matches no pothole line in `plan.md` by Step 2e's match, under Review Focus or `## Potholes`, under `plan.md`'s `## Potholes`, after `## Review Focus` (create the heading on first use, and `plan.md` too when the story has none), as `- <what a user would see> when <ordinary user action>: pothole (<priority>)`.
 3. End each dropped pothole's line in `plan.md` with ` (dropped)`, keeping its `pothole (<priority>)` token and any annotation intact.
-4. Call the `tracking` skill's Sending potholes procedure with every unannotated held pothole line and the resolved destination. Append each returned annotation after its line's intact `pothole (<priority>)` token. No dropped pothole is passed to the procedure.
+4. Nest each held or dropped pothole's risk line directly below its line in `plan.md`, under Review Focus or `## Potholes`, as `  - Risk: <High|Medium|Low>. <one sentence>`. It replaces a risk line already there, so each pothole line has exactly one. The pothole's own line keeps its text.
+5. Call the `tracking` skill's Sending potholes procedure with every unannotated held pothole line and the resolved destination. Append each returned annotation after its line's intact `pothole (<priority>)` token. No dropped pothole is passed to the procedure.
 
-The annotations land in the commit. A declined commit sends nothing. With no held or dropped pothole, Step 4 asks only "Approve to commit?"
+The annotations land in the commit. A declined commit sends nothing.
 
 Commit on approval with a clear commit message describing the change. When the acceptance criteria or the repo's `CLAUDE.md` delete `docs/stories/<slug>/` in this commit, first commit that directory's uncommitted changes on their own, then make the approved commit that deletes it. Skip the first commit when `git status --porcelain docs/stories/<slug>/` prints nothing. The approval covers both commits; name both hashes. A deletion the invoking command holds is not made here.
 
