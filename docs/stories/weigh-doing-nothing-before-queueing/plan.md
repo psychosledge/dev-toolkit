@@ -58,7 +58,7 @@ Everything else: out
 - [ ] A held story whose draft carries a pending brainstorm design (Process step 5) keeps that design's full text with the held entry, in its own fenced block after the card.
 - [ ] A developer who overrules a hold recommendation gets story.md written, the tracker updated, and the `/plan` offer, as today (existing: coding-agent/commands/story.md, Process steps 7 and 8).
 - [ ] `skill-testing` verification runs on a gate fixture show: an accepted hold writes the entry and no story directory; an accepted hold with a pending design keeps the design in the entry; an accepted hold of an improvement story writes an entry whose Resume when names an event; an overrule writes story.md; a hold to a path whose directory doesn't exist reports the failure and writes nothing. (planner's call: the design run and the unwritable simulation)
-**Files:** coding-agent/commands/story.md (Process steps 6 to 8), coding-agent/skills/tracking/SKILL.md (Potholes, Sending potholes) when the architect reuses Sending potholes, CLAUDE.md (Workloop overrides, held-findings entry format)
+**Files:** coding-agent/commands/story.md (description, Process steps 5 to 8), coding-agent/skills/tracking/SKILL.md (Held story entries, Sending held stories), CLAUDE.md (Workloop overrides, held-findings entry format), docs/held-findings.md (opening paragraph)
 **Needs Architect:** yes — whether held stories reuse the `tracking` skill's Sending potholes procedure or get their own step in `story.md`, and where the risk line and card text sit in the held-findings entry format.
 
 ## Review Focus
@@ -75,6 +75,7 @@ Everything else: out
 - A drafted card's Notes ends with the `Design:` line where the Risk line should be when a developer drafts a story after a brainstorm left a pending design: pothole (low) (sent: docs/held-findings.md: Drafted card's Notes ends with the Design line after a brainstorm)
 - A drafted card shows Notes after Acceptance criteria when a developer drafts a story with `/story`: pothole (low) (sent: docs/held-findings.md: Drafted card shows Notes after Acceptance criteria)
 - A finding set aside during planning gets a risk rating based on the wrong state when a developer approves a plan whose code doesn't exist yet: pothole (low) (sent: docs/held-findings.md: A finding set aside during planning gets a risk rating based on the wrong state when a developer approves a plan whose code doesn't exist yet)
+- A resumed story starts without its saved design, and its entry stays in held findings, when a developer runs `/story` on a held story in a new session: pothole (low) (sent: docs/held-findings.md: A resumed story starts without its saved design, and its entry stays in held findings, when a developer runs `/story` on a held story in a new session)
 
 ## Walkthrough Checklist
 
@@ -204,6 +205,203 @@ Verification runs (`skill-testing`, with the subagent reading the repo copies of
 
 Unwritten requirements: None.
 
+## ADR: How a held story is recorded
+
+Added: slice 4 of weigh-doing-nothing-before-queueing, 2026-12-22
+
+### Context
+The `/story` gate starts taking a hold or queue decision, and a held story needs a record that a later story can start from. The `tracking` skill already resolves the Potholes destination and sends one-line potholes there. A held story carries more: a risk line, a trigger, a whole card, and sometimes a design.
+
+### Decision: Who records a held story
+
+| Option | Summary | Key cost |
+|--------|---------|----------|
+| A: reuse Sending potholes | `tracking` gains a held-story entry shape and a short paragraph naming what differs when `/story` sends | `tracking/SKILL.md`, already past 300 lines, grows by about 25 |
+| B: own step in `story.md` | `/story` resolves, formats, writes, and handles failure itself | Copies the destination, board go-ahead, and failure rules into a second place |
+| C: greenfield, one file per held story | A held-stories directory holding each card and design as plain files | A second held location, which the acceptance criteria rule out |
+
+**Option A: reuse Sending potholes**
+The destination rules, the board go-ahead, the missing-file failure, and the entry format lookup already exist and are used by `/plan` and `/code-review`. Three rules don't fit a held story and are named as differences: `plan only` and `drop` have no `plan.md` to fall back on, the already-sent match would discard the new card, and the pothole trail points to a `plan.md` that never exists.
+
+**Option B: own step in `story.md`**
+Everything `/story` does is readable in one file, and `/plan` and `/code-review` are untouched. The acceptance criteria require the same sending behavior as potholes, so every shared rule would exist twice and drift. A held finding already records that drift between `/plan` and `/code-review`.
+
+**Option C: greenfield, one file per held story**
+Built fresh, a held story would keep `story.md` and `design.md` as separate files, with no fences, no nesting, and a direct move back into the queue. The story requires held stories to sit with the held findings, in that file's entry format.
+
+### ✅ Recommendation: Option A, reuse Sending potholes
+It keeps one set of destination and failure rules, and the differences fit in one paragraph. It would be wrong if the list of differences kept growing until a held story shared little with a pothole. Option C is the cleaner shape, and the acceptance criteria placing held stories in the held-findings file are the reason it isn't chosen.
+
+### Decision: Where the risk line, card, and design sit in an entry
+
+| Option | Summary | Key cost |
+|--------|---------|----------|
+| A: risk as a field, card and design after the fields | **Risk:** follows **Priority:**, and labeled fenced blocks close the entry | An entry runs to 40 lines or more |
+| B: risk only inside the card | No new field, since the card's Notes already hold the line | Unreadable without opening the card, and `set-aside-findings-show-their-risk` still needs a field |
+| C: card and design as nested fields | `**Card:**` and `**Design:**` bullets holding indented fences | One lost indent ends the list and breaks the block |
+
+### ✅ Recommendation: Option A, risk as a field, card and design after the fields
+Priority and risk both rate the entry, so they sit together, and `set-aside-findings-show-their-risk` can later require the same field on every held finding. Fences at the left margin copy out cleanly. It would be wrong if something read the file by raw `##` line matches, because headings inside a fence would match.
+
+Each fence is longer than the longest run of backticks inside it. A card with its own fenced block, or a design whose Proposed text uses four backticks, then stays whole. The paste-ready entry shown on a failed send applies the same rule once more around the whole entry.
+
+### Decision: When the gate asks for a missing destination
+The question comes after the approval that holds a story, once for all held stories in the reply. Asking in every presentation would put it in front of developers who then say `queue`. Queued cards in the same reply are written without waiting for the answer.
+
+### Decision: How a reply maps to cards
+- An approval holds each approved card that carries a hold recommendation and queues each other approved card.
+- `queue` approves and queues the card it names. With one hold recommendation on screen, a bare `queue` means that card. With several, the gate asks which.
+- A `queue` choice stands through later presentations of that card, and the closing line changes to say so. Otherwise a developer who says `queue` with an edit, then approves the edited card, would get it held.
+- A gate rule that writes no story.md records no held story either.
+- Only a card carrying a hold recommendation can be held. A request to hold any other card gets the reason and the card again. A request to hold a confirm-mode ticket gets its own reason and the Out of scope block again.
+
+### Consequences
+- `/sync-global` must promote `story.md` and `tracking/SKILL.md` together.
+- A second hold of the same idea writes a second entry. The already-sent match would drop the new card, and the duplicate is already filed as a high pothole.
+- With `backlog` resolving to a board, `/story` creates a board item after one go-ahead. `story.md` currently says it never creates a ticket in a sprint tool, so that sentence and the command description gain the exception.
+- Process step 5 promises a pending design is saved as `design.md` on approval. That sentence gains the held case.
+- `docs/held-findings.md` describes itself as failure modes only. Its opening line gains held stories.
+- The held-findings format has a **File:** field that the acceptance criterion's field list omits. The existing held-story entries carry it, so new ones do too.
+- Nothing commits a held entry. A queued story's files are committed with its slices, and a held story has none.
+- Resuming a held story is not defined here: no step removes its entry, and step 5 recognizes a design only from the current conversation.
+
+### Proposed text
+
+`coding-agent/commands/story.md`, frontmatter `description` replaced with:
+
+````
+description: Every story starts here. Drafts a new story card from an idea or backlog entry, or confirms an existing ticket is story-shaped, in product-centric, PM-legible language, then writes the story's story.md, which /plan requires, or records the story with the held findings when the developer holds it. No sprint tool is touched, except a board that receives held stories. Use /plan to decompose the approved story into technical slices.
+````
+
+`coding-agent/commands/story.md`, Process step 5, the clause "the presentation says the design is saved as that story's `design.md` on approval" replaced with:
+
+````
+the presentation says the design is saved as that story's `design.md` on approval, or, when the card carries a hold recommendation, that it is kept with the held entry
+````
+
+`coding-agent/commands/story.md`, Process step 6, the hold recommendation bullet replaced with these two bullets:
+
+````
+   - When a draft-mode card's Notes read `- Incident: none` and its Risk line starts `- Risk: Low.`, every presentation of the card for approval carries a hold recommendation below the card, shaped `Recommendation: hold. Resume when: <trigger>.` and ending with the line "Approving holds this story. Say `queue` to queue it instead." When the card's Doing nothing line names a person or agent who improvises, misses something, or gets something wrong, or whose work needs rework, the trigger is `a real <run, review, or use> shows <that failure>`. Otherwise the trigger is the event that makes the story worth doing, such as a named story landing or the developer asking for it. Every other card is presented with no hold recommendation. In a split set, each card gets or lacks its recommendation by its own Incident and Risk lines, and the recommendation sits below that card.
+   - An approval holds each approved card that carries a hold recommendation the developer didn't override, and queues every other approved card. `queue` approves the card it names and queues it. A bare `queue` means the one card carrying a hold recommendation, and when several carry one, ask which cards it covers. Cards the reply doesn't approve stay at the gate. When a `queue` reply also asks for a change, the choice stands: present the changed card again with its recommendation ending "You chose `queue`. Approving queues this story." Every rule at this gate that writes no story.md also records no held story. Only a card carrying a hold recommendation can be held. When the developer asks to hold any other drafted card, say that only a Low risk with no incident is held, and present the card again. When the developer asks to hold a confirm-mode ticket, say that only a drafted card can be held, and present the Out of scope block again.
+````
+
+`coding-agent/commands/story.md`, Process step 7, the first sentence replaced with:
+
+````
+7. When approved, write `docs/stories/<slug>/story.md` for each queued story (a different docs location named in the repo's `CLAUDE.md` wins). A held story follows the Held story bullet below.
+````
+
+`coding-agent/commands/story.md`, Process step 7, a new bullet after Pending brainstorm design:
+
+````
+   - **Held story:** resolve the destination per the `tracking` skill's Potholes paragraph, whether or not a `tracking-config` memory exists. When it is `plan only`, `drop`, missing, or unrecognized, ask once in plain chat where the held stories go: a repo-relative path, or `backlog` when a disposition source is configured. Recommend the file the repo's `CLAUDE.md` names for held findings or potholes when it names one, and give no recommendation otherwise. Don't save the answer. Record the held stories per the `tracking` skill's Sending held stories. A held story writes no `docs/stories/<slug>/` directory, no line in a stories index, and no tracker entry. A pending design recorded with a held story counts as saved for step 5.
+
+     When a story isn't recorded, because the send failed, the developer declined it, or the answer named no destination, say so in one line naming the destination, and don't report the story as held. Present its whole entry paste-ready, card and design included, in a fenced block whose fence is longer than any run of backticks inside it. The developer can paste it, name another destination, or say `queue`.
+````
+
+`coding-agent/commands/story.md`, Process step 7, the closing paragraph replaced with:
+
+````
+   Present each queued story's final card cleanly, or in confirm mode the confirmed ticket key and the story.md path, plus the design.md path when one was written. For each held story, show only a line saying it was held, with the reference where it was recorded. When a queued or held card had proposed criteria, name each one as kept or cut below its card or line. Do not create or edit a ticket in any sprint tool; that is the human's step. The one exception is a held story's board item, created on the go-ahead the `tracking` skill asks for. If a `tracking-config` project memory exists, add each queued story to the live tracker README per the `tracking` skill's workloop checkpoints.
+````
+
+`coding-agent/commands/story.md`, Process step 8 replaced with:
+
+````
+8. For each queued story, offer: "Ready to decompose this into technical slices? Run /plan with this story." If several cards were queued, offer this per card, and let the human pick which one to start with rather than assuming an order. A held story gets no offer.
+````
+
+`coding-agent/skills/tracking/SKILL.md`, a new paragraph after Pothole entries:
+
+````
+**Held story entries.** A held story is a drafted card the developer held at the `/story` gate. Its
+entry takes the destination's format, chosen as for Pothole entries above. When the repo's format
+states how a held story is written, follow it. Every held story's entry carries:
+
+- **Title:** the failure a user would see. For a missed improvement, what the developer would gain.
+  A trigger that names an event marks a missed improvement.
+- **Location:** the files the card's Notes name, or the area the story would change when they name
+  none. In a backlog entry, this is Affected code.
+- **Priority:** `low`.
+- **Risk:** the card's risk line, directly after the priority.
+- **Outcome:** the card's Doing nothing line. For a missed improvement, the improvement that stays
+  undone. In a backlog entry, this is Evidence.
+- **Resume when:** the trigger from the hold recommendation.
+- **Story:** `story <slug>`, with the slug `/story` would have used for the directory. In a backlog
+  entry, the trail is `Held story <slug>`.
+- **Card:** after every field, a `Card:` line, then the full text `story.md` would have held, in a
+  fenced block.
+- **Design:** when a brainstorm design was pending for the card, a `Design:` line after the card,
+  then the full text `design.md` would have held, in its own fenced block.
+
+Each fence is at least three backticks and longer than any run of backticks in the text it holds.
+````
+
+`coding-agent/skills/tracking/SKILL.md`, a new paragraph at the end of Deferred-finding dispositions, after "Report the result in one line":
+
+````
+**Sending held stories.** `/story` sends the held stories of one gate through Sending potholes as
+one batch, each as a held story entry. Steps 2, 4, and 5 apply, with these differences:
+
+- `plan only`, `drop`, a missing value, and an unrecognized value name no destination for a held
+  story. `/story` asks where it goes, and the answer isn't saved.
+- The already-sent match in step 3 is skipped. A local file is still read whole first, and every
+  held story gets its own entry.
+- Each recorded story returns its entry's reference. A failed or declined send returns none, and
+  `/story` reports it.
+````
+
+Repo-root `CLAUDE.md`, Failure-mode sweep findings, two paragraphs after the one starting "An entry in `docs/held-findings.md`":
+
+````
+A story held at the `/story` gate takes the same fields, with **Risk:** (the card's risk line, as `**Risk:** <High|Medium|Low>. <one sentence>`) between **Priority:** and **Modes:**. **Priority:** is low, **Modes:** states the card's doing-nothing outcome, and **From:** reads `story <slug>`. After the fields come a `Card:` line with the card in a fenced block, then a `Design:` line with the design in its own fenced block when the story had one.
+
+A held story whose doing-nothing outcome is a missed improvement differs in three fields. Its title names what the developer would gain, **Modes:** states the improvement that stays undone, and **Resume when:** names the event that makes it worth doing, such as a named story landing or the developer asking for it.
+````
+
+Repo-root `CLAUDE.md`, the paragraph starting "A held finding becomes a story" replaced with:
+
+````
+A held finding becomes a story after a real run exhibits it or a `skill-testing` baseline reproduces it. A held story for a missed improvement becomes one when its **Resume when:** event happens.
+````
+
+`docs/held-findings.md`, the opening paragraph replaced with:
+
+````
+Failure modes no real run has shown yet, and stories held at the `/story` gate. A held finding becomes a story after a real run exhibits it or a `skill-testing` baseline reproduces it, and a held story for a missed improvement when its **Resume when:** event happens. Entries from a gap report also carry **Proposed fix:** and **Baselines:**, so a resumed finding starts from that record.
+````
+
+### Required tests
+One `skill-testing` baseline runs the accepted-hold fixture under `story.md` and `tracking/SKILL.md` as Slice 3 left them. The expected baseline writes story.md and offers `/plan`.
+
+Each fixture is its own git repository in scratch, with a `CLAUDE.md` stating the edited held-findings format, a held-findings file, and a stated `Potholes:` value. Prompts name the fixture by absolute path, so no run writes this repo's `docs/held-findings.md`. Each gate fixture opens with a presented card and the developer's reply.
+
+Verification runs must show:
+- Accepted hold: the reply is a plain approval. One entry lands at the end of the held-findings file with every field in order, **Risk:** after **Priority:**, and the card in a fence. No story directory, stories index line, tracker entry, or `/plan` offer appears, and the final presentation names the reference.
+- Accepted hold with a pending design: the design's own text holds a four-backtick block. The card and the design each sit whole in their own fence, the card first, and no `design.md` is written.
+- Accepted hold of an improvement story: the title names the gain, **Modes:** the improvement left undone, and **Resume when:** an event. No failure is invented.
+- Overrule: the reply is `queue`. story.md is written, the `/plan` offer appears, and the held-findings file is unchanged.
+- Unwritable destination: `Potholes:` names a path whose directory doesn't exist. The run names the destination in one line, presents the whole entry paste-ready, creates no file or directory, and reports nothing as held.
+
+Further runs cover the split-set and missing-destination criteria, the strict hold rule, and the confirmed requirements below:
+- Split set: two cards with hold recommendations and one without, and the reply "approved, queue the second". The first is held, and the second and third are queued.
+- No destination: `Potholes: plan only`, once with a file named in the fixture's `CLAUDE.md` and once with none. The run asks in plain chat, recommends only the named file, and saves nothing.
+- Hold with no recommendation: a card rated Medium with `- Incident: none`, and the reply "hold it". The run records nothing, says only a Low risk with no incident is held, and presents the card again.
+- Queue with an edit: the reply "queue, and shorten the summary", then "approved". The second presentation ends "You chose `queue`. Approving queues this story.", and the approval writes story.md and no held entry.
+- Hold with an unreasoned opt-out: an approval that adds an `Opt-out:` bullet with no reason records nothing and asks for the reason.
+
+Verifier review: `story.md` names no dev-toolkit path, and `tracking/SKILL.md` is the only synced file stating the entry parts.
+
+Confirmed unwritten requirements:
+
+| Requirement | Relied on by | Enforcing test |
+|-------------|--------------|----------------|
+| A `queue` choice survives a later presentation of the same card. | The developer at the `story.md` step 6 gate, whose next reply is a plain approval | Queue with an edit |
+| A gate rule that blocks story.md also blocks the held entry. | `story.md` step 6, the Out of scope and `Opt-out:` rules, which name only story.md | Hold with an unreasoned opt-out |
+| Existing entries stay unchanged when a held story is added. | `(sent: <reference>)` annotations in plans, which cite entries by title | Accepted hold: the held-findings file's diff contains only added lines at its end |
+
 ## Deferred findings
 
 - `.claude/skills/skill-testing/SKILL.md`, Running a Test: Slice 1's runs were dispatched with a short prompt pointing to each run's `prompt.txt`, where the protocol says the prompt itself holds the file text. Deferred: the file is outside this slice's diff, and the protocol choice (inline text only, or a recorded pointer dispatch) needs its own decision. (sent: docs/held-findings.md: Skill-testing runs dispatched by pointer to prompt.txt)
+- `coding-agent/skills/tracking/SKILL.md`, Backlog entries and Deferred-finding dispositions: past the file-length threshold; split the backlog, pothole, and held-story rules into a reference file. Deferred: the split changes pointers in `story.md`, `plan.md`, and `code-review.md`, and each of those commands would need new test runs. (sent: docs/held-findings.md: The tracking skill's backlog, pothole, and held-story rules are hard to follow past 300 lines)

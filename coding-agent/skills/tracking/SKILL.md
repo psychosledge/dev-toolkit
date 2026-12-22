@@ -169,7 +169,7 @@ process note are not a model to match.
 Shared by `/plan`, for known issues and for potholes pulled back to the backlog at its gate, and
 `/code-review` Step 3b. Matches deferred findings against the project's recorded work once per
 run, so deferral lands somewhere the team can see, without duplicates. Potholes nobody pulls back
-go out through Sending potholes at the end of this section.
+go out through Sending potholes below.
 
 **Sources.** The `tracking-config` memory's `Backlog` field names a local file or directory. A
 `debt-tracking-config` project memory names a remote board instead, with fields `Board:` (the
@@ -254,6 +254,28 @@ pothole line's text before its `: pothole (<priority>)` token, copied verbatim. 
 reference is its ticket key on a board, and `<path>: <title>` in a file, where the title is the
 entry's heading or bold Title.
 
+**Held story entries.** A held story is a drafted card the developer held at the `/story` gate. Its
+entry takes the destination's format, chosen as for Pothole entries above. When the repo's format
+states how a held story is written, follow it. Every held story's entry carries:
+
+- **Title:** the failure a user would see. For a missed improvement, what the developer would gain.
+  A trigger that names an event marks a missed improvement.
+- **Location:** the files the card's Notes name, or the area the story would change when they name
+  none. In a backlog entry, this is Affected code.
+- **Priority:** `low`.
+- **Risk:** the card's risk line, directly after the priority.
+- **Outcome:** the card's Doing nothing line. For a missed improvement, the improvement that stays
+  undone. In a backlog entry, this is Evidence.
+- **Resume when:** the trigger from the hold recommendation.
+- **Story:** `story <slug>`, with the slug `/story` would have used for the directory. In a backlog
+  entry, the trail is `Held story <slug>`.
+- **Card:** after every field, a `Card:` line, then the full text `story.md` would have held, in a
+  fenced block.
+- **Design:** when a brainstorm design was pending for the card, a `Design:` line after the card,
+  then the full text `design.md` would have held, in its own fenced block.
+
+Each fence is at least three backticks and longer than any run of backticks in the text it holds.
+
 **Sending potholes.** `/plan` and `/code-review` call this procedure with a list of pothole lines
 and the resolved destination. It skips every line already carrying an annotation, from this pass
 or from an earlier send. For the rest, with no per-item question:
@@ -275,6 +297,16 @@ or from an earlier send. For the rest, with no per-item question:
    created items only and name the rest in the same line.
 
 Report the result in one line: how many potholes were sent, and where.
+
+**Sending held stories.** `/story` sends the held stories of one gate through Sending potholes as
+one batch, each as a held story entry. Steps 2, 4, and 5 apply, with these differences:
+
+- `plan only`, `drop`, a missing value, and an unrecognized value name no destination for a held
+  story. `/story` asks where it goes, and the answer isn't saved.
+- The already-sent match in step 3 is skipped. A local file is still read whole first, and every
+  held story gets its own entry.
+- Each recorded story returns its entry's reference. A failed or declined send returns none, and
+  `/story` reports it.
 
 ## Archiving a story
 

@@ -36,7 +36,11 @@ Potholes from the planner's failure-mode sweep go to `docs/held-findings.md`. A 
 
 An entry in `docs/held-findings.md` is a `##` title naming what a user would see, then **File:** (file and section), **Priority:** (high or low), **Modes:**, **Resume when:** (the run behavior that would show the mode), and **From:** (the story slug). Its reference on the Review Focus line is `docs/held-findings.md: <title>`.
 
-A held finding becomes a story after a real run exhibits it or a `skill-testing` baseline reproduces it.
+A story held at the `/story` gate takes the same fields, with **Risk:** (the card's risk line, as `**Risk:** <High|Medium|Low>. <one sentence>`) between **Priority:** and **Modes:**. **Priority:** is low, **Modes:** states the card's doing-nothing outcome, and **From:** reads `story <slug>`. After the fields come a `Card:` line with the card in a fenced block, then a `Design:` line with the design in its own fenced block when the story had one.
+
+A held story whose doing-nothing outcome is a missed improvement differs in three fields. Its title names what the developer would gain, **Modes:** states the improvement that stays undone, and **Resume when:** names the event that makes it worth doing, such as a named story landing or the developer asking for it.
+
+A held finding becomes a story after a real run exhibits it or a `skill-testing` baseline reproduces it. A held story for a missed improvement becomes one when its **Resume when:** event happens.
 
 ### Walkthrough checklist
 

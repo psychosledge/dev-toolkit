@@ -1,6 +1,6 @@
 # Held findings
 
-Failure modes no real run has shown yet. A held finding becomes a story after a real run exhibits it or a `skill-testing` baseline reproduces it. Entries from a gap report also carry **Proposed fix:** and **Baselines:**, so a resumed finding starts from that record.
+Failure modes no real run has shown yet, and stories held at the `/story` gate. A held finding becomes a story after a real run exhibits it or a `skill-testing` baseline reproduces it, and a held story for a missed improvement when its **Resume when:** event happens. Entries from a gap report also carry **Proposed fix:** and **Baselines:**, so a resumed finding starts from that record.
 
 ## Docstring rule edge cases
 
@@ -629,3 +629,20 @@ Failure modes no real run has shown yet. A held finding becomes a story after a 
 - **Modes:** the Low and Medium test asks "what exists today" and doesn't say whether that means the current repo or the work as planned, so a finding set aside at the plan gate can be rated on either.
 - **Resume when:** a real `/plan` run rates a set-aside finding on the current repo where the planned work was meant, or two runs rate the same planned finding differently because of it.
 - **From:** story weigh-doing-nothing-before-queueing.
+
+## A resumed story starts without its saved design, and its entry stays in held findings, when a developer runs `/story` on a held story in a new session
+
+- **File:** coding-agent/commands/story.md, Process steps 5 and 7
+- **Priority:** low
+- **Modes:** a developer runs `/story` on a held story in a new session. Process step 5 recognizes a pending design only from the current conversation, so the entry's `Design:` block has no stated path back to `design.md`. No step removes the held entry once the story is queued.
+- **Resume when:** a real `/story` run on a held story drops its design, or leaves its entry in place after queueing it.
+- **From:** story weigh-doing-nothing-before-queueing.
+
+## The tracking skill's backlog, pothole, and held-story rules are hard to follow past 300 lines
+
+- **File:** coding-agent/skills/tracking/SKILL.md, Backlog entries and Deferred-finding dispositions
+- **Priority:** low
+- **Modes:** the file is past the file-length threshold. An agent reading it for one rule, such as sending a held story, misses or misapplies a rule from another section.
+- **Proposed fix:** move Backlog entries and Deferred-finding dispositions into a reference file in the same skill directory, and update the pointers in `story.md`, `plan.md`, and `code-review.md`.
+- **Resume when:** a real run misses or misapplies a backlog, pothole, or held-story rule stated in the file.
+- **From:** story weigh-doing-nothing-before-queueing, Slice 4 review.
