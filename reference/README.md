@@ -48,6 +48,28 @@ Dietrich Gebert's "lazy senior dev" ruleset (smallest complete change), packaged
   - `benchmarks/results/2026-10-07-agentic.md` and `benchmarks/agentic/` (arm isolation, hidden checks, mutation-scored tests, blind reply judge)
   - `benchmarks/results/2026-06-17-agentic-safety.md` (bare YAGNI prompts dropping safety guards; a hook leaking into the baseline arm)
 
+## mattpocock-skills/
+
+Matt Pocock's small, composable engineering and productivity skills, packaged as a plugin.
+
+- Source: https://github.com/mattpocock/skills
+- Snapshot: commit `6634aff3416b6cd9cc6ac825ab68349096ff35eb` (2026-12-19), `.git` removed
+- License: MIT (LICENSE file in the snapshot)
+- Vendored 2026-12-22. Not yet analyzed against the coding-agent workloop. Nothing adopted yet.
+- Richest files for later exploration:
+  - `skills/productivity/grilling/SKILL.md` (interview in rounds: ask every question whose prerequisites are settled, each with a recommended answer; the agent looks up facts, the human makes decisions)
+  - `skills/engineering/diagnosing-bugs/SKILL.md` (no hypothesis before one fast command goes red on the exact symptom; minimized repro; 3 to 5 ranked falsifiable hypotheses; tagged debug logs)
+  - `skills/engineering/code-review/SKILL.md` (separate Standards and Spec reviewers, findings never merged or reranked; Fowler smell baseline)
+  - `skills/engineering/tdd/` (test seams agreed before any test is written; tautological-test and mock-drift anti-patterns)
+  - `skills/engineering/implement-spec/SKILL.md` (tickets as a task graph, parallel implementers in worktrees merging to one integration branch)
+  - `skills/engineering/to-tickets/SKILL.md` (blocking edges between slices; expand-contract sequencing for wide refactors)
+  - `skills/engineering/wayfinder/SKILL.md` (map of decision tickets for work too big for one session)
+  - `skills/engineering/retro/SKILL.md` (session retrospective that prefers an automated check over a written rule)
+  - `skills/engineering/pr/SKILL.md` (PR body with before/after evidence, one-way or two-way door, blast radius)
+  - `skills/engineering/codebase-design/` and `skills/engineering/domain-modeling/` (deep-module vocabulary; glossary upkeep; three-part test for when an ADR is worth writing)
+  - `skills/engineering/ask-matt/PHASE-BOUNDARIES.md` (decision tree for continue, clear, handoff, subagent, or compact)
+  - `skills/productivity/writing-for-agents/` (same content as the copy in `skill-factory/docs/knowledge/writing-for-agents/`)
+
 To refresh a snapshot: clone its source repo, replace its directory with the new tree minus `.git`, and update the snapshot commit and date here.
 
 ## Linked sources
