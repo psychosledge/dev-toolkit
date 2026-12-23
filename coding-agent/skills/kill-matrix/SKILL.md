@@ -1,13 +1,13 @@
 ---
 name: kill-matrix
-description: Checks that each new or changed test catches a mutation no other test catches, using the repo's mutation-testing tooling or a manual kill check, and defines how a test that kills nothing unique is reported. Read by the verifier on every review, on every repo.
+description: Checks that each new or changed test catches a mutation no other test catches, using the repo's mutation-testing tooling or a manual kill check, and defines how uncaught mutations and redundant tests are reported. Read by the verifier on every review, on every repo.
 ---
 
 # Kill-Matrix
 
 Every new or changed test should prove it catches something no other test catches.
 
-**When the repo already has mutation-testing tooling configured** (a Stryker config, a `mutmut` config, a PIT/pitest plugin entry, `cargo-mutants`, or the equivalent for the stack): run it scoped to the new or changed tests. A test that kills zero unique mutants is a removal candidate, not an automatic deletion, so flag it for the human.
+**When the repo already has mutation-testing tooling configured** (a Stryker config, a `mutmut` config, a PIT/pitest plugin entry, `cargo-mutants`, or the equivalent for the stack): run it scoped to the new or changed tests. A test that kills zero unique mutants is redundant.
 
 **When no such tooling exists**, the common case on a repo you don't control the toolchain for: do a manual kill check instead. For each new test, name the specific mutation it's supposed to catch (a flipped comparison, a dropped branch, an off-by-one), and confirm by inspection that the test would actually fail under that exact mutation. This is an approximation, not a replacement for real mutation testing, so say so when reporting it.
 
@@ -24,30 +24,35 @@ When applying mutations by hand, follow these steps:
 
 ## Reporting the outcome
 
-A test that kills no unique mutant is a removal candidate. Report it in the report's Kill-Matrix section, one line per test, naming the mutation or mutations checked:
+The report's Kill-Matrix section holds the method, the `Working copy:` line, then the lines below, and nothing else.
 
-```
-- <test identifier> — <mutation checked> — no unique kill
-```
-
-That line is the whole report of a removal candidate. The finding is advisory: it goes in the Kill-Matrix section only, and stays out of Issues, Refactoring Suggestions, the quality rating, and the approval status. The test stays in the code until the human calls it out for removal.
-
-Every observation that a test duplicates, overlaps, or adds no coverage beyond another test is this same finding, whatever severity it seems to deserve. It is reported once, as the Kill-Matrix line. A mutation table or reasoning may sit above the line in the Kill-Matrix section.
-
-| Rationalization | Reality |
-|---|---|
-| "It's only a low Issue that points to the Kill-Matrix entry." | A pointer is a second listing of the same finding. |
-| "The weak assertion is a test-quality problem, separate from the kill result." | No unique kill is the measure of that problem. One line covers it. |
-| "Readers skim Issues, so it should show up there too." | Kill-Matrix is a fixed section of every report. The human reads it there. |
-
-A mutation no test catches is a gap. Report it in the same section, one line per mutation:
+First, each mutation no test catches is a gap, one line per mutation:
 
 ```
 - uncaught: `file:line` <mutation no test catches>
 ```
 
-The check runs on its own evidence. A test the human kept is flagged again in a review's first verifier pass when it still kills nothing unique. On a clean pass, the verifier's Clean Pass rules set the scope.
+Last, one count of the tests that kill no unique mutant, left out when it is zero:
+
+```
+- Redundant tests: <count>
+```
+
+The count is the whole report of a redundant test. Every observation that a test duplicates, overlaps, or adds no coverage beyond another test is in that count, whatever severity it seems to deserve. Name no redundant test anywhere in the report, and keep it out of Issues, Refactoring Suggestions, the quality rating, and the approval status. The tests stay in the code until the human calls them out for removal.
+
+When asked which tests are redundant, reply with one line per counted test:
+
+```
+- <test identifier> — <mutation checked> — no unique kill
+```
+
+| Rationalization | Reality |
+|---|---|
+| "It's only a low Issue that points to the Kill-Matrix count." | A pointer is a second listing of the same finding. |
+| "The weak assertion is a test-quality problem, separate from the kill result." | No unique kill is the measure of that problem. The count covers it. |
+
+The check runs on its own evidence. A test the human kept is counted again in a review's first verifier pass when it still kills nothing unique. On a clean pass, the verifier's Clean Pass rules set the scope.
 
 ## No new tests
 
-When the diff adds or changes no tests, or the repo has no test suite, the Kill-Matrix section says the check found no new tests and lists no removal candidates. Name no mutations for tests that don't exist.
+When the diff adds or changes no tests, or the repo has no test suite, the Kill-Matrix section says the check found no new tests. Name no mutations for tests that don't exist.
