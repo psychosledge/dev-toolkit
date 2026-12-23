@@ -244,8 +244,9 @@ reference names the existing entry.
 
 **Pothole entries.** When the repo's `CLAUDE.md` states an entry format for the destination file,
 entries take that format. Otherwise each entry follows Backlog entries above: the Title is what a
-user would see, a `Priority: <high|medium|low>` line follows it, Affected code is the code path
-the mode lives in, Evidence is the mode as swept, and the trail is
+user would see, a `Priority: <high|medium|low>` line follows it, then a
+`Risk: <High|Medium|Low>. <one sentence>` line, Affected code is the code path the mode lives in,
+Evidence is the mode as swept, and the trail is
 `Pothole from story <slug> (docs/stories/<slug>/plan.md)`. A local file with a `## Potholes`
 section takes the entries at that section's end, and any other file takes them at its end. A
 board item carries the same parts in its own fields. Every entry names its story's slug: in the
@@ -253,6 +254,14 @@ trail, or in the repo format's own field for the story. In every format, an entr
 pothole line's text before its `: pothole (<priority>)` token, copied verbatim. An entry's
 reference is its ticket key on a board, and `<path>: <title>` in a file, where the title is the
 entry's heading or bold Title.
+
+In every format, each new entry carries the risk line nested below its pothole line in `plan.md`,
+with the rating and sentence copied verbatim. A send leaves an entry already at the destination as
+it is, even when it has no risk line. When the repo's format names no risk field, the new entry
+gets one labeled `Risk`, in that format's field style and letter case, directly after its
+priority, or directly after its title when the format has no priority field. When the pothole line
+has no risk line, invoke the `risk-line` skill, write one, and nest it below the line in
+`plan.md`, as `  - Risk: <High|Medium|Low>. <one sentence>`, before drafting the entry.
 
 **Held story entries.** A held story is a drafted card the developer held at the `/story` gate. Its
 entry takes the destination's format, chosen as for Pothole entries above. When the repo's format

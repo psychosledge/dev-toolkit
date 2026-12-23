@@ -766,3 +766,39 @@ Failure modes no real run has shown yet, and stories held at the `/story` gate. 
 - **Modes:** both steps say to mark a line as the planner's call and give no literal marker. They don't say whether approval removes it.
 - **Resume when:** a real plan marks the calls in a way the developer or a later step misreads.
 - **From:** story set-aside-findings-show-their-risk, Slice 3 review.
+
+## A pothole's entry lands under the Known issues heading when a developer pulls a pothole back to a backlog that ends with a Known issues section and has no Potholes section
+
+- **File:** coding-agent/skills/tracking/SKILL.md, Pothole entries
+- **Priority:** high
+- **Risk:** Medium. The entry is filed under the wrong heading and has to be moved, which is certain for a backlog laid out that way, though how common that layout is is unknown.
+- **Modes:** a file with no `## Potholes` section takes pothole entries at its end. When the file's last section is `## Known issues`, the entry lands inside that section.
+- **Resume when:** a real pull-back files a pothole under a backlog's `## Known issues` heading.
+- **From:** story set-aside-findings-show-their-risk
+
+## A sent pothole's entry shows no priority when a developer sends potholes in a repo whose entry format has no priority field
+
+- **File:** coding-agent/skills/tracking/SKILL.md, Pothole entries
+- **Priority:** low
+- **Risk:** Low. Someone could rank the entry without its priority, which is unlikely to mislead because the risk line is there and `plan.md` still has the priority.
+- **Modes:** entries take the repo's stated format. The skill adds a risk line when the format names none and says nothing about a missing priority field, so the priority stays in `plan.md` only. A Slice 4 test run wrote entries this way.
+- **Resume when:** a real send in such a repo leaves someone unable to rank an entry.
+- **From:** story set-aside-findings-show-their-risk
+
+## A held finding's failure description is worked out at send time when a developer sends potholes, because `plan.md` keeps only the one-line pothole
+
+- **File:** coding-agent/skills/tracking/SKILL.md, Pothole entries
+- **Priority:** low
+- **Risk:** Low. The description could miss a detail from the original sweep, which is possible on any send but unlikely to mislead because the title is copied verbatim.
+- **Modes:** the entry's description is the mode as swept, and `plan.md` records only the pothole's title, priority, and risk line. The session writes the description from the code instead. Most Slice 4 test runs noted this.
+- **Resume when:** a real held finding's description leaves out or contradicts what the sweep found.
+- **From:** story set-aside-findings-show-their-risk
+
+## A ticket's risk line may be missing or in an arbitrary place when a developer sends potholes to a board with no risk field
+
+- **File:** coding-agent/skills/tracking/SKILL.md, Pothole entries
+- **Priority:** low
+- **Risk:** Low. The agent would have to improvise the placement, and how likely it is to leave the line out is unknown because no run covers a board.
+- **Modes:** a board item carries an entry's parts in its own fields. The skill doesn't say where the risk line goes when the board has no field for it.
+- **Resume when:** a real send to a board creates a ticket with no risk line, or with one a reader misses.
+- **From:** story set-aside-findings-show-their-risk

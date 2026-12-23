@@ -34,9 +34,9 @@ Never treat these as the same file or apply one in place of the other.
 
 Potholes from the planner's failure-mode sweep go to `docs/held-findings.md`. A pothole's priority follows one question: does the guidance, as this plan leaves it, state a step that produces the failure when an agent follows it literally? Yes is high. Silent is low. This rule replaces the planner's three priority anchors in this repo.
 
-An entry in `docs/held-findings.md` is a `##` title naming what a user would see, then **File:** (file and section), **Priority:** (high or low), **Modes:**, **Resume when:** (the run behavior that would show the mode), and **From:** (the story slug). Its reference on the Review Focus line is `docs/held-findings.md: <title>`.
+An entry in `docs/held-findings.md` is a `##` title naming what a user would see, then **File:** (file and section), **Priority:** (high or low), **Risk:** (the pothole's risk line, as `**Risk:** <High|Medium|Low>. <one sentence>`), **Modes:**, **Resume when:** (the run behavior that would show the mode), and **From:** (`story <slug>`). Its reference on the Review Focus line is `docs/held-findings.md: <title>`.
 
-A story held at the `/story` gate takes the same fields, with **Risk:** (the card's risk line, as `**Risk:** <High|Medium|Low>. <one sentence>`) between **Priority:** and **Modes:**. **Priority:** is low, **Modes:** states the card's doing-nothing outcome, and **From:** reads `story <slug>`. After the fields come a `Card:` line with the card in a fenced block, then a `Design:` line with the design in its own fenced block when the story had one.
+A story held at the `/story` gate takes the same fields. **Priority:** is low, **Risk:** is the card's risk line, and **Modes:** states the card's doing-nothing outcome. After the fields come a `Card:` line with the card in a fenced block, then a `Design:` line with the design in its own fenced block when the story had one.
 
 A held story whose doing-nothing outcome is a missed improvement differs in three fields. Its title names what the developer would gain, **Modes:** states the improvement that stays undone, and **Resume when:** names the event that makes it worth doing, such as a named story landing or the developer asking for it.
 

@@ -105,6 +105,7 @@ Terms and rules every slice shares:
 **Needs Architect:** no. Held story entries already set the field's position and shape.
 **Notes:**
 - The dispatching session loads the repo-root `CLAUDE.md`, so runs testing that file carry `skill-testing`'s loaded-copy lines.
+- A pothole pulled back to the backlog is drafted from the same entry format, so its entry carries the risk line too.
 
 ### Slice 5: Autonomous run reports show the same risk line
 **Scope:** `/auto-slice` and `/auto-story`. Each finding a run sets aside gets a risk line when it is recorded in `plan.md`, and the end report shows it. That covers every `## Deferred findings` entry, including Kill-Matrix removal candidates and uncaught mutants, and every `## Potholes` line. Unchanged: what the run fixes or records, rulings, the fix-loop cap, named stops and what they present, Review Focus lines, and the rule that the run sends no potholes.
@@ -135,7 +136,7 @@ Terms and rules every slice shares:
 - `~/.claude/CLAUDE.md` is the synced copy of the file under test, so every run carries `skill-testing`'s loaded-copy lines.
 
 ### Slice 7: Skill test results show the risk of each accepted gap
-**Scope:** The `skill-testing` protocol's reported result. Today the protocol names no place for a gap the test leaves unfixed. Unchanged: which runs count, the pass rule, the run record, and The Floor.
+**Scope:** The `skill-testing` protocol's reported result. Today the protocol names no place for a gap the test leaves unfixed. The list of edits that ship untested also gains cosmetic label edits. Unchanged: which runs count, the pass rule, the run record, and The Floor.
 **Status:** not started
 **Commit:** —
 **Acceptance Criteria:**
@@ -143,6 +144,7 @@ Terms and rules every slice shares:
 - [ ] The tester who reports the result writes the risk lines, including when the tester is a coder subagent.
 - [ ] Verification run, tester whose runs leave two gaps unfixed: the reported result lists both, each with a risk line naming the consequence and how likely it is.
 - [ ] Verification run, tester whose runs leave no gap unfixed: the result says so in one line and shows no risk line. (planner's call)
+- [ ] "Does This Edit Need a Test?" ships an edit untested when it only settles a label's letter case, punctuation, or spacing, and no step matches on that text.
 - [ ] The verifier review confirms these files point to the `risk-line` skill: `code-review.md`, `planner.md`, `plan.md` (the command), `tracking/SKILL.md`, `auto-slice.md`, `auto-story.md`, `coding-agent/CLAUDE.md`, and `skill-testing/SKILL.md`. Neither they nor the repo-root `CLAUDE.md` restate its shape rules or anchors. A template slot reading `Risk: <High|Medium|Low>. <one sentence>` is allowed.
 - [ ] `docs/stories/set-aside-findings-show-their-risk/` is deleted in the landing, and its entry is removed from `docs/stories/README.md`. (existing: CLAUDE.md "Working in this repo")
 - [ ] The edit is committed. `.claude/` is never synced, so this slice runs no `/sync-global`. (existing: CLAUDE.md "Working in this repo")
@@ -191,6 +193,14 @@ Terms and rules every slice shares:
   - Risk: Low. The coder would start from an incomplete file list, which is unlikely to matter because the list is approximate by design.
 - Calls marked as the planner's may look different from plan to plan when a developer reads one: pothole (low) (sent: docs/held-findings.md: Calls marked as the planner's may look different from plan to plan when a developer reads one)
   - Risk: Low. The marking could be inconsistent, and a wrong decision is highly unlikely because the words still say whose call it was.
+- A pothole's entry lands under the Known issues heading when a developer pulls a pothole back to a backlog that ends with a Known issues section and has no Potholes section: pothole (high) (sent: docs/held-findings.md: A pothole's entry lands under the Known issues heading when a developer pulls a pothole back to a backlog that ends with a Known issues section and has no Potholes section)
+  - Risk: Medium. The entry is filed under the wrong heading and has to be moved, which is certain for a backlog laid out that way, though how common that layout is is unknown.
+- A sent pothole's entry shows no priority when a developer sends potholes in a repo whose entry format has no priority field: pothole (low) (sent: docs/held-findings.md: A sent pothole's entry shows no priority when a developer sends potholes in a repo whose entry format has no priority field)
+  - Risk: Low. Someone could rank the entry without its priority, which is unlikely to mislead because the risk line is there and `plan.md` still has the priority.
+- A held finding's failure description is worked out at send time when a developer sends potholes, because `plan.md` keeps only the one-line pothole: pothole (low) (sent: docs/held-findings.md: A held finding's failure description is worked out at send time when a developer sends potholes, because `plan.md` keeps only the one-line pothole)
+  - Risk: Low. The description could miss a detail from the original sweep, which is possible on any send but unlikely to mislead because the title is copied verbatim.
+- A ticket's risk line may be missing or in an arbitrary place when a developer sends potholes to a board with no risk field: pothole (low) (sent: docs/held-findings.md: A ticket's risk line may be missing or in an arbitrary place when a developer sends potholes to a board with no risk field)
+  - Risk: Low. The agent would have to improvise the placement, and how likely it is to leave the line out is unknown because no run covers a board.
 
 ## Walkthrough Checklist
 
@@ -222,3 +232,5 @@ Terms and rules every slice shares:
 ## Deferred findings
 
 - `.claude/skills/skill-testing/SKILL.md:31`: "Which runs count" doesn't say whether a run counts when the file under test itself invokes the skill that decided a graded choice. Deferred: the file is outside Slice 1's diff, and Slice 7 edits it. (code review, Slice 1)
+- `.claude/skills/skill-testing/SKILL.md:12-14`: cosmetic label edits need a test run, since the list of edits that ship untested doesn't name them. Deferred: the file is outside Slice 4's diff, and Slice 7 edits it. (code review, Slice 4)
+  - Risk: Low. Cosmetic edits would keep costing a needless re-run, which is likely each time one comes up but wouldn't lead to a wrong decision.
