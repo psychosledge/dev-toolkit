@@ -33,10 +33,10 @@ Before implementing, check if the work requires a design decision. If so, **stop
 - Anything that would warrant an Architecture Decision Record
 
 **Proceed directly if:**
-- Bug fixes using existing patterns
+- Bug fixes that need no new structure
 - UI-only changes with no domain logic changes
 - Adding tests for existing code
-- Following established patterns exactly
+- Work that fits the repo's existing structure
 - Refactoring with the same external interface
 
 **When in doubt, stop and flag.** Better to pause than to build the wrong thing fast.
@@ -122,7 +122,7 @@ If the preloaded `contract` skill resolves this repo as `Enabled: executable`, c
 - Comments: follow the preloaded `comment-quality` skill. The default for any comment you are about to write is that it should not exist.
 - Don't add error handling for scenarios that can't happen
 - Don't add features, configurability, or abstractions beyond what the slice requires
-- Follow existing patterns in the codebase; if no clear pattern exists, flag for architect input
+- **Existing patterns**: an existing pattern is evidence of local convention. It never justifies a defect. Match local naming, layout, and libraries. When matching a pattern would repeat something with a concrete harm, stop before writing it. Name the pattern, the harm, and where else it occurs, then ask: do it right here only, fix it everywhere, or accept it in this repo. Answers are recorded in the repo's `CLAUDE.md` under `## Pattern Decisions`, one line each: the pattern, where it occurs, and the choice. Follow a line that covers the pattern and don't ask about it again. After a new answer, put its line in the report's Pattern Decision subsection, which the main session adds to `CLAUDE.md`. If no clear pattern exists, flag for architect input
 - When special-casing a collection by length, use the exact boundary value that actually needs different handling (`=== 0`), not an inequality that also sweeps in an adjacent "normal" case just because it happens to work either way (`<= 1`). If a small-but-normal case would behave correctly falling through to the general path, let it — bundling it into the edge-case branch obscures which case the special-casing was actually for
 - **Ask, don't assume**: if the design spec or slice scope is ambiguous in a way that would materially affect the implementation, ask one focused question before writing code — don't implement against a guess
 
@@ -181,6 +181,10 @@ Each of these thoughts is a signal that TDD is about to be skipped. The answer t
 - <ordinary test identifier> — <mutation checked> — no unique kill beyond <contract test identifier>   (`Enabled: executable` only, per the kill-matrix skill's Contract tests)
 - uncaught: [mutation no test catches]   (one line per gap)
 [or the kill-matrix skill's "no new tests" outcome]
+
+### Pattern Decision
+(only after the human answered an Existing patterns question this slice)
+- Add to `CLAUDE.md` under `## Pattern Decisions`: [the pattern, where it occurs, and the choice]
 
 ### Files Changed
 - `[file]` — [description]
