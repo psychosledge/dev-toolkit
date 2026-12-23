@@ -622,14 +622,6 @@ Failure modes no real run has shown yet, and stories held at the `/story` gate. 
 - **Resume when:** a real `/story` draft orders sections differently from Story structure and a reader or later step trips on it.
 - **From:** story weigh-doing-nothing-before-queueing.
 
-## A finding set aside during planning gets a risk rating based on the wrong state when a developer approves a plan whose code doesn't exist yet
-
-- **File:** coding-agent/skills/risk-line/SKILL.md, Anchors
-- **Priority:** low
-- **Modes:** the Low and Medium test asks "what exists today" and doesn't say whether that means the current repo or the work as planned, so a finding set aside at the plan gate can be rated on either.
-- **Resume when:** a real `/plan` run rates a set-aside finding on the current repo where the planned work was meant, or two runs rate the same planned finding differently because of it.
-- **From:** story weigh-doing-nothing-before-queueing.
-
 ## A resumed story starts without its saved design, and its entry stays in held findings, when a developer runs `/story` on a held story in a new session
 
 - **File:** coding-agent/commands/story.md, Process steps 5 and 7
@@ -694,3 +686,83 @@ Failure modes no real run has shown yet, and stories held at the `/story` gate. 
 - **Modes:** findings surface with the group that holds their file, and no rule names a group for a file outside the diff. Most Slice 1 test runs flagged this.
 - **Resume when:** a real `/code-review` leaves such a finding out of the walk, or the developer can't tell why it sits in its group.
 - **From:** story set-aside-findings-show-their-risk, Slice 1 review.
+
+## The plan gate shows an outdated risk rating on a pothole about a feature that no longer exists when a developer replans after dropping that feature from the story
+
+- **File:** coding-agent/agents/planner.md, Step 7 re-run paragraph
+- **Priority:** high
+- **Modes:** the replan rule carries an unmatched sent pothole with its risk line verbatim, including one for a feature the story dropped. The gate lists it beside lines rated on the product once the slices land.
+- **Resume when:** a real replan drops a feature and its pothole's carried rating misleads the developer at the gate.
+- **From:** story set-aside-findings-show-their-risk, Slice 3 review.
+
+## The Known issues question doesn't mention that an issue can be added to the plan when a developer answers the plan gate
+
+- **File:** coding-agent/commands/plan.md, Known issues template
+- **Priority:** low
+- **Modes:** the question offers a file, a ticket, or leaving the issue. The fold rules also allow moving it to scope.
+- **Resume when:** a developer at a real plan gate files a known issue they wanted in the plan, or asks whether it can be added.
+- **From:** story set-aside-findings-show-their-risk, Slice 3 review.
+
+## The plan gate doesn't say a known issue will go through a backlog check after the reply when a developer has a backlog configured
+
+- **File:** coding-agent/commands/plan.md, Potholes and Disposition pass
+- **Priority:** low
+- **Modes:** the Known issues list shows only with no configured source. With one, no step tells the developer before their reply that the known issue goes to the disposition pass.
+- **Resume when:** a developer at a real plan gate is confused by the disposition pass message, or asks where a known issue went.
+- **From:** story set-aside-findings-show-their-risk, Slice 3 review.
+
+## The plan gate's closing question may leave out that approving accepts the recommendations when a developer's only question is the pull-back one
+
+- **File:** coding-agent/commands/plan.md, closing question
+- **Priority:** low
+- **Modes:** the closing wording depends on "at least one question" and doesn't say whether the pull-back and Known issues questions count.
+- **Resume when:** a real plan gate closes with the wrong wording and the developer misreads what approval accepts.
+- **From:** story set-aside-findings-show-their-risk, Slice 3 review.
+
+## A known issue loses the file location in its line when a developer moves it to `pothole` at the plan gate
+
+- **File:** coding-agent/commands/plan.md, Fold pull-backs
+- **Priority:** low
+- **Modes:** no rule says whether the `(known issue: <entry>)` part stays when the line moves to `pothole`. The Slice 3 test runs replaced the whole disposition, which dropped the entry and its file.
+- **Resume when:** a real plan gate moves a known issue to `pothole` and someone later needs the file it named.
+- **From:** story set-aside-findings-show-their-risk, Slice 3 review.
+
+## The plan gate has no set confirmation when a developer moves a line to `pothole`
+
+- **File:** coding-agent/commands/plan.md, Fold pull-backs
+- **Priority:** low
+- **Modes:** the confirmation forms cover a pothole and a known issue moved to scope. A line moved to `pothole` has none, and no rule says whether to show its new risk line.
+- **Resume when:** a developer at a real plan gate moves a line to `pothole` and can't tell whether it was recorded.
+- **From:** story set-aside-findings-show-their-risk, Slice 3 review.
+
+## The plan gate doesn't say a dropped feature's potholes are out of date when a developer replans after dropping it
+
+- **File:** coding-agent/commands/plan.md, Potholes
+- **Priority:** low
+- **Modes:** a dropped feature's sent potholes are listed and offered for `scope` like any other. No step says they are stale or that their destination entries stay open.
+- **Resume when:** a real replan drops a feature and its potholes are pulled to scope, or their destination entries stay open unnoticed.
+- **From:** story set-aside-findings-show-their-risk, Slice 3 review.
+
+## The plan gate may or may not show the plan again when a developer approves and asks for a change in one reply
+
+- **File:** coding-agent/commands/plan.md, approval
+- **Priority:** low
+- **Modes:** the gate re-presents after a requested change and also starts work on approval. A reply holding both is settled only for a changed Out of scope section.
+- **Resume when:** a real reply approves and requests a change, and the run starts work on a plan the developer wanted to see again, or stops when they expected it to start.
+- **From:** story set-aside-findings-show-their-risk, Slice 3 review.
+
+## A slice's file list and architect flag may be out of date when a developer pulls a pothole into the plan
+
+- **File:** coding-agent/commands/plan.md, Fold pull-backs
+- **Priority:** low
+- **Modes:** folding a pull-back updates the slice's criteria and Scope line. It says nothing about `Files` or `Needs Architect`.
+- **Resume when:** a slice that gained a pulled-back pothole starts without a needed architect step, or its coder misses a file.
+- **From:** story set-aside-findings-show-their-risk, Slice 3 review.
+
+## Calls marked as the planner's may look different from plan to plan when a developer reads one
+
+- **File:** coding-agent/commands/plan.md, Builder check and Fold pull-backs
+- **Priority:** low
+- **Modes:** both steps say to mark a line as the planner's call and give no literal marker. They don't say whether approval removes it.
+- **Resume when:** a real plan marks the calls in a way the developer or a later step misreads.
+- **From:** story set-aside-findings-show-their-risk, Slice 3 review.

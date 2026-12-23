@@ -169,6 +169,28 @@ Terms and rules every slice shares:
   - Risk: Medium. A new file could be committed without being walked through, which is plausible whenever a change adds one.
 - A finding lands in an arbitrary group when a developer reviews a change with a finding in a file outside the diff: pothole (low) (sent: docs/held-findings.md: A finding lands in an arbitrary group when a developer reviews a change with a finding in a file outside the diff)
   - Risk: Low. The finding appears in an odd place but is still shown, so a wrong decision is highly unlikely.
+- The plan gate shows an outdated risk rating on a pothole about a feature that no longer exists when a developer replans after dropping that feature from the story: pothole (high) (sent: docs/held-findings.md: The plan gate shows an outdated risk rating on a pothole about a feature that no longer exists when a developer replans after dropping that feature from the story)
+  - Risk: Medium. The gate shows a wrong rating by itself and a developer could plan work for a feature that's gone, which is unlikely because it takes a replan that drops the feature.
+- The Known issues question doesn't mention that an issue can be added to the plan when a developer answers the plan gate: pothole (low) (sent: docs/held-findings.md: The Known issues question doesn't mention that an issue can be added to the plan when a developer answers the plan gate)
+  - Risk: Low. A developer might file an issue they'd rather fix now, which is unlikely because they can ask for it in their own words, as the test reply did.
+- The plan gate doesn't say a known issue will go through a backlog check after the reply when a developer has a backlog configured: pothole (low) (sent: docs/held-findings.md: The plan gate doesn't say a known issue will go through a backlog check after the reply when a developer has a backlog configured)
+  - Risk: Low. The later message could surprise the developer, which is likely the first time but harmless because they still make every pick.
+- The plan gate's closing question may leave out that approving accepts the recommendations when a developer's only question is the pull-back one: pothole (low) (sent: docs/held-findings.md: The plan gate's closing question may leave out that approving accepts the recommendations when a developer's only question is the pull-back one)
+  - Risk: Low. The closing wording could vary between runs, and a wrong decision is highly unlikely because the pull-back question has no recommendation to accept.
+- The plan gate says potholes will be sent after approval when a developer replans a story whose potholes were all sent already: pothole (low) (dropped)
+  - Risk: Low. A developer could expect a second send, which is unlikely because each line already shows where it was sent.
+- A known issue loses the file location in its line when a developer moves it to `pothole` at the plan gate: pothole (low) (sent: docs/held-findings.md: A known issue loses the file location in its line when a developer moves it to `pothole` at the plan gate)
+  - Risk: Low. Someone would have to find the file again, which is likely after such a move but quick because the line still describes the failure.
+- The plan gate has no set confirmation when a developer moves a line to `pothole`: pothole (low) (sent: docs/held-findings.md: The plan gate has no set confirmation when a developer moves a line to `pothole`)
+  - Risk: Low. The developer might not notice a newly written risk line, which is possible but visible in `plan.md`.
+- The plan gate doesn't say a dropped feature's potholes are out of date when a developer replans after dropping it: pothole (low) (sent: docs/held-findings.md: The plan gate doesn't say a dropped feature's potholes are out of date when a developer replans after dropping it)
+  - Risk: Medium. A developer could pull one into the plan or leave a dead entry in the held findings, which is unlikely because it takes a replan that drops a feature.
+- The plan gate may or may not show the plan again when a developer approves and asks for a change in one reply: pothole (low) (sent: docs/held-findings.md: The plan gate may or may not show the plan again when a developer approves and asks for a change in one reply)
+  - Risk: Low. A change could go in without a second look, which is possible but was the developer's own request.
+- A slice's file list and architect flag may be out of date when a developer pulls a pothole into the plan: pothole (low) (sent: docs/held-findings.md: A slice's file list and architect flag may be out of date when a developer pulls a pothole into the plan)
+  - Risk: Low. The coder would start from an incomplete file list, which is unlikely to matter because the list is approximate by design.
+- Calls marked as the planner's may look different from plan to plan when a developer reads one: pothole (low) (sent: docs/held-findings.md: Calls marked as the planner's may look different from plan to plan when a developer reads one)
+  - Risk: Low. The marking could be inconsistent, and a wrong decision is highly unlikely because the words still say whose call it was.
 
 ## Walkthrough Checklist
 

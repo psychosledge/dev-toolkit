@@ -156,6 +156,15 @@ Run these checks against the draft before persisting. Fix findings inline.
 
    Write the result as a `## Review Focus` section between the Slice Plan and the Walkthrough Checklist, one line per swept mode or pre-existing defect, shaped `- <mode>: <disposition>`. The disposition is `covered: Slice N`, `excluded`, `opted out: <rule>`, `pothole (<high|medium|low>)`, or `out of scope: pre-existing`, and for an Opt-out line `waives nothing`. A pothole line is shaped `- <what a user would see> when <ordinary user action>: pothole (<priority>)`, naming the ordinary action by a user of the product that runs into it, through the product as it stands once the plan's slices land, such as `- The upload page shows an error when a user submits the form with no file attached: pothole (medium)`. Any annotation goes in parentheses after the disposition token. An empty section states that the sweep ran and found nothing. Each card `Opt-out:` bullet naming no floor rule (Step 1) gets its own line at the top of the section, shaped `- Opt-out "<rule as written>" names no floor rule: waives nothing`, whether or not a swept mode matches it. These lines don't count toward the five modes.
 
+   **Risk lines.** Each `pothole` line you write and each line you write with a `(known issue: <entry>)` has its risk line as a nested bullet directly below it. No other Review Focus line has one:
+
+   ```
+   - <mode>: <disposition>
+     - Risk: <High|Medium|Low>. <one sentence>
+   ```
+
+   Invoke the `risk-line` skill before writing the first one, and write each by its shape and anchors. Rate the product as it stands once the plan's slices land. Where the anchors ask what exists today, that product is what exists. When the facts you have don't settle how likely the outcome is, the sentence says the likelihood is unknown. Don't investigate further for it.
+
 4. **Deferred-finding dispositions.** Known issues go through the disposition pass in the `tracking` skill's `## Deferred-finding dispositions` section, together with any pothole the developer pulls back to the backlog at the gate. `/plan` runs the pass after the developer's gate reply and records each outcome on its Review Focus line. Your part is the known-issue entry drafted in item 3.
 
 ### Step 7: Persist Artifacts
@@ -169,7 +178,7 @@ Run these checks against the draft before persisting. Fix findings inline.
 
 The plan goes in the same directory as `story.md`.
 
-If the file already exists (re-run), overwrite it. The latest plan is authoritative. Preserve any existing `## Rulings` and `## Deferred findings` sections: those are execution records, and a replan doesn't erase them. Preserve its `## Out of scope` section while `story.md` has none of its own. When `story.md` has one, the overwrite drops the section from `plan.md`. Before overwriting, read every Review Focus line that carries a `(sent: <reference>)` annotation or an annotation after its `pothole (<priority>)` token, per the `tracking` skill's Recording rule. A swept mode describing the same failure a user would see takes that line's annotation verbatim, after its own disposition token. A covered mode keeps it too, as `covered: Slice N (sent: <reference>)`. An annotated pothole line no swept mode matches is carried into Review Focus unchanged. An unmatched `covered:` line is dropped, since its entry already sits at the destination. Carried lines don't count toward the five modes.
+If the file already exists (re-run), overwrite it. The latest plan is authoritative. Preserve any existing `## Rulings` and `## Deferred findings` sections: those are execution records, and a replan doesn't erase them. Preserve its `## Out of scope` section while `story.md` has none of its own. When `story.md` has one, the overwrite drops the section from `plan.md`. Before overwriting, read every Review Focus line that carries a `(sent: <reference>)` annotation or an annotation after its `pothole (<priority>)` token, per the `tracking` skill's Recording rule. A swept mode describing the same failure a user would see takes that line's annotation verbatim, after its own disposition token, and is rated again per Step 6.3's Risk lines. A covered mode keeps the annotation too, as `covered: Slice N (sent: <reference>)`, with no risk line. An annotated pothole line no swept mode matches is carried into Review Focus unchanged, with the risk line below it verbatim. This includes a pothole for a feature the story no longer has, whose risk line keeps rating that feature as the earlier plan had it. You don't rate a carried line again. When it has no risk line, carry it without one. `/plan` writes it. An unmatched `covered:` line is dropped, since its entry already sits at the destination. Carried lines don't count toward the five modes.
 
 ## Human Approval Gate
 

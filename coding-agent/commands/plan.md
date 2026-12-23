@@ -35,10 +35,18 @@ Then determine the proposed feature branch before presenting anything to the hum
    - If nothing is declared, propose a bare `<slug>` — no `feature/` prefix, no ticket embedded, even when a ticket ID is on hand. Only add structure once it's actually known to be this repo's convention (`/catchup` is what detects and records it — this command only consumes the declaration).
 4. Note whether the proposed branch already exists locally (`git branch --list <branch-name>`).
 
+**Risk lines.** Each related tech-debt entry, pothole, and known issue shows its risk line in the related-tech-debt question, the Potholes list, the Known issues list, and the disposition pass message. It is a nested bullet directly below the item's own line, which keeps its shape:
+
+- The planner writes the risk line below each pothole and known-issue line in Review Focus. Show it as recorded there, in each list and in the presented Review Focus section alike. When such a line has none, write one and nest it below the line in `plan.md`, as `  - Risk: <High|Medium|Low>. <one sentence>`, before the first message that lists the item.
+- You write a tech-debt entry's risk line, in chat only. An entry that already holds a `Risk:` line shows that line as recorded.
+- Invoke the `risk-line` skill before writing the first one, and write each by its shape and anchors. Rate the product as it stands once the plan's slices land. Where the anchors ask what exists today, that product is what exists. For a pothole carried from an earlier plan for a feature the story no longer has, rate that feature as the earlier plan had it. When the facts at hand don't settle how likely the outcome is, the sentence says the likelihood is unknown. Don't investigate further for it.
+- An annotation added to a Review Focus line leaves its risk line in place. When an answer moves a line to any disposition other than `pothole` or a known issue, remove its risk line. When an answer moves a line to `pothole`, write one only when the line has none.
+
 **Scan for relevant tech debt.** Check the places this project records known issues, resolved per the `tracking` skill's `## Deferred-finding dispositions` Sources paragraph: the `Backlog` from `tracking-config` when set (a local file or directory, read whole), and the board named by a `debt-tracking-config` memory (a scoped search built from each slice's `Files` paths, the story's keywords, and the `Query hint` when set). A configured source that can't be read or queried (no connector for the board, a missing file) is reported to the human in one line as an incomplete scan; silence is reserved for sources that were checked and matched nothing. Cross-reference what comes back against each slice's `Files` field. An entry that a Review Focus line's `(sent: <reference>)` annotation names is that pothole's own entry and isn't listed as related tech debt. For any overlap, present the matching entries to the human as an explicit, optional addition. Do not fold them into the plan automatically:
 
 > **Related tech debt found:**
 > - `<file>` — <one-line issue description> (from `<source>`)
+>   - Risk: <High|Medium|Low>. <one sentence>
 >
 > Fold any of these into this plan's scope, or leave them deferred?
 
@@ -64,7 +72,10 @@ A drafted Out of scope section is one question, listed first. Its marked lines a
 
 > **Potholes.** <where they go>
 > P1. (high) <what a user would see>
+>   - Risk: <High|Medium|Low>. <one sentence>
+>
 > P2. (low) <what a user would see> (sent: <reference>)
+>   - Risk: <High|Medium|Low>. <one sentence>
 >
 > Pull any back? Name each by label with `scope` to add it to this plan, or `backlog` to send it to the backlog. A label alone goes to scope.
 
@@ -74,6 +85,7 @@ Offer `backlog` only when a disposition source is configured, per the `tracking`
 
 > **Known issues.**
 > - <entry>
+>   - Risk: <High|Medium|Low>. <one sentence>
 >
 > Where should each go? Name a file or a ticket, or leave it.
 
@@ -85,11 +97,11 @@ Fold the human's answers into `plan.md`. For each answered question, rewrite the
 
 An answer that changes a drafted Out of scope section changes the plan's scope. Write the revised section into `plan.md` without markers, and invoke the planner again with the reply's other answers and the lines the first builder check settled as the planner's call. Lines those answers settled stay unmarked, and the builder check's lines carry over unchanged. Continue from the builder check, which asks only about what the re-plan changed. When the same reply approved, the approval stands after the re-plan unless the re-plan marks a new call. When it marks new calls, re-present only those.
 
-Fold pull-backs as answers. A pothole pulled to scope gets a criterion in the slice that owns its code path, or a new slice in the planner's Step 4 format when no slice touches that path. The criterion states the smallest behavior that removes what the user would see, marked as the planner's call, and the slice's Scope line is updated to match. Its Review Focus disposition becomes `covered: Slice N`, and an edge case or error state also gains a Walkthrough Checklist line. When the repo's `CLAUDE.md` states a walkthrough rule, that line takes the rule's shape, and a test run it names that the slice's criteria don't list joins them as a criterion, also marked as the planner's call. The rule is stated when the `CLAUDE.md` at the root of the repo the story lives in has a workloop overrides entry stating how walkthrough items name their test runs. A global or ambient `CLAUDE.md` does not state it. Confirm each in one line: `P<n> → Slice N: <criterion>`.
+Fold pull-backs as answers. A pothole pulled to scope gets a criterion in the slice that owns its code path, or a new slice in the planner's Step 4 format when no slice touches that path. The criterion states the smallest behavior that removes what the user would see, marked as the planner's call, and the slice's Scope line is updated to match. Its Review Focus disposition becomes `covered: Slice N`, its risk line is removed, and an edge case or error state also gains a Walkthrough Checklist line. When the repo's `CLAUDE.md` states a walkthrough rule, that line takes the rule's shape, and a test run it names that the slice's criteria don't list joins them as a criterion, also marked as the planner's call. The rule is stated when the `CLAUDE.md` at the root of the repo the story lives in has a workloop overrides entry stating how walkthrough items name their test runs. A global or ambient `CLAUDE.md` does not state it. A known issue moved to scope folds the same way: `covered: Slice N` replaces its whole disposition, the `(known issue: <entry>)` part included, and its risk line is removed. Confirm each in one line: `P<n> → Slice N: <criterion>` for a pothole, `Known issue → Slice N: <criterion>` for a known issue.
 
 A pothole pulled to the backlog that carries no `(sent: ...)` annotation keeps its line and goes to the disposition pass. With no configured source, say in one line that no backlog is configured and leave its line unchanged. A pothole not pulled back stays unchanged until the send after approval. A label matching no pothole, or a pull-back the reply hedges on, gets one question naming exactly those, and the rest fold as given. The developer can move any other Review Focus line to another disposition the same way.
 
-**Disposition pass.** After the developer's reply, when a disposition source is configured and Review Focus holds a `(known issue: <entry>)` line or the reply pulled an unsent pothole to the backlog, run the pass in the `tracking` skill's `## Deferred-finding dispositions` section once, over those items only. Present its matches and drafted entries in one message for the developer's picks. Record each outcome after the item's intact Review Focus token, per that section's Recording rule. A source that can't be read is stated in one line, and the item's line stays unannotated. Approval takes effect once the picks are recorded.
+**Disposition pass.** After the developer's reply, when a disposition source is configured and Review Focus holds a `(known issue: <entry>)` line or the reply pulled an unsent pothole to the backlog, run the pass in the `tracking` skill's `## Deferred-finding dispositions` section once, over those items only. Present its matches and drafted entries in one message for the developer's picks, each item with its risk line below it. A known issue's drafted entry holds no risk line in its own text. A pothole's drafted entry holds the parts the `tracking` skill's Pothole entries lists. Record each outcome after the item's intact Review Focus token, per that section's Recording rule. A source that can't be read is stated in one line, and the item's line stays unannotated. Approval takes effect once the picks are recorded.
 
 **Do not proceed until the human explicitly approves.** If they request changes to the plan or branch name, revise and re-present before asking again, listing only the questions still open.
 
