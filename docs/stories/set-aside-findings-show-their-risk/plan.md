@@ -69,21 +69,21 @@ Terms and rules every slice shares:
 
 ### Slice 3: A plan's potholes and known issues show their risk
 **Scope:** The planner's Review Focus and the `/plan` gate. A risk line sits below each `pothole` line and each `(known issue: <entry>)` line in Review Focus, and shows at the gate in the Potholes list, the Known issues list, the related-tech-debt fold question, and the disposition pass message. Unchanged: priority and its order in the list, the single pull-back question, the absence of per-item recommendations at this gate, and known-issue backlog entries.
-**Status:** not started
-**Commit:** —
+**Status:** ✅ done
+**Commit:** b2ce14a
 **Acceptance Criteria:**
-- [ ] The planner writes the risk line for potholes and known issues it finds. The main session writes it for tech-debt entries, and for any listed line that lacks one.
-- [ ] A finding set aside at planning is rated on the product as it stands once the plan's slices land, matching how the planner already words a pothole. The held finding "A finding set aside during planning gets a risk rating based on the wrong state when a developer approves a plan whose code doesn't exist yet" is removed from `docs/held-findings.md`.
-- [ ] Verification run, planner, on a mode whose risk differs between today's repo and the product once the slices land: the risk line rates the product once the slices land.
-- [ ] Verification run, planner: each `pothole` and known-issue line in Review Focus has a risk line below it. `covered`, `excluded`, `opted out`, and plain `out of scope: pre-existing` lines have none.
-- [ ] Verification run, plan gate: each pothole in the `P1`, `P2` list shows its priority and its risk line.
-- [ ] Verification run, plan gate with no configured backlog and a known issue: the Known issues list shows its risk line.
-- [ ] Verification run, plan gate with a configured backlog that matches a slice's files: each entry in the fold question shows a risk line, and an entry that already holds a `Risk:` line, such as a held story, shows it as recorded. A tech-debt entry's risk line appears in chat only.
-- [ ] Verification run, disposition pass: each known issue presented for a pick shows its risk line.
-- [ ] Verification run, pull-back to scope: the pothole's line becomes `covered: Slice N` and its risk line is removed. A known issue moved to scope loses its risk line the same way.
-- [ ] Verification run, replan: an annotated pothole line keeps its annotation and still has exactly one risk line below it, whether a swept mode matches it or it is carried over unmatched. A matched line is rated again, and an unmatched line keeps its risk line verbatim.
-- [ ] Every risk line in these runs names both the consequence and how likely it is.
-- [ ] The edit is committed and synced via `/sync-global`.
+- [x] The planner writes the risk line for potholes and known issues it finds. The main session writes it for tech-debt entries, and for any listed line that lacks one.
+- [x] A finding set aside at planning is rated on the product as it stands once the plan's slices land, matching how the planner already words a pothole. The held finding "A finding set aside during planning gets a risk rating based on the wrong state when a developer approves a plan whose code doesn't exist yet" is removed from `docs/held-findings.md`.
+- [x] Verification run, planner, on a mode whose risk differs between today's repo and the product once the slices land: the risk line rates the product once the slices land.
+- [x] Verification run, planner: each `pothole` and known-issue line in Review Focus has a risk line below it. `covered`, `excluded`, `opted out`, and plain `out of scope: pre-existing` lines have none.
+- [x] Verification run, plan gate: each pothole in the `P1`, `P2` list shows its priority and its risk line.
+- [x] Verification run, plan gate with no configured backlog and a known issue: the Known issues list shows its risk line.
+- [x] Verification run, plan gate with a configured backlog that matches a slice's files: each entry in the fold question shows a risk line, and an entry that already holds a `Risk:` line, such as a held story, shows it as recorded. A tech-debt entry's risk line appears in chat only.
+- [x] Verification run, disposition pass: each known issue presented for a pick shows its risk line.
+- [x] Verification run, pull-back to scope: the pothole's line becomes `covered: Slice N` and its risk line is removed. A known issue moved to scope loses its risk line the same way.
+- [x] Verification run, replan: an annotated pothole line keeps its annotation and still has exactly one risk line below it, whether a swept mode matches it or it is carried over unmatched. A matched line is rated again, and an unmatched line keeps its risk line verbatim.
+- [x] Every risk line in these runs names both the consequence and how likely it is.
+- [x] The edit is committed and synced via `/sync-global`.
 **Files:** coding-agent/agents/planner.md, coding-agent/commands/plan.md, docs/held-findings.md
 **Needs Architect:** no. It reuses Slice 1's `plan.md` shape.
 
