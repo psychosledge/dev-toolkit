@@ -22,7 +22,6 @@ A test that checks several behaviors at once fails without saying which behavior
 - Depends on "Missing tests are written by default at review" (proving a test against a break) and "Redundant tests are removed by default at review" (focused over broad). Plan after both land.
 - One behavior: a single requirement the test name can state as one sentence, the same definition card 1 uses.
 - Neither coder.md nor verifier.md asks for one behavior per test today.
-- Contract tests stay protected under the contract skill's Protected contract tests.
 - Broad tests outside the diff follow the existing pothole rules.
 - Files likely: coding-agent/agents/coder.md, agents/verifier.md, skills/kill-matrix/SKILL.md, commands/code-review.md.
 - Behavior-shaping, so skill-testing applies.
@@ -40,6 +39,5 @@ A test that checks several behaviors at once fails without saying which behavior
 ## Out of scope
 
 - Splitting broad tests in code the change didn't touch
-- Splitting contract tests
 - Rewriting focused tests that already exist
 Everything else: out

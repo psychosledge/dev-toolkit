@@ -22,8 +22,8 @@ The test check already flags tests that add no protection beyond the rest of the
 - Reverses the landed testing-safeguards-on-every-repo criterion "A flagged test is only removed when the developer agrees."
 - Source: impatientprogramming.org Rule 26, listed under Linked sources in reference/README.md.
 - Model: comment-audit Remove verdicts, queued as fix-now at /code-review consolidation.
-- Contract-test candidates already use the "no unique kill beyond <test>" line shape. Ordinary candidates adopt it.
-- Keep order when tests catch the same breaks, first difference wins: contract test over ordinary; focused (checks one behavior) over broad; tests through the public interface over tests that reach internals; name states the behavior checked; cheaper to run; existing test over the slice's new test.
+- Candidate lines take the shape "no unique kill beyond <test>".
+- Keep order when tests catch the same breaks, first difference wins: focused (checks one behavior) over broad; tests through the public interface over tests that reach internals; name states the behavior checked; cheaper to run; existing test over the slice's new test.
 - One behavior: a single requirement the test name can state as one sentence.
 - Candidates are picked one at a time, weakest by the keep order first, each against the suite with earlier candidates already removed.
 - Files likely: coding-agent/skills/kill-matrix/SKILL.md, agents/coder.md, agents/verifier.md, commands/slice.md, commands/code-review.md, commands/auto-slice.md.
@@ -49,6 +49,5 @@ The test check already flags tests that add no protection beyond the rest of the
 
 - Removing tests without the developer seeing the review's fix list
 - Adding mutation-testing tooling to repos that lack it
-- Changing how contract tests are protected from removal
 - Splitting broad tests into focused ones (story: Broad tests are split into focused ones)
 Everything else: out

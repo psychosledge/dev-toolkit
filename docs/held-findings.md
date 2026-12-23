@@ -120,39 +120,6 @@ Failure modes no real run has shown yet, and stories held at the `/story` gate. 
 - **Resume when:** a real gated `/slice` final slice in a deleting repo leaves Status not started in the last committed plan.md, or stalls on the missing file.
 - **From:** story story-records-survive-cleanup, verifier review.
 
-## Rebuild drill on a path that is not a component
-
-- **File:** coding-agent/commands/rebuild-drill.md, input handling
-- **Modes:** the drill runs on a path with no contract file, or in a repo not on `Enabled: executable`, and rebuilds from nothing.
-- **Resume when:** a real drill run starts on a path with no contract file or in a repo not on `Enabled: executable`.
-- **From:** story rebuild-drill-for-component-contracts.
-
-## Rebuild drill leftovers after an interrupted run
-
-- **File:** coding-agent/commands/rebuild-drill.md, scratch copy and cleanup
-- **Modes:** an interrupted drill leaves its scratch copy behind, and a later drill on the same component collides with it.
-- **Resume when:** a real drill run leaves a scratch copy after it ends, or fails on one a previous run left.
-- **From:** story rebuild-drill-for-component-contracts.
-
-## Rebuild drill on real repo layouts
-
-- **File:** coding-agent/commands/rebuild-drill.md, Steps 2 through 4 and the Report's not-scored statements
-- **Modes:**
-  - The scratch copy's tests cannot run (missing dependencies, absent environment file), so the drill reports no gaps, which reads as a complete contract.
-  - A nested component inside the drilled one is classed as its source, hidden from the rebuild and replaced, and its gaps are reported against the outer component.
-  - A test helper inside the component with no test, fixture, or mock word in its name is rebuilt as source and can produce false gaps.
-  - A file outside the component that the import trace misses, or a caller the contract file imports, is absent from the rebuild, and the drill reports the contract unsatisfiable.
-  - A module loaded by a framework or a package entry point is treated as internal, so its tests are set aside and its gaps go unreported.
-- **Resume when:** the first real drill on a repo on `Enabled: executable` shows one of these modes.
-- **From:** story rebuild-drill-handles-real-repo-layouts, from the rebuild-drill-for-component-contracts failure-mode sweep.
-
-## Contracts for Java, Go, and Rust components
-
-- **File:** coding-agent/skills/contract/SKILL.md, Contract tests
-- **Modes:** a team on `Enabled: executable` in a Java, Go, or Rust repo has no contract file name or test name rule, and Maven, Gradle, and Cargo do not find tests in a component's own directory by default.
-- **Resume when:** a Java, Go, or Rust repo adopts `Enabled: executable`. Design against that repo's layout and build tool.
-- **From:** story contracts-for-java-go-rust-components, closed with no change.
-
 ## No step adds a story's line to the stories README
 
 - **File:** repo `CLAUDE.md`, Working in this repo, the `docs/stories/README.md` bullet; coding-agent/commands/story.md, Process step 7
@@ -195,7 +162,7 @@ Failure modes no real run has shown yet, and stories held at the `/story` gate. 
 ## Inlined agent loses its frontmatter skills
 
 - **File:** .claude/skills/skill-testing/SKILL.md, Running a Test
-- **Modes:** a test run inlines an agent file whose frontmatter preloads skills (`skills: contract`) into a `general-purpose` subagent, which never receives those skills, so the run tests different behavior than the real agent.
+- **Modes:** a test run inlines an agent file whose frontmatter preloads skills (`skills: comment-quality`) into a `general-purpose` subagent, which never receives those skills, so the run tests different behavior than the real agent.
 - **Resume when:** a test run's outcome differs from a real run of the same agent because a preloaded skill was missing.
 - **From:** story recorded-incidents-set-the-baseline, verification 3.
 

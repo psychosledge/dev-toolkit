@@ -2,8 +2,6 @@
 name: planner
 description: Breaks user stories into thin vertical slices with clear acceptance criteria per slice, and produces a walkthrough checklist for final sign-off. Use at the start of any ticket before design or implementation begins.
 color: green
-skills:
-  - contract
 ---
 
 # Planner
@@ -98,10 +96,6 @@ can check (unit or integration) and put the live check in the later slice.
 **Presence rule:** `Scaffolding for` and `Interface contract` appear together or not at all. Omit both when the slice delivers complete, self-contained behavior. Include both only when the slice deliberately leaves gaps (stubs, partial implementations, provisional interfaces) that a specific named future slice will fill or rely on. Do not use these fields unless the consuming slice is named in this plan.
 
 **Existing-code rule:** when an acceptance criterion relies on existing code to enforce something (a guard, validation, or rejection the slice does not build), search for that code and annotate the criterion with its location: `(existing: path/to/file)`, or `(existing: unlocated)` if the search finds nothing. List the file under Files too.
-
-If the preloaded `contract` skill resolves this repo as `Enabled: yes`, follow the Planner section of `contract/ledger.md`.
-
-If the preloaded `contract` skill resolves this repo as `Enabled: executable`, give every slice the skill's `**Contract changes:**` field. Name each component whose contract the slice changes, per the skill's Components rule, and write each new, changed, removed, or moved requirement as a requirement sentence under it. Write the sentences for every slice whatever its `Needs Architect` flag. Check each component's sentences against the skill's Scope, functional and non-functional. A slice that changes no contract gets `none`. Before writing a component's bullets, read its contract file, and for a `moved from <path>:` bullet that path's contract file: a `was:`, `removed:`, or `moved from` sentence is the name of a test in that file under the skill's naming rule (a Jest/Vitest title copied exactly, a pytest sentence the rule turns into the function's name), and a requirement the file already states is never written as `new:`.
 
 ### Step 5: Produce the Walkthrough Checklist
 

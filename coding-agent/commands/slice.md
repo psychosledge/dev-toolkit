@@ -69,10 +69,7 @@ depends on, such as workspace packages that resolve each other from build output
 When the coder returns a report with a `### Kill Check` subsection, show the human that subsection as written,
 then move to Step 3.
 
-When the coder's final message opens with `## Stopped: contract test`, present it as written
-and wait for the human. On agreement, record it per the `contract` skill's Protected contract
-tests, then re-invoke the coder with the agreement. On refusal, re-invoke the coder with the
-refusal. Step 3 follows only a coder report with a `### Kill Check` subsection.
+Step 3 follows only a coder report with a `### Kill Check` subsection.
 
 **Step 3 — Verify and review**
 

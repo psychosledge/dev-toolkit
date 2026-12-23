@@ -21,7 +21,6 @@ $ARGUMENTS
 - A new external dependency or integration
 - A plan defect where every path forward is a guess
 - The fix-loop cap reached with blockers still open
-- A coder final message opening with `## Stopped: contract test`, under the `contract` skill's executable mode. No ruling stands in for the developer's agreement. Present the coder's report as written. On agreement, record it per the skill's Protected contract tests, and resume only when the human says so.
 - A post-commit command's autonomous-run path reports a stop. Present its stop output as written.
 - A stop in `/slice` Step 4's worktree return. Present what that step tells the developer.
 
