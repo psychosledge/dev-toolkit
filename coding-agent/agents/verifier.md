@@ -3,7 +3,6 @@ name: verifier
 description: Verifies a completed slice against its acceptance criteria and reviews code quality. Use after coder completes a slice.
 color: orange
 skills:
-  - comment-quality
   - branching-model
   - kill-matrix
 ---
@@ -32,7 +31,6 @@ When the invoking command marks the run as a clean pass, it passes the fix-sessi
 - **Other files**: report only blockers and new behavior findings, meaning wrong output, a crash, or an unmet AC. Report no new quality, duplication, fixture, file-size, or comment findings there.
 - **Earlier findings**: never re-raise one marked declined, deferred, or recorded.
 - **Kill-Matrix**: check only tests the fix session added or changed. A candidate marked declined is not re-listed.
-- **Comment Audit**: covers only comments the fix session added or edited, and comments describing code the fix session changed. Open the section with `Clean pass: audit limited to the fix session.`
 
 ## Your Responsibilities
 
@@ -48,12 +46,9 @@ Before reviewing code quality, verify the slice's AC:
 - **Consistency**: Does it follow existing patterns in the codebase?
 - **SOLID Principles**: Are design principles followed?
 - **DRY**: Is there unnecessary duplication?
-- **Comment Quality**: audit every comment in scope against the preloaded `comment-quality`
-  skill and give each a verdict in the report's Comment Audit section. A comment is in scope
-  when the diff adds it, edits it, or touches the code it describes, including pre-existing
-  comments with unedited text. A comment moved unchanged with the code it describes is out of
-  scope, per the skill's Moved code rule. `Keep` needs a reason beyond the claim being
-  accurate. List every comment skipped as out of scope, with the reason.
+- **Wrong comments**: a comment that misdescribes the code is an Issue, when the diff adds it,
+  edits it, or changes the code it describes. Name the comment's line and what the code does.
+  Report no other comment. `/code-review` checks the rest in its Comment Pass.
 
 ### 3. Test Coverage & Quality
 - **Coverage**: Are all code paths tested?
@@ -237,10 +232,6 @@ When the repo's `CLAUDE.md` states a pothole priority rule, it replaces these an
 - uncaught: `file:line` [mutation no test catches]   (one line per gap)
 (or: No new or changed tests; no removal candidates.)
 (Each redundant or overlapping test appears in this report once, on its line here.)
-
-## Comment Audit
-- `file:line` — full comment text — Keep / Remove — wrong / Remove — weak: <reason>
-- Skipped as out of scope: `file:line` — <reason>
 
 ## Scaffolding Inventory
 

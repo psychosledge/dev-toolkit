@@ -127,17 +127,32 @@ files.
 
 **Moved code.** A comment whose text and the code it describes both exist unchanged on the
 diff base, in this file or another, moved there by a pure move, rename, or file split, is out
-of scope. List it as skipped with the reason `moved unchanged`. When the diff edits the comment
-or the code it describes, the comment is in scope at its new location.
+of scope. When the diff edits the comment or the code it describes, the comment is in scope at
+its new location.
 
 Before a `Keep` verdict, verify the comment's claim against the actual code. If the comment
 describes something outside the code in view (another file, an external system, a doc), check
 it: grep the sibling code, read the referenced file.
 
-Show every comment in scope, in full, with one of three verdicts:
+Each comment in scope gets one verdict:
 
-- `Keep: <reason>` — the bar is met and the claim checks out.
-- `Remove — wrong: <reason>` — the comment misdescribes the code (a correctness issue, not a
-  style one).
-- `Remove — weak: <reason>` — the comment doesn't meet the bar but isn't inaccurate (redundant,
-  restates the code, weak rationale).
+- `Keep`: the bar is met and the claim checks out.
+- `Remove — wrong`: the comment misdescribes the code, a correctness issue.
+- `Remove — weak`: the comment is accurate and doesn't meet the bar.
+
+Report the `Remove` comments, wrong ones first, in these shapes:
+
+```
+- `file:line` "<first few words>…" (<new|existing>, <wrong|weak>): <reason in one short clause>
+  - Becomes: "<replacement text>"
+- `file:line,line,line` <count> comments (<new|existing>, weak): <the reason they share>
+```
+
+- Weak comments in one file that share a reason and have no `Becomes:` go on one line of the
+  second shape, such as Arrange/Act/Assert labels. Every other comment gets its own line.
+
+- `new` means the diff adds or edits the comment's text. `existing` means its text is unchanged
+  from the diff base.
+- `Becomes:` appears only when part of the comment survives, or when a wrong comment's
+  corrected fact meets the bar.
+- End with one line: `Kept: <count>`.

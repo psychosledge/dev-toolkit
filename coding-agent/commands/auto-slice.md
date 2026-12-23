@@ -59,7 +59,7 @@ Invoke the **verifier** (Owner Mode). Act on its report without pausing. Its `##
 - **Potholes**: append each of the verifier's `## Potholes` lines under a `## Potholes` heading in `plan.md`, placed after `## Review Focus` (create the heading on first use). Each line is `- `, then the verifier line's text before its `(priority: ...)` copied verbatim with any trailing period and whitespace removed, then `: pothole (<priority>)` with the verifier's priority. A line describing the same failure a user would see as a line already under that heading is not added again. Potholes never enter the fix loop, get no ruling, and go nowhere else in `plan.md`. The run sends none of them and writes nothing to the `workloop-config` `Potholes:` destination. The whole-branch `/code-review` sends them.
 - **Kill-Matrix removal candidates**: record each from the verifier's `## Kill-Matrix` under `## Deferred findings` with its entry line. They never enter the fix loop, and the test stays in the code.
 - **Uncaught mutants**: record each `uncaught:` line from the verifier's `## Kill-Matrix` under `## Deferred findings` with the mutation it names. They never enter the fix loop either.
-- **Comment audit**: apply `Remove` verdicts directly; `Keep` verdicts stand.
+- **Wrong comments**: correct or remove each comment an Issue calls wrong, whatever its priority. Weak comments wait for the Comment Pass in `/code-review`.
 
 **Step 4 — Commit and plan update**
 
