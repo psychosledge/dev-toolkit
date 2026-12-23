@@ -89,17 +89,17 @@ Terms and rules every slice shares:
 
 ### Slice 4: Held findings carry their risk line
 **Scope:** Every new entry sent to the potholes destination carries its pothole's risk line. This covers the shared entry format in the `tracking` skill and this repo's held-findings format, which today requires a risk line only for held stories. Unchanged: existing held findings, held story entries, destination resolution, the already-sent match, and backlog entries for deferred findings.
-**Status:** not started
-**Commit:** —
+**Status:** ✅ done
+**Commit:** 0f28101
 **Acceptance Criteria:**
-- [ ] The repo-root `CLAUDE.md` held-findings format lists `**Risk:**`, as `**Risk:** <High|Medium|Low>. <one sentence>`, between `**Priority:**` and `**Modes:**` for every entry. The held-story paragraph no longer states it as an addition.
-- [ ] Verification run, `/plan` send in this repo's format: each new entry holds the rating and sentence from its Review Focus risk line, copied verbatim.
-- [ ] Verification run, `/code-review` send in this repo's format: each new entry holds the rating and sentence from its `plan.md` risk line, copied verbatim.
-- [ ] Verification run, repo with no stated entry format: each new entry has a `Risk:` line directly after its `Priority:` line.
-- [ ] Verification run, repo whose stated entry format names no risk field: each new entry still carries the risk line, after its priority or, with no priority field, after its title. Its label takes that format's field style. (planner's call)
-- [ ] Verification run, pothole line with no risk line below it: the main session writes one before sending, and it appears in `plan.md` and in the entry. (planner's call)
-- [ ] `/plan` and `/code-review` take their entry fields from the `tracking` skill's Sending potholes procedure, so neither command file changes. (existing: coding-agent/skills/tracking/SKILL.md)
-- [ ] Verification runs: every entry already in the destination file is byte-identical after the send.
+- [x] The repo-root `CLAUDE.md` held-findings format lists `**Risk:**`, as `**Risk:** <High|Medium|Low>. <one sentence>`, between `**Priority:**` and `**Modes:**` for every entry. The held-story paragraph no longer states it as an addition.
+- [x] Verification run, `/plan` send in this repo's format: each new entry holds the rating and sentence from its Review Focus risk line, copied verbatim.
+- [x] Verification run, `/code-review` send in this repo's format: each new entry holds the rating and sentence from its `plan.md` risk line, copied verbatim.
+- [x] Verification run, repo with no stated entry format: each new entry has a `Risk:` line directly after its `Priority:` line.
+- [x] Verification run, repo whose stated entry format names no risk field: each new entry still carries the risk line, after its priority or, with no priority field, after its title. Its label takes that format's field style. (planner's call)
+- [x] Verification run, pothole line with no risk line below it: the main session writes one before sending, and it appears in `plan.md` and in the entry. (planner's call)
+- [x] `/plan` and `/code-review` take their entry fields from the `tracking` skill's Sending potholes procedure, so neither command file changes. (existing: coding-agent/skills/tracking/SKILL.md)
+- [x] Verification runs: every entry already in the destination file is byte-identical after the send.
 - [ ] The edit is committed, and `coding-agent/skills/tracking/SKILL.md` is synced via `/sync-global`.
 **Files:** coding-agent/skills/tracking/SKILL.md, CLAUDE.md
 **Needs Architect:** no. Held story entries already set the field's position and shape.
