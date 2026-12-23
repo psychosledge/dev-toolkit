@@ -1,6 +1,6 @@
 # Held findings
 
-Failure modes no real run has shown yet, and stories held at the `/story` gate. A held finding becomes a story after a real run exhibits it or a `skill-testing` baseline reproduces it, and a held story for a missed improvement when its **Resume when:** event happens. Entries from a gap report also carry **Proposed fix:** and **Baselines:**, so a resumed finding starts from that record.
+Failures no `skill-testing` baseline has reproduced yet. An entry gets worked on when its **Resume when:** event happens. Entries from a gap report carry **Proposed fix:** and **Baselines:**, so the work starts from that record.
 
 ## Docstring rule edge cases
 
@@ -172,13 +172,6 @@ Failure modes no real run has shown yet, and stories held at the `/story` gate. 
 - **Modes:** a tested agent edits its fixture in place and no untouched copy is kept, so a later replay of that run can't tell the original fixture from the run's output and must reconstruct it.
 - **Resume when:** a replay's grade depends on a fixture file that only survives in its post-run state.
 - **From:** story recorded-incidents-set-the-baseline, verification 4.
-
-## Incidents outside a story's Notes
-
-- **File:** .claude/commands/sync-global.md, the global-ahead fold-in test; coding-agent/commands/story.md, Notes
-- **Modes:** the replay rule keys on a story's Notes, so a `/sync-global` fold-in tested against "the incident from the gap report" has no story to trigger it, and a story drafted from a gap report triggers it only when the drafter copies the incident into Notes.
-- **Resume when:** a fold-in test or a gap-report story's first baseline runs a made-up scenario while the incident was recoverable.
-- **From:** story recorded-incidents-set-the-baseline, verifier review.
 
 ## Replaying a human message given partway through a run
 

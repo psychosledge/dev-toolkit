@@ -13,6 +13,8 @@ Guidance text is code that runs on an agent. An edit shipped without a test refl
 
 **Ship it untested** when the edit is mechanical or reference-only: corrected paths, renamed fields, typo fixes, factual reference updates, reordering with no wording change.
 
+**A label's letter case, punctuation, or spacing.** When an edit changes only that, search the repo for steps that match on the label's text, such as a check for how a line starts. With no such step, ship it untested, even when the label sits in an output format. With one, test it.
+
 ## Match the Form to the Failure
 
 Before writing guidance, classify the failure it addresses. The form that fixes one failure type backfires on another.
@@ -37,17 +39,17 @@ Under a competing incentive, agents negotiate with prohibitions; a recipe leaves
 
 When neither holds, there is nothing to fix: stop without writing the guidance.
 
-**Replay a recorded incident.** When the story's Notes record an incident, the first baseline replays it: the same fixture and the same prompt, including what the human said to the run and at which point, rebuilt from what the incident left behind. Look for the fixture and the prompt in the scratch directory's leftovers, the transcript of the session that ran it (`~/.claude/projects/<project>/<session>.jsonl`), and git history. Write a stand-in for any part that can't be rebuilt, starting from the incident as the Notes describe it, name each stand-in in the conversation before dispatching the replay, and dispatch it without waiting for a reply.
+**Replay a recorded incident.** When the gap report records an incident, the first baseline replays it: the same fixture and the same prompt, including what the human said to the run and at which point, rebuilt from what the incident left behind. Look for the fixture and the prompt in the scratch directory's leftovers, the transcript of the session that ran it (`~/.claude/projects/<project>/<session>.jsonl`), and git history. Write a stand-in for any part that can't be rebuilt, starting from the incident as the gap report describes it, name each stand-in in the conversation before dispatching the replay, and dispatch it without waiting for a reply.
 
 The replay operates under the file under test as it stood at the incident's commit. Find that commit in this order:
 
-1. The commit the story's Notes name for the incident, or the earliest when they name more than one.
-2. The parent of the first commit that recorded the incident's output, such as a plan or held finding the incident wrote.
+1. The commit the gap report names for the incident, or the earliest when it names more than one.
+2. The parent of the first commit that recorded the incident's output, such as a file the incident wrote.
 3. A stand-in: the file's last commit before the incident's recorded time (`git log -1 --before=<time> --format=%h -- <path>`), or the current commit when that time is unknown. Name it in the conversation with the replay's other stand-ins.
 
 Write the replay's copy to the run's `file-under-test.md` with `git show <commit>:<path>`, and give the run that copy as its operating instructions, whatever version a leftover prompt holds. Only the file under test is pinned to the incident's commit. Every other file is rebuilt as above.
 
-Before dispatching, list each commit after the incident's commit that changed the file under test (`git log --format='%h %s' <commit>..HEAD -- <path>`). Write the incident's subject as one sentence from the Notes naming the case the incident's wrong output was about, such as the scenario a wrongly raised finding describes. The sentence states that case alone, with no word on what was wrong with the output. A later commit touches the subject when a line it adds or removes in the file under test states how an agent handles that case. A commit that changes other cases, or the shape of output in general, does not touch it. Record both in the run's `version.md` (Running a Test).
+Before dispatching, list each commit after the incident's commit that changed the file under test (`git log --format='%h %s' <commit>..HEAD -- <path>`). Write the incident's subject as one sentence from the gap report naming the case the incident's wrong output was about, such as the scenario a wrongly raised finding describes. The sentence states that case alone, with no word on what was wrong with the output. A later commit touches the subject when a line it adds or removes in the file under test states how an agent handles that case. A commit that changes other cases, or the shape of output in general, does not touch it. Record both in the run's `version.md` (Running a Test).
 
 **Write minimal guidance** addressing the failures the baseline actually produced, in the form the table above picks.
 
@@ -75,7 +77,7 @@ Every run, including each fix-round re-run, each run dispatched in parallel, and
 - `prompt.txt`: the prompt as dispatched, holding the guidance text the run operates under and each scripted human reply the prompt carries.
 - `file-under-test.md`: a copy of the file under test as this run operates under it, taken at dispatch. A later fix round edits the working copy and leaves this copy as it is.
 - `version.md`: on its first line, the version of the file under test this run operates under: a short commit hash, or the base commit's short hash followed by `with uncommitted edits` when the working copy differs from that commit. `file-under-test.md` holds that version's text. An incident replay's `version.md` adds, below that line:
-  - `Incident's commit:` `named in Notes`, `parent of <hash>`, or `stand-in: <which fallback and why>`.
+  - `Incident's commit:` `named in the gap report`, `parent of <hash>`, or `stand-in: <which fallback and why>`.
   - `Subject:` the subject sentence.
   - `Later commits:` one line per commit, shaped `- <hash> <subject line>: touches ("<quoted line>")` or `- <hash> <subject line>: does not touch`, or `none` when no commit after the incident's commit changed the file.
 - `transcript.md`: each message the run returns, written exactly as the run wrote it, in order, with each reply sent to the run between them. A hand-back that arrives with a harness indent on every line is written with that indent removed.
