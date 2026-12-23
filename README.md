@@ -11,7 +11,7 @@ This repo collects things that are useful *regardless of which project you're wo
 - **dotfiles/** — personal shell and tool config fragments to drop in place
 - **coding-agent/** — source of truth for global Claude Code agent, command, and skill files
 
-`templates/` (PR/issue/ADR templates) and `docs/` (broadly-applicable notes and checklists) are planned additions, not yet started. `coding-agent/` is the most mature piece here.
+`templates/` (PR/issue/ADR templates) is a planned addition, not yet started. `coding-agent/` is the most mature piece here.
 
 ---
 

@@ -36,5 +36,3 @@ The workloop commands and agents (`/story`, `/plan`, `/slice`, `/auto-slice`, `/
 4. Re-run the same scenario until it passes.
 5. Commit without waiting for approval. Report the commit, a summary of the diff, and each run's result.
 6. Run `/sync-global` when the change touches `coding-agent/`. The developer approves each file there, and pushes.
-
-A gap report with a real incident that the baseline doesn't reproduce goes to `docs/held-findings.md`: a `##` title naming what a user would see, then **File:** (file and section), **Modes:**, **Proposed fix:**, **Baselines:**, **Resume when:** (the run behavior that would show it again), and **From:** (the gap report). It gets worked on when that behavior happens in a real run.
