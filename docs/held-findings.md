@@ -120,15 +120,6 @@ Failures no `skill-testing` baseline has reproduced yet. An entry gets worked on
 - **Resume when:** a real gated `/slice` final slice in a deleting repo leaves Status not started in the last committed plan.md, or stalls on the missing file.
 - **From:** story story-records-survive-cleanup, verifier review.
 
-## No step adds a story's line to the stories README
-
-- **File:** repo `CLAUDE.md`, Working in this repo, the `docs/stories/README.md` bullet; coding-agent/commands/story.md, Process step 7
-- **Modes:** `/story` writes `story.md` but no instruction says which step adds the story's line to `docs/stories/README.md`, or creates the README when absent. A run skips the line or stops to ask.
-- **Proposed fix:** "`/story` adds each approved story's line when it writes `story.md`, creating the README when it is absent."
-- **Baselines:** 2026-12-03, 4 `/story` fixture runs with an empty `docs/` mirror created the README and added a line on their own call. One stopped to ask and raised a gap report. Real runs in this repo, where the README exists, have added their lines without flagging.
-- **Resume when:** a real `/story` run asks where the README line goes, or skips it.
-- **From:** gap report, brainstorm-designs-persist-to-story verification run E.
-
 ## A design-gate ruling that contradicts the story
 
 - **File:** coding-agent/commands/slice.md, Step 1; coding-agent/agents/architect.md, Human Approval Gate
