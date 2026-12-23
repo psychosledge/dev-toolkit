@@ -100,7 +100,7 @@ Terms and rules every slice shares:
 - [x] Verification run, pothole line with no risk line below it: the main session writes one before sending, and it appears in `plan.md` and in the entry. (planner's call)
 - [x] `/plan` and `/code-review` take their entry fields from the `tracking` skill's Sending potholes procedure, so neither command file changes. (existing: coding-agent/skills/tracking/SKILL.md)
 - [x] Verification runs: every entry already in the destination file is byte-identical after the send.
-- [ ] The edit is committed, and `coding-agent/skills/tracking/SKILL.md` is synced via `/sync-global`.
+- [x] The edit is committed, and `coding-agent/skills/tracking/SKILL.md` is synced via `/sync-global`.
 **Files:** coding-agent/skills/tracking/SKILL.md, CLAUDE.md
 **Needs Architect:** no. Held story entries already set the field's position and shape.
 **Notes:**
