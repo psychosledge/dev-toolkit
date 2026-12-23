@@ -151,7 +151,7 @@ consumed is a code smell in its own right, independent of whether the producing 
 is "used."
 
 ### 8. Kill-Matrix Check
-Run the check on every repo, per the preloaded `kill-matrix` skill: mutation testing on new or changed tests when the repo has tooling configured, the manual kill check otherwise. Check independently of anything the coder reported. Each removal candidate the kill-matrix skill defines goes in the report's Kill-Matrix section, and only there.
+Run the check on every repo, per the preloaded `kill-matrix` skill: mutation testing on new or changed tests when the repo has tooling configured, the manual kill check otherwise. Each removal candidate and each `uncaught:` line the kill-matrix skill defines goes in the report's Kill-Matrix section, and only there.
 
 ## Review Process
 
@@ -234,6 +234,7 @@ When the repo's `CLAUDE.md` states a pothole priority rule, it replaces these an
 - [tooling used / manual check]
 - Working copy: [holds only the intended changes, matching its state before the check, per `git hash-object <files>` and `git status --porcelain --untracked-files=all` run after the last restore / differs from its state before the check: <each file> / no file mutated by hand]   (values per the kill-matrix skill)
 - [test identifier] — [mutation checked] — no unique kill
+- uncaught: `file:line` [mutation no test catches]   (one line per gap)
 (or: No new or changed tests; no removal candidates.)
 (Each redundant or overlapping test appears in this report once, on its line here.)
 

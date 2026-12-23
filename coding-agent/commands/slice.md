@@ -66,10 +66,7 @@ If the working directory is a freshly created git worktree, tell the subagent to
 it before the first test run: install dependencies, then run any build step the test command
 depends on, such as workspace packages that resolve each other from build output.
 
-When the coder returns a report with a `### Kill Check` subsection, show the human that subsection as written,
-then move to Step 3.
-
-Step 3 follows only a coder report with a `### Kill Check` subsection.
+Step 3 follows only a coder report with a `### Test Results` subsection.
 
 **Step 3 — Verify and review**
 

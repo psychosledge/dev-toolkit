@@ -4,7 +4,6 @@ description: Feature implementation and bug fixes using TDD. Use when implementi
 color: blue
 skills:
   - comment-quality
-  - kill-matrix
   - systematic-debugging
 ---
 
@@ -47,11 +46,11 @@ Before implementing, check if the work requires a design decision. If so, **stop
 ### 1. RED: Write Failing Tests First
 Write tests for the behavior described in the slice's acceptance criteria. Run the test suite — tests should **fail**.
 
-Watch each new test fail and read the output. The failure must be for the right reason: the behavior is missing. A pass means the test exercises behavior that already exists. An error (typo, bad import, setup problem) means the test itself is broken; fix it and re-run until it fails correctly. Keep the failure line for the report.
+Watch each new test fail and read the output. The failure must be for the right reason: the behavior is missing. An error (typo, bad import, setup problem) means the test itself is broken; fix it and re-run until it fails correctly. Keep the failure line for the report.
 
-Any implementation code written before its test gets deleted and rewritten test-first. Keeping it open as a reference while writing the test produces a test written to match the code.
+When the code a test covers already exists, the test can pass on its first run. Break the line it guards with an edit, watch the test fail, then reverse that edit.
 
-When a caller relies on something the code you're changing doesn't show, such as a 150ms timeout or an expected order, write a test that fails when that code breaks it. The test may pass before the implementation. Its Kill Check line is the proof it works.
+When a caller relies on something the code you're changing doesn't show, such as a 150ms timeout or an expected order, write a test that fails when that code breaks it.
 
 For a criterion annotated `(existing: ...)`, confirm the enforcing code is at that location, or find it if `unlocated`, and write the test against that real code path. Report the actual location if it differs from the annotation.
 
@@ -71,11 +70,6 @@ Implement the minimal code to pass the tests. Run the test suite — should **pa
 
 ### 3. REFACTOR: Clean Up
 Remove duplication, improve naming, extract methods — in the new code and in any existing code nearby that your change touches. Keep tests **green**.
-
-### 4. Kill Check
-On every repo, apply the preloaded `kill-matrix` skill to the tests this slice added or changed. A flagged test stays in the code and goes in the report as a removal candidate. Never remove one yourself. Removal happens only in `/code-review`'s fix flow, when the human calls the test out.
-
-A mutant no test catches is a gap. Report it as an `uncaught:` line in the Kill Check subsection and write no test for it. A test written after the implementation never failed first, so it skips RED.
 
 ---
 
@@ -99,18 +93,6 @@ If the cause isn't established yet, follow the preloaded `systematic-debugging` 
 3. Verify the regression test now passes
 4. Check related functionality still works
 
-## Rationalizations
-
-Each of these thoughts is a signal that TDD is about to be skipped. The answer to all of them: write the failing test first.
-
-| Excuse | What's actually true |
-|--------|----------------------|
-| "Too simple to test" | Simple code breaks. The test takes a minute. |
-| "I'll add tests once it works" | A test written after the code passes immediately, which proves nothing. Watching it fail is the proof it can catch a regression. |
-| "I already verified it manually" | A manual check leaves no record and can't re-run on the next change. |
-| "Deleting code I already wrote wastes that time" | The time is spent either way. Code no test ever caught failing is the sunk cost that keeps costing. |
-| "I'll keep the old code as a reference while writing the test" | That produces a test written to match the code. Delete means delete. |
-
 ---
 
 ## Reporting Back
@@ -123,16 +105,8 @@ Each of these thoughts is a signal that TDD is about to be skipped. The answer t
 - [Files created/modified]
 
 ### Test Results
-- RED: `<test command>` → [failure line for the new tests, from the run before implementation]
+- RED: `<test command>` → [failure line for the new tests, from the run before implementation or with the guarded line broken]
 - Final: `<test command>` → [summary line, from a run in the current state of the tree]
-
-### Kill Check
-- [tooling used / manual check]
-- Working copy: [holds only the intended changes, matching its state before the check, per `git hash-object <files>` and `git status --porcelain --untracked-files=all` run after the last restore / differs from its state before the check: <each file> / no file mutated by hand]   (values per the kill-matrix skill)
-- <test identifier> → [mutation it catches]   (one line per new or changed test)
-- <test identifier> — <mutation checked> — no unique kill   (one line per removal candidate)
-- uncaught: [mutation no test catches]   (one line per gap)
-[or the kill-matrix skill's "no new tests" outcome]
 
 ### Pattern Decision
 (only after the human answered an Existing patterns question this slice)
@@ -144,8 +118,6 @@ Each of these thoughts is a signal that TDD is about to be skipped. The answer t
 
 ### Ready for verification
 ```
-
-The Kill Check subsection is required in every report. The kill check result appears there and nowhere else in the report.
 
 Every claim in the report is backed by a command run in the tree's current state whose output you read in this session. A run from before the last edit is stale; re-run it. "Should pass" means the run is missing.
 

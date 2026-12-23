@@ -1,6 +1,6 @@
 ---
 name: kill-matrix
-description: Checks that each new or changed test catches a mutation no other test catches, using the repo's mutation-testing tooling or a manual kill check, and defines how a test that kills nothing unique is reported. Read by the coder before handoff and by the verifier on every review, on every repo.
+description: Checks that each new or changed test catches a mutation no other test catches, using the repo's mutation-testing tooling or a manual kill check, and defines how a test that kills nothing unique is reported. Read by the verifier on every review, on every repo.
 ---
 
 # Kill-Matrix
@@ -24,7 +24,7 @@ When applying mutations by hand, follow these steps:
 
 ## Reporting the outcome
 
-A test that kills no unique mutant is a removal candidate. Report it in the report's Kill-Matrix section (the verifier's `## Kill-Matrix`, the coder's `### Kill Check`), one line per test, naming the mutation or mutations checked:
+A test that kills no unique mutant is a removal candidate. Report it in the report's Kill-Matrix section, one line per test, naming the mutation or mutations checked:
 
 ```
 - <test identifier> — <mutation checked> — no unique kill
@@ -40,7 +40,13 @@ Every observation that a test duplicates, overlaps, or adds no coverage beyond a
 | "The weak assertion is a test-quality problem, separate from the kill result." | No unique kill is the measure of that problem. One line covers it. |
 | "Readers skim Issues, so it should show up there too." | Kill-Matrix is a fixed section of every report. The human reads it there. |
 
-The check runs on its own evidence. A test the coder flagged and the human kept is flagged again in a review's first verifier pass when it still kills nothing unique. On a clean pass, the verifier's Clean Pass rules set the scope.
+A mutation no test catches is a gap. Report it in the same section, one line per mutation:
+
+```
+- uncaught: `file:line` <mutation no test catches>
+```
+
+The check runs on its own evidence. A test the human kept is flagged again in a review's first verifier pass when it still kills nothing unique. On a clean pass, the verifier's Clean Pass rules set the scope.
 
 ## No new tests
 
