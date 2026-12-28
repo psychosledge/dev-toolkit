@@ -57,7 +57,7 @@ Check for a `CLAUDE.md` at the project root. Read it and apply project-specific 
 
 When `$ARGUMENTS` names a story directory, that directory is this story's `docs/stories/<slug>/`. Check for a story plan at `plan.md` in the named directory, or at `docs/stories/*/plan.md` when none is named. If found, note the story name and its one-line summary — you'll surface it at the top of the review so the human has product context before the technical walk-through begins.
 
-**Scope boundary (Owner Mode).** Read the story's boundary from the `Everything else:` line on line 2 of `plan.md`, beneath its H1. A missing or unrecognized value, or no `plan.md`, reads as `in`. The `pothole` label (Step 2c item 9) exists under `Everything else: out`, and under any boundary for a floor breach whose every breached rule an `Opt-out:` bullet names. Every other finding takes the `fix now`, `defer`, or `skip` rules.
+**Scope boundary (Owner Mode).** Read the story's boundary from the `Everything else:` line on line 2 of `plan.md`, beneath its H1. A missing or unrecognized value, or no `plan.md`, reads as `in`. The `pothole` label (Step 2c, full-depth step 8) exists under `Everything else: out`, and under any boundary for a floor breach whose every breached rule an `Opt-out:` bullet names. Every other finding takes the `fix now`, `defer`, or `skip` rules.
 
 Invoke the `branching-model` skill and resolve the diff base by its rules — the nearest known ancestor among the repo's declared diff base and any release-pipeline branches, not a hardcoded `main`. State the result on one line before using it: `Diff base: <branch> (<source>)`, where the source is the repo's `CLAUDE.md`, the `workloop.integrationBranch` override, or the remote default. **Before using it, check whether HEAD itself is one of those declared branches** (trunk, integration branch, or any pipeline branch) rather than a feature branch cut from one — if so, this is likely a promotion or release audit, not a feature review. Say so and ask how to proceed instead of walking what could be a large, multi-PR diff as if it were one slice. When the repo declares `Feature branches: no` and HEAD is the trunk, the check does not apply: the review covers the unpushed commits, per the skill's "HEAD on a pipeline branch itself" section, and the fetch and merge-base diff below compute exactly that range.
 
@@ -88,7 +88,7 @@ After the verifier completes, open the review with story context (if found) and 
 
 If there are blockers, name them here so they're on the human's radar before the walk-through begins.
 
-The verifier's full report — strengths, refactoring suggestions, and test coverage analysis — is available in context and informs the walk-through. Per-file findings surface during each group. In Owner Mode, each `## Potholes` line surfaces in the group whose files hold its code path. Refactoring suggestions, test coverage gaps, and design violations appear in the final consolidation.
+The verifier's full report is available in context and informs the walk-through. Per-file findings surface during each group. In Owner Mode, each `## Potholes` line surfaces in the group whose files hold its code path. Refactoring suggestions, test coverage gaps, and design violations appear in the final consolidation.
 
 ## Step 2 — Walk Through the Changes
 
@@ -115,6 +115,13 @@ In the same response as the pre-flight summary, list the depth plan — one line
 - When a group shows code a queued item will change, say so in one line before that code or finding, such as `Queued #3 changes handleRetry (lines 40–58).`, and describe or show the code as it stands now, with no fix applied.
 - A finding that a queued item makes moot joins the queue as `covered by #3`. A finding that still applies keeps its usual disposition, and is marked `overlaps #3` when it joins the queue.
 
+**Closing question (Owner Mode).** Every group response ends with one question, then waits. Its parts, in order:
+
+1. On the last group: "That's the last group."
+2. With findings: the accept sentence, "Continue accepts these: <numbers> queued, <numbers> deferred, <numbers> skipped, <numbers> potholes. Call out a number to change one." Name only the parts that have items.
+3. On the last group: "Ask me how any part of this change works, or say 'continue' to consolidate." On any other group with no findings: "Continue?"
+4. At design depth: "('show me X' pastes the code; 'go deep' re-presents this group at full depth.)"
+
 **Cleanup (Owner Mode).** When the coder's report in this conversation has a `### Cleanup` list, the group holding each item shows it on its own line, `Cleanup: <location>, <what changed>, same behavior`, apart from what the group changes for a user.
 
 **Risk lines (Owner Mode).** A finding is set aside when its recommendation or disposition is `defer`, `skip`, `pothole`, `hold`, `drop`, or `leave`. Every message that lists a set-aside finding, from the walk to the commit gate, shows its risk line as a nested bullet directly below the finding's own line, which keeps its shape:
@@ -138,7 +145,7 @@ In the same response as the pre-flight summary, list the depth plan — one line
 3. Trace **one concrete example** through the change: a representative input or scenario with real values, followed step by step to its outcome. Skip only for groups with no runtime behavior (renames, comments, formatting, config-value changes).
 4. Give the design narrative: the shape of the solution, the invariants it adds or relies on, the ADR it executes (when the plan has one), the alternative that was rejected, and what would make this design wrong.
 5. Present the group's findings as a queue, not a per-finding walkthrough: one line each for low-priority issues. Every low-priority finding other than a `pothole` on a line this diff touches is queued as an approved `fix now` for Step 3 by default — say so in one line, with each item's queue number, instead of asking per item. Every other finding, at any priority, gets a number and a full-depth-style Recommendation line. A `Fix now` recommendation joins the queue under that number, and a `defer` or `skip` one stays as listed, with its risk line below it. A finding labeled `pothole` (full-depth step 8) is one line with its number, label, size, priority, and `<what a user would see> when <ordinary user action>`, as in step 8's Recommendation line, then its risk line below it, and is never queued by default.
-6. No code blocks in a design-depth response — the code is pull, not push. With findings, close with: "Continue accepts these: <numbers> queued, <numbers> deferred, <numbers> skipped, <numbers> potholes. Call out a number to change one. ('show me X' pastes the code; 'go deep' re-presents this group at full depth.)" Name only the parts that have items. With no findings, close with: "Continue? ('show me X' pastes the code; 'go deep' re-presents this group at full depth.)" Then wait. On the last group, close with Step 2d's last-group question instead. On "show me X", paste that code verbatim (exact file path and line range, 10–40 lines, actual file contents) and re-ask. On "go deep", re-present the group at full depth. A fix the human calls out joins the fix-now queue.
+6. No code blocks in a design-depth response — the code is pull, not push. End with the closing question. On "show me X", paste that code verbatim (exact file path and line range, 10–40 lines, actual file contents) and re-ask. On "go deep", re-present the group at full depth.
 
 **Full depth** (every Reviewer Mode group; an Owner Mode group that met an escalation trigger — restate the trigger under the group's title):
 
@@ -154,11 +161,8 @@ In the same response as the pre-flight summary, list the depth plan — one line
    Before writing any of these, confirm the mode recorded in Mode Detection. `Fix now` / `defer` / `skip` / `pothole` belongs only to Owner Mode; `Proposed comment` belongs only to Reviewer Mode. If you're in Reviewer Mode and about to write "Fix now," you're in the wrong branch — write a proposed comment instead.
 
    **Owner Mode** — give your recommendation on its own line:
-   > **Recommendation:** Fix now — [one-sentence reason]
-
-   A `defer`, `skip`, or `pothole` recommendation has its risk line directly below it:
-   > **Recommendation:** Defer — [one-sentence reason]
-   >   - Risk: <High|Medium|Low>. <one sentence>
+   > **Recommendation:** <Fix now|Defer|Skip> — [one-sentence reason]
+   >   - Risk: <High|Medium|Low>. <one sentence>   (`defer` and `skip` only)
 
    The label must be `fix now`, `defer`, `skip`, or `pothole`. Be direct: "Fix now — untested behavior in a TDD project is a blocker"; "Skip — no incident and Low risk, a cosmetic preference in a recovery-only path".
 
@@ -176,25 +180,17 @@ In the same response as the pre-flight summary, list the depth plan — one line
 
    **Reviewer Mode** — draft a proposed PR comment on its own line:
    > **Proposed comment ([Blocker | Suggestion | Question | Nit]):** [comment text] *(file:line if inline)*
-   Frame the issue as a question, observation, or concern — do not prescribe a solution. Keep it to 1–2 sentences: state the concern and stop, no preamble or hedging (see Concise Comments in global `CLAUDE.md`, which covers PR review comments). Include the target file and line number when the finding is tied to a specific location. These are drafts: no comment is approved for posting per group — the single decision of what to post happens once, together, at the end (Step 2c).
+   Frame the issue as a question, observation, or concern — do not prescribe a solution. Keep it to 1–2 sentences: state the concern and stop, no preamble or hedging (see Concise Comments in global `CLAUDE.md`, which covers PR review comments). Include the target file and line number when the finding is tied to a specific location. These are drafts. Step 3 settles what posts, one comment at a time.
 
    Before drafting a `Question`, try to answer it: read the code it asks about, then any companion PRs or docs named in the request. Draft the question only for what that leaves open, such as the author's intent or code in a repo you can't read. If the answer turns up, drop the comment, or restate it as a `Suggestion` or `Nit` that carries the evidence. A question the author could see the reviewer could have looked up costs them a round-trip.
 
-9. **Owner Mode:** If any findings were surfaced (steps 6–7), each is numbered and the response closes with: "Continue accepts these: <numbers> queued, <numbers> deferred, <numbers> skipped, <numbers> potholes. Call out a number to change one." Name only the parts that have items. Wait for an explicit answer. A fix the human calls out joins the fix-now queue. If no findings: "Ready to move on?" On the last group, close with Step 2d's last-group question instead.
+9. **Owner Mode:** End with the closing question.
 
-   **Reviewer Mode:** If any comments were proposed: ask "Do you agree with these, or any questions/concerns?" Use the answer to refine, merge, or drop drafts — this is not a posting decision, so don't frame it as one ("post", "approve", etc.). Findings may need rephrasing or grouping once later groups are in, so keep everything as drafts until Step 2c. If no findings: "Ready to move on?"
+   **Reviewer Mode:** If any comments were proposed: ask "Do you agree with these, or any questions/concerns?" Use the answer to refine, merge, or drop drafts — this is not a posting decision, so don't frame it as one ("post", "approve", etc.). Findings may need rephrasing or grouping once later groups are in, so keep everything as drafts until Step 3. If no findings: "Ready to move on?"
 
 **Do not present the next group until the human replies.** One group per response is the rule — not a suggestion.
 
-**d) Quiz offer (Owner Mode only, folded into the last group's closing question):** The last group's response ends with one question that carries the group's own options and the quiz offer. Step 2d never takes a response of its own.
-
-- Design depth: "That's the last group. Continue accepts these: <numbers> queued, <numbers> deferred, <numbers> skipped, <numbers> potholes. Call out a number to change one. Ask me how any part of this change works, or say 'continue' to consolidate. ('show me X' pastes the code; 'go deep' re-presents this group at full depth.)" With no findings, leave out the accept sentence.
-- Full depth with findings: "That's the last group. Continue accepts these: <numbers> queued, <numbers> deferred, <numbers> skipped, <numbers> potholes. Call out a number to change one. Ask me how any part of this change works, or say 'continue' to consolidate."
-- Full depth without findings: "That's the last group. Ask me how any part of this change works, or say 'continue' to consolidate."
-
-The accept sentence names only the parts that have items.
-
-Every re-ask on the last group (after "show me X", "go deep", or a queued fix) closes with the same question. Answer every probe by reading the actual files, and paste the code that backs the explanation. An explanation that turns out wrong, or that you can't back with code you've read, is a finding. So is a gap in the code that an answer turns up. Give it a number and a Recommendation line like any other. Close each answer with "More questions, or 'continue' to consolidate?", preceded by the accept sentence when the answer raised a finding. On "continue", consolidate in the next response.
+**d) Questions on the last group (Owner Mode only).** Every re-ask on the last group (after "show me X", "go deep", or a queued fix) closes with the same question. Answer every probe by reading the actual files, and paste the code that backs the explanation. An explanation that turns out wrong, or that you can't back with code you've read, is a finding. So is a gap in the code that an answer turns up. Give it a number and a Recommendation line like any other. Close each answer with "More questions, or 'continue' to consolidate?", preceded by the accept sentence when the answer raised a finding. On "continue", consolidate in the next response.
 
 **e) After all groups, consolidate:**
 - 2–3 sentence summary of the full change
@@ -275,7 +271,7 @@ Runs once per review, on the final diff. Its edits never call for a clean pass.
 
 Before committing, settle where every deferred finding from this review goes.
 
-1. **Collect deferred findings.** Gather every finding from Step 2 (and any surfaced during the Fix Loop) whose final disposition is `defer` — recommended defer and left unfixed, or explicitly deferred by the human. Skip anything disposed as `fix now` (already handled above), `skip` (not real debt, no record needed), or `pothole` (Step 4 presents it).
+1. **Collect deferred findings.** Gather every finding from Step 2 (and any surfaced during the Fix Loop) whose final disposition is `defer` — recommended defer and left unfixed, or explicitly deferred by the human. Skip anything disposed as `fix now` (already handled above), `skip` (not real debt, no record needed), or `pothole` (Step 4 records it).
 2. **Record each one in the story.** Append it to this story's `docs/stories/<slug>/plan.md` under a `## Deferred findings` heading (on the first entry, create the heading, and `plan.md` too when the story has none), with file and lines, a one-line issue, and why it's deferred: the concrete reason it's unsafe or disproportionate to fix now (blast radius wider than this slice, or a design decision needing its own discussion), never "not part of this ticket". The entry is one line, with the finding's risk line nested directly below it, as `  - Risk: <High|Medium|Low>. <one sentence>`. The risk line stays in `plan.md`. A backlog entry, ticket, or debt file entry for the finding keeps its own format.
 3. **Run the disposition pass.** With a `tracking-config` or `debt-tracking-config` memory configuring a source, match the deferred findings against the backlog or board per the `tracking` skill's `## Deferred-finding dispositions` section: one batch pass per configured source, every match and non-match presented with that section's three dispositions, drafts approved before any shared item changes, and each confirmed outcome recorded beside the finding's entry under `## Deferred findings` in that section's annotation syntax. With no configured source, ask where each finding goes: a debt file in the repo, a new ticket (created through a tracker connector only on the human's go-ahead, otherwise presented as a paste-ready title and description), or nowhere beyond the plan. Never write to a destination the human didn't choose.
 4. **Resolved items.** If a fix made during this review resolves something already recorded in the backlog or a debt file, point it out and ask whether to remove or close it. An entry that a pothole line's `(sent: …)` annotation names is never offered.
@@ -300,42 +296,29 @@ Confirm which comments posted successfully. Do not make any code changes to the 
 
 ### Owner Mode — Commit
 
-Once the human is satisfied, ask for explicit commit approval in one message. It lists every finding this review set aside, by its consolidation `#N` number, and asks nothing about any single one. Each has its risk line. "Approve to commit?" is the message's last line, after every list and after the destination question when one is asked. A list with no items is left out. With nothing set aside, the message is only any sent-entry line (Potholes, below), then "Approve to commit?"
+Once the human is satisfied, ask for explicit commit approval in one message. It lists only what changed since the last consolidation message: each finding, design violation, or pothole whose disposition now differs from the one shown there, and each one that first came up after it. The human has already accepted the rest, so name none of it. Leave out any part below with nothing in it. "Approve to commit?" is the message's last line, after the destination question when one is asked.
 
-**Deferred and skipped findings.** These lists hold this review's findings only. An entry that an earlier slice or an autonomous run left under `## Deferred findings` is neither listed nor rated again. A finding the human moved shows `(you; recommended <label>)` as its `<reason>`, followed by the human's reason when they gave one.
+- An item the human moved shows `(you; recommended <label>, <reason>)`, then the human's reason when they gave one.
+- A `fix` pothole that left the fix-now queue unfixed is held, with the reason "fix abandoned".
+- Each `own slice` design violation shows the slice Step 3b wrote, which consolidation didn't show.
+- When a fixed or dropped pothole carries a `(sent: …)` annotation, one line says its entry still sits at that reference.
 
-**Potholes.** The held and dropped potholes follow. A held pothole is one whose disposition is `hold`. A `fix` pothole that left the fix-now queue unfixed is held, with the reason "fix abandoned". A pothole the human overrode shows `<your choice> (you; recommended <label>, <reason>)`. A fixed pothole is not listed. When a fixed or dropped pothole carries a `(sent: …)` annotation, one sent-entry line says its entry still sits at that reference.
-
-> Deferred, recorded in `plan.md`:
-> - **#4** <one-line issue> (`<file>:<lines>`) — <reason>
+> Changed since consolidation:
+> - **#4** defer → skip: <one-line issue> (`<file>:<lines>`) (you; recommended defer, <reason>)
+>   - Risk: <High|Medium|Low>. <one sentence>
+> - **#2** fix → hold: <what a user would see> when <ordinary user action> (<priority>) — fix abandoned
 >   - Risk: <High|Medium|Low>. <one sentence>
 >
-> Design violations:
-> - **#7** own slice: Slice <N>, <slice name>. <its scope>
->   - [ ] <each of its acceptance criteria>
-> - **#8** leave: <the problem> (`<file>:<line>`) — <reason>
->   - Risk: <High|Medium|Low>. <one sentence>
+> New slice from **#7**: Slice <N>, <slice name>. <its scope>
+> - [ ] <each of its acceptance criteria>
 >
-> Skipped, not recorded:
-> - **#6** <one-line issue> (`<file>:<lines>`) — <reason>
->   - Risk: <High|Medium|Low>. <one sentence>
->
-> **Potholes.** <where they go>
-> Held:
-> - **#3** (high) <what a user would see> when <ordinary user action> — <reason>
->   - Risk: <High|Medium|Low>. <one sentence>
-> - **#2** hold (you; recommended fix, <reason>) (low) <what a user would see> when <ordinary user action>
->   - Risk: <High|Medium|Low>. <one sentence>
->
-> Dropped, marked `(dropped)` in `plan.md` and not sent:
-> - **#5** (low) <what a user would see> when <ordinary user action> — <reason> (sent: <reference>)
->   - Risk: <High|Medium|Low>. <one sentence>
+> <where held potholes go>
 >
 > #5's entry still sits at `<reference>`.
 >
 > Approve to commit?
 
-With no held or dropped pothole, leave out the Potholes block except any sent-entry line, and neither name nor ask for a destination. Otherwise resolve the destination per the `tracking` skill's Potholes paragraph. `<where they go>` reads "On approval, held potholes go to `<destination>`." for a path or `backlog`, with "with one go-ahead for the batch" added for a remote board. For `backlog`, `<destination>` names the file or board it resolves to, as "`backlog` (`docs/backlog.md`)", or `backlog` alone when none is configured. When the destination is a file that doesn't exist, add "`<path>` doesn't exist, so the send will fail unless you create it or name another destination." When it is `backlog` with no configured source, add "No backlog source is configured, so the send will fail unless you configure one or name another destination." For `plan only` and `drop` it reads "Held potholes stay in `plan.md`." With no `Potholes:` field in the `workloop-config` memory, or an unrecognized one, ask in the same message where potholes go, from a repo-relative path, `plan only`, or `drop`, plus `backlog` when a disposition source is configured. Recommend the file the repo's `CLAUDE.md` names for potholes when it names one, and `plan only` otherwise, saved as `Potholes:` in the `workloop-config` memory. A reply can keep the value for this run and decline the save. `<where they go>` then reads "On approval, held potholes go where you answer below."
+With no held pothole, neither name nor ask for a destination. Otherwise resolve the destination per the `tracking` skill's Potholes paragraph. `<where held potholes go>` reads "On approval, held potholes go to `<destination>`." for a path or `backlog`, with "with one go-ahead for the batch" added for a remote board. For `backlog`, `<destination>` names the file or board it resolves to, as "`backlog` (`docs/backlog.md`)", or `backlog` alone when none is configured. When the destination is a file that doesn't exist, add "`<path>` doesn't exist, so the send will fail unless you create it or name another destination." When it is `backlog` with no configured source, add "No backlog source is configured, so the send will fail unless you configure one or name another destination." For `plan only` and `drop` it reads "Held potholes stay in `plan.md`." With no `Potholes:` field in the `workloop-config` memory, or an unrecognized one, ask in the same message where potholes go, from a repo-relative path, `plan only`, or `drop`, plus `backlog` when a disposition source is configured. Recommend the file the repo's `CLAUDE.md` names for potholes when it names one, and `plan only` otherwise, saved as `Potholes:` in the `workloop-config` memory. A reply can keep the value for this run and decline the save. `<where held potholes go>` then reads "On approval, held potholes go where you answer below."
 
 A reply that answers the destination question without answering the commit question gets its answer recorded, then "Approve to commit?" asked alone.
 
