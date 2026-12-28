@@ -48,10 +48,9 @@ Two independent tests — a slice can pass one and fail the other, so check both
 - If **either** test says yes: invoke the **architect** subagent. Present the design
   output to the human and wait for explicit approval before continuing. If changes are
   requested, revise and re-present. An approval passes the gate, including one that says
-  nothing about the architect's unwritten requirements. Send the reply to the architect,
-  which revises the ADR's Required tests section per its Unwritten Requirements section.
-  When the architect comes back with a clarifying question, relay it to the human and
-  wait, then send the answer to the architect per its Unwritten Requirements section.
+  nothing about the architect's unwritten requirements. Send every reply to the
+  architect, which updates the ADR from it before Step 2 starts. If the architect comes
+  back with a clarifying question, relay it to the human, wait, and send the answer back.
 - If **no** to both: proceed directly to Step 2.
 
 **Step 2 — Implementation**
