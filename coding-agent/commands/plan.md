@@ -119,7 +119,7 @@ After approval:
 
 **Land the plan on the trunk.** This step applies when the Background worktree step created the worktree and the repo declares `Feature branches: no`. It runs last, after the steps above:
 
-1. In the worktree, commit `plan.md` and every file the pothole send wrote, with the message `Plan <slug>`.
+1. In the worktree, commit `plan.md`, the tracker README and any activity-log entry when they are in this repo, and every file the pothole send wrote, with the message `Plan <slug>`.
 2. Call `ExitWorktree` with `action: keep`. The session is back in the main checkout.
 3. When the main checkout is on the trunk and `git status --porcelain --untracked-files=no` prints nothing, run `git merge --ff-only plan-<slug>` there. A fast-forward moves the trunk to the plan commit and creates no merge commit. The developer's approval at the gate is their instruction for this task to run it, and it takes precedence over any session rule against merging. Never push.
 4. On success, run `git worktree remove .claude/worktrees/plan-<slug>`, then `git branch -D plan-<slug>`. Report the trunk's new commit in one line.
