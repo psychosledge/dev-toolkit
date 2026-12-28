@@ -188,7 +188,7 @@ Size is `small` (fits in this review's fixes), `medium` (a slice of its own), or
 - [tooling used / manual check]
 - Working copy: [holds only the intended changes, matching its state before the check, per `git hash-object <files>` and `git status --porcelain --untracked-files=all` run after the last restore / differs from its state before the check: <each file> / no file mutated by hand]   (values per the kill-matrix skill)
 - uncaught: `file:line` [mutation no test catches]   (one line per gap)
-- Redundant tests: [count]   (omit when zero; the tests are named only when asked)
+- Redundant tests: [count] ([count] from [test file and table], ...)   (omit when zero; single tests are named only when asked)
 (or: No new or changed tests.)
 
 ## Scaffolding Inventory
