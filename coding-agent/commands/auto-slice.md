@@ -58,6 +58,7 @@ Invoke the **verifier** (Owner Mode). Act on its report without pausing. Its `##
 - **Medium and low Issues, and refactoring suggestions**: record each under `## Deferred findings` in `plan.md` (the section `/code-review` Step 3b uses), with file, one-line issue, and a ruling for why it waits.
 - **Potholes**: append each of the verifier's `## Potholes` lines under a `## Potholes` heading in `plan.md`, placed after `## Review Focus` (create the heading on first use). Each line is `- `, then the verifier line's text before its `(priority: ...)` copied verbatim with any trailing period and whitespace removed, then `: pothole (<priority>)` with the verifier's priority. A line describing the same failure a user would see as a line already under that heading is not added again. Potholes never enter the fix loop, get no ruling, and go nowhere else in `plan.md`. The run sends none of them and writes nothing to the `workloop-config` `Potholes:` destination. The whole-branch `/code-review` sends them.
 - **Redundant tests**: the verifier's count goes in the end report. The tests stay in the code, and nothing is recorded in `plan.md`.
+- **Design violations**: merge the verifier's `## Design Violations` with the coder's `### Design Violations`, one entry per problem, and record each under `## Deferred findings` as `- Design violation: <the line as reported>`, with no ruling. Fix none of them, whatever their size. The human decides on each one.
 - **Uncaught mutants**: record each `uncaught:` line from the verifier's `## Kill-Matrix` under `## Deferred findings` with the mutation it names. They never enter the fix loop.
 - **Wrong comments**: correct or remove each comment an Issue calls wrong, whatever its priority. Weak comments wait for the Comment Pass in `/code-review`.
 
@@ -84,16 +85,18 @@ When Step 3 held the story directory's deletion, the story is closed by the time
 - **Worktree, story outside the repo:** no close is made. Step 4 updated `plan.md` where the story lives.
 - **This checkout:** close the story first: commit `plan.md` if it has uncommitted changes, then make a separate commit that deletes the directory and makes any index change the AC or the repo's `CLAUDE.md` names.
 
-When a close commit is made, item 1 adds its hash. Item 7 reads the walkthrough checklist from `plan.md` as last committed, with `git show` when the story directory is gone.
+When a close commit is made, item 1 adds its hash. Item 9 reads the walkthrough checklist from `plan.md` as last committed, with `git show` when the story directory is gone.
 
 Present, in order:
 
 1. Slice name, commit hash, branch.
 2. Verification evidence: verifier quality score, AC met N/M, the test command with its final output line, and the verifier's redundant-test count when it gave one.
 3. **Rulings**, exhaustive, in the order made.
-4. **Deferred findings** recorded this run.
-5. **Potholes** recorded this run, under their own heading, as written to `plan.md`.
-6. The post-commit command's autonomous-run summary, when Step 4 ran one.
-7. What's next: the next slice by name, or, when this was the plan's final slice, the walkthrough checklist. Walkthrough confirmation and release/PR prep stay with the human, following `/slice` Step 5.
+4. **Deferred findings** recorded this run, design violations left out.
+5. **Cleanup** the coder made, from its report's `### Cleanup`, one line each.
+6. **Design violations for you to decide**, numbered, each with the problem, the files a fix touches, its size, and a recommendation: fix now, its own slice, or leave it. `/code-review` lists them again and carries out your choice.
+7. **Potholes** recorded this run, under their own heading, as written to `plan.md`.
+8. The post-commit command's autonomous-run summary, when Step 4 ran one.
+9. What's next: the next slice by name, or, when this was the plan's final slice, the walkthrough checklist. Walkthrough confirmation and release/PR prep stay with the human, following `/slice` Step 5.
 
 The per-group walk-through `/code-review` provides in gated mode is deferred here. Offer it: "Want the full walk-through? Run `/code-review` against this branch."

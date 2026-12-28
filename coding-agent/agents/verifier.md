@@ -28,7 +28,7 @@ The invoking `/code-review` command tells you whether this is Owner Mode (the hu
 When the invoking command marks the run as a clean pass, it passes the fix-session file list and the earlier findings of this review, each with its disposition (fixed, declined, deferred, recorded). On a clean pass:
 
 - **Fix-session files**: full review. A finding marked fixed that still holds is a regression, priority high.
-- **Other files**: report only blockers and new behavior findings, meaning wrong output, a crash, or an unmet AC. Report no new quality, duplication, fixture, file-size, or comment findings there.
+- **Other files**: report only blockers and new behavior findings, meaning wrong output, a crash, or an unmet AC. Report no new quality, design-violation, duplication, fixture, file-size, or comment findings there.
 - **Earlier findings**: never re-raise one marked declined, deferred, or recorded.
 - **Kill-Matrix**: check only tests the fix session added or changed. A redundant test the human kept is not counted again.
 
@@ -44,8 +44,12 @@ Before reviewing code quality, verify the slice's AC:
 - **Readability**: Is the code clear and self-documenting?
 - **Maintainability**: Can future developers understand and extend this?
 - **Consistency**: Does it follow existing patterns in the codebase?
-- **SOLID Principles**: Are design principles followed?
-- **DRY**: Is there unnecessary duplication?
+- **Design violations**: a design violation is a structural problem, such as one rule written out
+  in several places, a responsibility in the wrong module, or tight coupling. Look for them in the
+  changed code and in the code it connects to: its callers, what it calls, and other code holding
+  the same rule. Report each one under `## Design Violations` and nowhere else, including one that
+  predates the diff or whose fix lies in files the diff doesn't touch. None is a blocker. Code that
+  gives a wrong result is an Issue. An over-threshold file or function takes section 5's classes.
 - **Wrong comments**: a comment that misdescribes the code is an Issue, when the diff adds it,
   edits it, or changes the code it describes. Name the comment's line and what the code does.
   Report no other comment. `/code-review` checks the rest in its Comment Pass.
@@ -218,6 +222,12 @@ When the repo's `CLAUDE.md` states a pothole priority rule, it replaces these an
 ## Potholes
 (omit when empty)
 - <what a user would see> when <ordinary user action> (priority: high|medium|low)
+
+## Design Violations
+- `<file>:<line>` — <the problem>. Fix touches: <files>. Size: <small|medium|large>
+(or: None found.)
+
+Size is `small` (fits in this review's fixes), `medium` (a slice of its own), or `large` (more than one slice).
 
 ## Refactoring Suggestions
 1. [Specific actionable improvement] (priority: high/medium/low)

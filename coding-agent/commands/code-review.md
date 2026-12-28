@@ -88,7 +88,7 @@ After the verifier completes, open the review with story context (if found) and 
 
 If there are blockers, name them here so they're on the human's radar before the walk-through begins.
 
-The verifier's full report — strengths, refactoring suggestions, and test coverage analysis — is available in context and informs the walk-through. Per-file findings surface during each group. In Owner Mode, each `## Potholes` line surfaces in the group whose files hold its code path. Refactoring suggestions and test coverage gaps appear in the final consolidation.
+The verifier's full report — strengths, refactoring suggestions, and test coverage analysis — is available in context and informs the walk-through. Per-file findings surface during each group. In Owner Mode, each `## Potholes` line surfaces in the group whose files hold its code path. Refactoring suggestions, test coverage gaps, and design violations appear in the final consolidation.
 
 ## Step 2 — Walk Through the Changes
 
@@ -115,7 +115,9 @@ In the same response as the pre-flight summary, list the depth plan — one line
 - When a group shows code a queued item will change, say so in one line before that code or finding, such as `Queued #3 changes handleRetry (lines 40–58).`, and describe or show the code as it stands now, with no fix applied.
 - A finding that a queued item makes moot joins the queue as `covered by #3`. A finding that still applies keeps its usual disposition, and is marked `overlaps #3` when it joins the queue.
 
-**Risk lines (Owner Mode).** A finding is set aside when its recommendation or disposition is `defer`, `skip`, `pothole`, `hold`, or `drop`. Every message that lists a set-aside finding, from the walk to the commit gate, shows its risk line as a nested bullet directly below the finding's own line, which keeps its shape:
+**Cleanup (Owner Mode).** When the coder's report in this conversation has a `### Cleanup` list, the group holding each item shows it on its own line, `Cleanup: <location>, <what changed>, same behavior`, apart from what the group changes for a user.
+
+**Risk lines (Owner Mode).** A finding is set aside when its recommendation or disposition is `defer`, `skip`, `pothole`, `hold`, `drop`, or `leave`. Every message that lists a set-aside finding, from the walk to the commit gate, shows its risk line as a nested bullet directly below the finding's own line, which keeps its shape:
 
 ```
 - <the finding's own line>
@@ -125,7 +127,7 @@ In the same response as the pre-flight summary, list the depth plan — one line
 - In the walk, a finding's own line is its Recommendation line, or a pothole's one line at design depth.
 - Invoke the `risk-line` skill before writing the first one, and write each by its shape and anchors.
 - You write it, from the facts in the verifier's report, or from the facts you found when the finding is yours. When those facts don't settle how likely the outcome is, the sentence says the likelihood is unknown. Don't investigate further for it.
-- A finding the human moves to `defer`, `skip`, `hold`, or `drop` has a risk line from the next message that lists it. A finding whose disposition is `fix now` or `fix` has none.
+- A finding the human moves to `defer`, `skip`, `hold`, `drop`, or `leave` has a risk line from the next message that lists it. A finding whose disposition is `fix now`, `fix`, or `own slice` has none.
 - A pothole whose `plan.md` line already has a risk line is rated again from the diff. Keep the recorded risk line when its rating and outcome both still hold, and write a new one when either changed. The first message that shows a new one says in one line that it replaces the recorded risk line, and why.
 - An Optional improvement shows no risk line.
 
@@ -160,9 +162,11 @@ In the same response as the pre-flight summary, list the depth plan — one line
 
    The label must be `fix now`, `defer`, `skip`, or `pothole`. Be direct: "Fix now — untested behavior in a TDD project is a blocker"; "Skip — no incident and Low risk, a cosmetic preference in a recovery-only path".
 
-   Default to `fix now` for any finding on a line, function, or file this slice's diff already touches — the marginal cost is near zero, and work that gets deferred rarely gets picked up later on its own priority. `Defer` requires a concrete reason the fix is unsafe or disproportionate right now: a blast radius wider than this slice, a design decision that needs its own discussion, or a file this diff doesn't otherwise touch. "Not part of this ticket" alone doesn't qualify as a defer reason.
+   Default to `fix now` for any finding on a line, function, or file this slice's diff already touches — the marginal cost is near zero, and work that gets deferred rarely gets picked up later on its own priority. `Defer` requires a concrete reason the fix is unsafe or disproportionate right now: a blast radius wider than this slice, or a design decision that needs its own discussion. "Not part of this ticket" alone doesn't qualify as a defer reason.
 
    **Low-risk lean.** Before recommending `defer` for a finding, or `fix now` for one in a file this diff doesn't touch, judge its risk and whether a real incident showed it, both per the `risk-line` skill. With no incident and a Low risk, the recommendation is `skip`, even when the fix is safe now. A finding the `fix now` default claims stays `fix now`. The lean never applies to an unmet acceptance criterion, a floor breach, or any other blocker. Each keeps the recommendation the other rules in this step give it. The reason for any `skip` with no incident and a Low risk names both.
+
+   A design violation, from the verifier, the coder, or your own reading, takes none of these labels and isn't shown in the walk. Consolidation (Step 2e) lists it.
 
    Under `Everything else: out` (Before Starting), a completeness gap gets `pothole`, even on a line this diff touches. A completeness gap is an input, case, or failure mode outside the acceptance criteria that the code leaves unhandled and that breaches no floor rule (data loss, security, money, silent or unsafe failure). Each verifier `## Potholes` line is one, and so is each such gap the review finds. A gap a card exclusion covers isn't raised. A quality or correctness defect in written code, an unmet criterion, and a floor breach take the rules above. A floor breach whose every breached rule an `Opt-out:` bullet names gets `pothole` under either boundary.
    > **Recommendation:** Pothole (<size>) — <what a user would see> when <ordinary user action>
@@ -199,6 +203,12 @@ Every re-ask on the last group (after "show me X", "go deep", or a queued fix) c
   - **Owner Mode:** one numbering runs through every list below, and the lists appear in this order. Each item is one bullet that opens with its number as a bold label, then its label, such as `- **#6** (fix now) ...`. An item keeps the number the walk gave it. An item first shown here takes the next number above every number given so far. Each item appears once, under the heading its disposition names, and keeps that disposition unless the human calls out its number.
   - **Owner Mode:** the fix-now queue, numbered as built during the walk, with any `covered by` or `overlaps` mark. This is the human's one look at the batch before Step 3 runs it.
   - **Owner Mode:** Optional improvements: items with no `fix now`, `defer`, `skip`, or `pothole` recommendation. Items first shown here (verifier refactoring suggestions, test coverage gaps) get their numbers here and follow the same rule, so a `fix now` one is listed under the fix-now queue and a `defer` one under Deferred.
+  - **Owner Mode:** a `Design violations` heading. Its first line reads "Call out `#N fix now`, `#N own slice`, or `#N leave` to change one." It lists every design violation from four sources: the verifier's `## Design Violations`, the coder's `### Design Violations` when that report is in this conversation, each `Design violation:` entry under `plan.md`'s `## Deferred findings` that isn't marked `(left)`, and any you found. Entries describing the same problem merge into one, and one that matches a `(left)` entry isn't listed. Each is one bullet, and a `leave` one has its risk line below it:
+    ```
+    - **#N** (<fix now|own slice|leave>) `<file>:<line>` <the problem>. Fix touches: <files>. Size: <small|medium|large>. <reason>
+    ```
+    Recommend `fix now` for a small one, `own slice` for a medium or large one, and `leave` when the fix costs more than the problem does. The files a fix touches count toward its size and are never a reason to leave it. A `fix now` one is also listed in the fix-now queue by number.
+  - **Reviewer Mode:** each verifier `## Design Violations` line that the PR adds or makes worse becomes a draft `Suggestion` comment. Name the others in one line, with no comment drafted.
   - **Redundant tests:** when the verifier's `## Kill-Matrix` gives a count, one unnumbered line, `Redundant tests: <count>. Ask for the list to remove any.` When the human asks, message the verifier that wrote the report for its list. If it can't be reached, have a fresh verifier run only the Kill-Matrix check and return the list. Show one numbered bullet per test, then ask the consolidation question again. **Owner Mode:** a test joins the fix-now queue only when the human calls out its number, and the rest are kept and listed nowhere else. **Reviewer Mode:** a test becomes a draft `Suggestion` comment only when the human calls out its number.
   - **Owner Mode:** a `Deferred (recorded in Step 3b)` heading, with each item whose disposition is `defer`, from any source, and its risk line below it.
   - **Owner Mode:** a `Skipped` heading, with each item whose disposition is `skip`, and its risk line below it.
@@ -219,7 +229,7 @@ Every re-ask on the last group (after "show me X", "go deep", or a queued fix) c
 - Fix-now queue has items: "Anything else to address? Call out by number to queue an item or change an item's disposition, or say 'continue' to run #1–#N." The question names the queue's numbers, listing each one when they aren't contiguous ("say 'continue' to run #1, #2, and #5"). On "continue", Step 3 starts.
 - Fix-now queue is empty: "Anything else to address? Call out by number, or say 'continue'." A called-out item joins the fix-now queue, and the question becomes the one above. On "continue", skip Step 3 and go to the Comment Pass.
 
-"Continue" accepts every pothole recommendation. A reply may carry several `#N fix`, `#N hold`, or `#N drop` overrides, and each changes only the pothole it names. A pothole moved to `fix` joins the fix-now queue. A pothole's number called out with no outcome gets one question naming that pothole and its three outcomes, and the rest of the reply folds as given. A bare number for any other item queues it, as above.
+"Continue" accepts every pothole and design violation recommendation. A reply may move a design violation to `fix now`, `own slice`, or `leave`. A reply may carry several `#N fix`, `#N hold`, or `#N drop` overrides, and each changes only the pothole it names. A pothole moved to `fix` joins the fix-now queue. A pothole's number called out with no outcome gets one question naming that pothole and its three outcomes, and the rest of the reply folds as given. A bare number for any other item queues it, as above.
 
 **Reviewer Mode:** Ask: "Any comments to add or edit? Call out by number, or say 'continue' to move to per-comment wording review." This is a scope check, not a posting decision — Step 3 still walks each comment individually for exact wording before anything posts. Never use the word "post" in this question; it is reserved for Step 3's own gate.
 
@@ -266,11 +276,13 @@ Runs once per review, on the final diff. Its edits never call for a clean pass.
 Before committing, settle where every deferred finding from this review goes.
 
 1. **Collect deferred findings.** Gather every finding from Step 2 (and any surfaced during the Fix Loop) whose final disposition is `defer` — recommended defer and left unfixed, or explicitly deferred by the human. Skip anything disposed as `fix now` (already handled above), `skip` (not real debt, no record needed), or `pothole` (Step 4 presents it).
-2. **Record each one in the story.** Append it to this story's `docs/stories/<slug>/plan.md` under a `## Deferred findings` heading (on the first entry, create the heading, and `plan.md` too when the story has none), with file and lines, a one-line issue, and why it's deferred: the concrete reason it's unsafe or disproportionate to fix now (blast radius wider than this slice, a design decision needing its own discussion, or a file outside this diff), never "not part of this ticket". The entry is one line, with the finding's risk line nested directly below it, as `  - Risk: <High|Medium|Low>. <one sentence>`. The risk line stays in `plan.md`. A backlog entry, ticket, or debt file entry for the finding keeps its own format.
+2. **Record each one in the story.** Append it to this story's `docs/stories/<slug>/plan.md` under a `## Deferred findings` heading (on the first entry, create the heading, and `plan.md` too when the story has none), with file and lines, a one-line issue, and why it's deferred: the concrete reason it's unsafe or disproportionate to fix now (blast radius wider than this slice, or a design decision needing its own discussion), never "not part of this ticket". The entry is one line, with the finding's risk line nested directly below it, as `  - Risk: <High|Medium|Low>. <one sentence>`. The risk line stays in `plan.md`. A backlog entry, ticket, or debt file entry for the finding keeps its own format.
 3. **Run the disposition pass.** With a `tracking-config` or `debt-tracking-config` memory configuring a source, match the deferred findings against the backlog or board per the `tracking` skill's `## Deferred-finding dispositions` section: one batch pass per configured source, every match and non-match presented with that section's three dispositions, drafts approved before any shared item changes, and each confirmed outcome recorded beside the finding's entry under `## Deferred findings` in that section's annotation syntax. With no configured source, ask where each finding goes: a debt file in the repo, a new ticket (created through a tracker connector only on the human's go-ahead, otherwise presented as a paste-ready title and description), or nowhere beyond the plan. Never write to a destination the human didn't choose.
 4. **Resolved items.** If a fix made during this review resolves something already recorded in the backlog or a debt file, point it out and ask whether to remove or close it. An entry that a pothole line's `(sent: …)` annotation names is never offered.
 
-If there's nothing deferred and nothing resolved, skip this step silently and proceed to commit.
+5. **Design violations.** In `plan.md`, write each `own slice` one as a new `not started` slice after the last one, in the shape of the slices already there. Write each `leave` one under `## Deferred findings` as `- Design violation: <its line> (left)`, with its risk line nested below. An entry already there for a violation that was fixed or given its own slice is removed. With no `plan.md`, an `own slice` one goes through item 3 as a deferred finding, and a `leave` one is recorded nowhere.
+
+If there's nothing deferred, nothing resolved, and no design violation, skip this step silently and proceed to commit.
 
 ### Reviewer Mode — Post Comments
 
@@ -296,6 +308,12 @@ Once the human is satisfied, ask for explicit commit approval in one message. It
 
 > Deferred, recorded in `plan.md`:
 > - **#4** <one-line issue> (`<file>:<lines>`) — <reason>
+>   - Risk: <High|Medium|Low>. <one sentence>
+>
+> Design violations:
+> - **#7** own slice: Slice <N>, <slice name>. <its scope>
+>   - [ ] <each of its acceptance criteria>
+> - **#8** leave: <the problem> (`<file>:<line>`) — <reason>
 >   - Risk: <High|Medium|Low>. <one sentence>
 >
 > Skipped, not recorded:

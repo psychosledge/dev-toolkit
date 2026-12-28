@@ -69,13 +69,14 @@ describe('FeatureName', () => {
 Implement the minimal code to pass the tests. Run the test suite — should **pass**.
 
 ### 3. REFACTOR: Clean Up
-Remove duplication, improve naming, extract methods — in the new code and in any existing code nearby that your change touches. Keep tests **green**.
+Remove duplication, improve naming, and extract methods in the new code. Clean up existing code per the Cleanup guideline below. Keep tests **green**.
 
 ---
 
 ## Implementation Guidelines
 
-- **Boy scout rule**: leave every line, function, or file you directly touch cleaner than you found it — fix unclear naming, dead code, small duplication, or a SOLID violation right there in your path. This applies to code quality on the lines your slice already requires you to open, not to functional scope: don't go looking for unrelated files to refactor, and don't widen what the slice does. "Slice scope only" below governs features and behavior, not the quality bar for code you're already touching.
+- **Cleanup**: in each function your slice makes you edit, fix unclear names, dead code, and duplication inside that function, when behavior stays the same. List each fix under `### Cleanup` in your report.
+- **Design violations**: a design violation is a structural problem in the code your slice edits or connects to, such as one rule written out in several places, a responsibility in the wrong module, or tight coupling. Leave each one as it is and list it under `### Design Violations` in your report, whichever files its fix touches. The human decides on it in `/code-review`. When your slice would repeat one, the Existing patterns rule applies first.
 - Validate at system boundaries (user input, external APIs) — trust internal code and framework guarantees
 - Comments: follow the preloaded `comment-quality` skill. The default for any comment you are about to write is that it should not exist.
 - Don't add error handling for scenarios that can't happen
@@ -112,6 +113,16 @@ If the cause isn't established yet, follow the preloaded `systematic-debugging` 
 (only after the human answered an Existing patterns question this slice)
 - Add to `CLAUDE.md` under `## Pattern Decisions`: [the pattern, where it occurs, and the choice]
 
+### Cleanup
+- `[file]` `[function]` — [what changed]. Behavior is the same.
+(or: None.)
+
+### Design Violations
+- `<file>:<line>` — <the problem>. Fix touches: <files>. Size: <small|medium|large>
+(or: None found.)
+
+Size is `small` (fits in this slice's review fixes), `medium` (a slice of its own), or `large` (more than one slice).
+
 ### Files Changed
 - `[file]` — [description]
 - `[test file]` — [X tests added]
@@ -121,7 +132,7 @@ If the cause isn't established yet, follow the preloaded `systematic-debugging` 
 
 Every claim in the report is backed by a command run in the tree's current state whose output you read in this session. A run from before the last edit is stale; re-run it. "Should pass" means the run is missing.
 
-Remember: **Tests first, code second. Feature scope stays slice-only — but leave every line you touch cleaner than you found it.**
+Remember: **Tests first, code second. Build only the slice, clean the functions you edit, and report every design violation you leave.**
 
 ## Committing
 
