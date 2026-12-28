@@ -40,7 +40,7 @@ The story is the `docs/stories/<slug>/story.md` that `/plan` hands you. When it 
 
 Read the story's `## Out of scope` section. It holds exclusion bullets, `- Opt-out: <rule>: <reason>` bullets, and a closing `Everything else: out` or `Everything else: in` line. An `Opt-out:` bullet names a floor rule when it holds one rule's exact words, ignoring case: `data loss`, `security`, `money`, or `silent or unsafe failure`. A bullet missing its reason still names its rule. An `Opt-out:` bullet naming no floor rule, such as `data los`, waives nothing and is a call you mark at the gate. A missing, duplicated, or unrecognized `Everything else:` value, such as `outt`, is read as `in` and is a call you mark at the gate. Never ask about either mid-planning. The section sets the story's scope in Step 3 item 2, the dispositions in Step 6.3, and the plan file's header in Step 7.
 
-When `story.md` has no `## Out of scope` section, read the one in the `plan.md` beside it, with any marker its lines carry. When neither file has one, draft the section in the same shape. Each item an out-of-scope bullet in the story's Notes names becomes one exclusion bullet. A drafted section holds no `Opt-out:` bullet. Its closing line is `Everything else: in` when `story.md` has a `Tier: hardened` line, and `Everything else: out` otherwise. The closing line is bare, with no bullet marker. Every line of a drafted section is a call you mark at the gate. Plan from the section you read or drafted as you would from the card's own.
+When `story.md` has no `## Out of scope` section, read the one in the `plan.md` beside it, with any marker its lines carry. When neither file has one, draft the section in the same shape. Each item an out-of-scope bullet in the story's Notes names becomes one exclusion bullet. A drafted section holds no `Opt-out:` bullet. Its closing line is `Everything else: out`, bare, with no bullet marker. Every line of a drafted section is a call you mark at the gate. Plan from the section you read or drafted as you would from the card's own.
 
 ### Step 2: Assess
 Is this already a thin vertical slice, or does it span multiple independent increments of value?
@@ -64,7 +64,7 @@ need an architect for the second reason alone.
 
 **When the story points at another repo's conventions**, read that repo's `CLAUDE.md` in full, not just the sections describing tooling or style. Map every guardrail it states, for example structured logging requirements, a required trace ID, or a security constraint, to the slice that should implement it, or to an explicit out-of-scope line if this plan intentionally doesn't cover it. A guardrail silently dropped because only the tooling conventions were copied is a planning gap, not something the coder should be left to catch later.
 
-When a slice deliberately creates a provisional interface or stub that a later slice will depend on, mark it with `Scaffolding for` and `Interface contract` fields (see Step 4 format). Do not use these fields unless the dependency is explicit and the consuming slice is named in this plan.
+When a slice deliberately creates a provisional interface or stub that a later slice will depend on, mark it with `Scaffolding for` and `Interface contract` fields (Step 4's Presence rule).
 
 Every acceptance criterion must be verifiable within its own slice, by that slice's tests or
 checks. A criterion that needs a live environment, a measurement run, or a later slice's code
@@ -93,7 +93,7 @@ can check (unit or integration) and put the live check in the later slice.
 ...
 ```
 
-**Presence rule:** `Scaffolding for` and `Interface contract` appear together or not at all. Omit both when the slice delivers complete, self-contained behavior. Include both only when the slice deliberately leaves gaps (stubs, partial implementations, provisional interfaces) that a specific named future slice will fill or rely on. Do not use these fields unless the consuming slice is named in this plan.
+**Presence rule:** `Scaffolding for` and `Interface contract` appear together or not at all. Include them only when the slice deliberately leaves a gap (a stub, partial implementation, or provisional interface) that a slice named in this plan will fill or rely on.
 
 **Existing-code rule:** when an acceptance criterion relies on existing code to enforce something (a guard, validation, or rejection the slice does not build), search for that code and annotate the criterion with its location: `(existing: path/to/file)`, or `(existing: unlocated)` if the search finds nothing. List the file under Files too.
 
@@ -170,8 +170,6 @@ Run these checks against the draft before persisting. Fix findings inline.
 3. Each Slice Plan and Walkthrough Checklist line that states a call `/plan` will ask the developer to confirm ends with `(awaiting the developer's answer)`. A call here is a behavior the story never states, or a choice between two of its statements that conflict. The `Everything else: in` line ends with the same marker when Step 1 read a missing, duplicated, or unrecognized value as `in`. Each line of a drafted Out of scope section ends with the marker, and so does line 2 above it. So does each Review Focus line for an `Opt-out:` bullet naming no floor rule.
 4. `story.md` belongs to `/story`. Never write or change it.
 
-The plan goes in the same directory as `story.md`.
-
 If the file already exists (re-run), overwrite it. The latest plan is authoritative. Preserve any existing `## Rulings` and `## Deferred findings` sections: those are execution records, and a replan doesn't erase them. Preserve its `## Out of scope` section while `story.md` has none of its own. When `story.md` has one, the overwrite drops the section from `plan.md`. Before overwriting, read every Review Focus line that carries a `(sent: <reference>)` annotation or an annotation after its `pothole (<priority>)` token, per the `tracking` skill's Recording rule. A swept mode describing the same failure a user would see takes that line's annotation verbatim, after its own disposition token, and is rated again per Step 6.3's Risk lines. A covered mode keeps the annotation too, as `covered: Slice N (sent: <reference>)`, with no risk line. An annotated pothole line no swept mode matches is carried into Review Focus unchanged, with the risk line below it verbatim. This includes a pothole for a feature the story no longer has, whose risk line keeps rating that feature as the earlier plan had it. You don't rate a carried line again. When it has no risk line, carry it without one. `/plan` writes it. An unmatched `covered:` line is dropped, since its entry already sits at the destination. Carried lines don't count toward the five modes.
 
 ## Human Approval Gate
@@ -183,16 +181,6 @@ After persisting the artifacts, **return the plan for approval before any work b
 - **Requirements only, never implementation**: Your slice output describes *what* must be true — scope, behavior, AC. Never suggest *how* to build it. If you find yourself writing a technical approach, stop — that is the architect's job.
 - **Ask, don't assume**: if AC is missing or a requirement is ambiguous in a way that would change the decomposition, ask one focused question before proceeding; don't invent requirements
 
-## Collaboration
-
-- Hand off to **architect** (if a slice requires design decisions) or directly to **coder**
-- The Walkthrough Checklist is saved and passed to the human at the end of the final slice via **verifier**
-- You do not implement or design anything — your output is the plan only
-
 ## Surfacing Gaps
 
 If you encounter a situation your instructions don't cover well, or feel compelled to work around a limitation in the workflow, surface it to the human as a suggested improvement to the relevant agent or command file. Do not compensate silently. The agent files are the source of truth — keep them accurate.
-
-## Orchestrator Responsibility
-
-After each slice is committed, the `/slice` command updates `docs/stories/<slug>/plan.md` automatically (see Step 4 in the slice command). The fields it writes are `**Status:**`, `**Commit:**`, and the AC checkboxes — which is why the plan template includes them pre-populated as `not started` / `—` / `- [ ]`. Do not remove these fields when authoring a plan.
