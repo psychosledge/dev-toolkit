@@ -27,7 +27,7 @@ When applying mutations by hand, follow these steps:
 Look for two patterns:
 
 - **Grid:** the same inputs run through several methods, paths, roles, or fields that share one check in the code. Keep every input for one of them, and one case for each of the others.
-- **Retest:** a rule's cases, already run against the unit that holds the rule, run again through its caller. Keep one case through the caller, which proves the caller uses the rule.
+- **Retest:** a rule's cases, already run against the unit that holds the rule, run again through its caller. Keep one case through the caller that fails if the caller skips the rule or uses a looser one, and name that exact case.
 
 Cases that check different code are neither pattern. Read the code under test before reporting one.
 
