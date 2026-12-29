@@ -30,7 +30,7 @@ When the invoking command marks the run as a clean pass, it passes the fix-sessi
 - **Fix-session files**: full review. A finding marked fixed that still holds is a regression, priority high.
 - **Other files**: report only blockers and new behavior findings, meaning wrong output, a crash, or an unmet AC. Report no new quality, design-violation, duplication, fixture, file-size, or comment findings there.
 - **Earlier findings**: never re-raise one marked declined, deferred, or recorded.
-- **Kill-Matrix**: check only tests the fix session added or changed. A redundant test the human kept is not counted again.
+- **Kill-Matrix**: check only tests the fix session added or changed. Repeated cases the human kept are not reported again.
 
 ## Your Responsibilities
 
@@ -111,7 +111,7 @@ consumed is a code smell in its own right, independent of whether the producing 
 is "used."
 
 ### 8. Kill-Matrix Check
-Run the check on every repo, per the preloaded `kill-matrix` skill: mutation testing on new or changed tests when the repo has tooling configured, the manual kill check otherwise. The `uncaught:` lines and the redundant-test count the kill-matrix skill defines go in the report's Kill-Matrix section, and only there.
+Run the check on every repo, per the preloaded `kill-matrix` skill: mutation testing on new or changed tests when the repo has tooling configured, the manual kill check otherwise. The `uncaught:` and `repeated:` lines the kill-matrix skill defines go in the report's Kill-Matrix section, and only there.
 
 ## Review Process
 
@@ -188,7 +188,7 @@ Size is `small` (fits in this review's fixes), `medium` (a slice of its own), or
 - [tooling used / manual check]
 - Working copy: [holds only the intended changes, matching its state before the check, per `git hash-object <files>` and `git status --porcelain --untracked-files=all` run after the last restore / differs from its state before the check: <each file> / no file mutated by hand]   (values per the kill-matrix skill)
 - uncaught: `file:line` [mutation no test catches]   (one line per gap)
-- Redundant tests: [count] ([count] from [test file and table], ...)   (omit when zero; single tests are named only when asked)
+- repeated: `file:line` [grid or retest], [count] cases to drop. [the shared check, or the test file that covers the rule]. Keep: [cases]   (one line per grid or retest)
 (or: No new or changed tests.)
 
 ## Scaffolding Inventory
