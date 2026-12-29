@@ -49,7 +49,7 @@ Last, one line for each grid or retest that has cases to drop:
 
 When the plan or an ADR asks for a dropped case, the line ends with `Asked for at <file>:<line>.`
 
-These lines are the whole report on overlap between tests. Any other overlap, such as extra examples in one table or two tests that would catch the same mutation, goes unreported. A `repeated:` line stays out of Issues, Refactoring Suggestions, the quality rating, and the approval status. The tests stay in the code until the human calls the line out.
+These lines are the whole report on overlap between tests. Any other overlap, such as extra examples in one table or two tests that would catch the same mutation, goes unreported. A `repeated:` line stays out of Issues, Refactoring Suggestions, the quality rating, and the approval status. The verifier leaves the tests in the code.
 
 On a clean pass, the verifier's Clean Pass rules set the scope.
 
