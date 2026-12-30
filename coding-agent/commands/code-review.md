@@ -276,7 +276,7 @@ Before committing, settle where every deferred finding from this review goes.
 3. **Run the disposition pass.** With a `tracking-config` or `debt-tracking-config` memory configuring a source, match the deferred findings against the backlog or board per the `tracking` skill's `## Deferred-finding dispositions` section: one batch pass per configured source, every match and non-match presented with that section's three dispositions, drafts approved before any shared item changes, and each confirmed outcome recorded beside the finding's entry under `## Deferred findings` in that section's annotation syntax. With no configured source, ask where each finding goes: a debt file in the repo, a new ticket (created through a tracker connector only on the human's go-ahead, otherwise presented as a paste-ready title and description), or nowhere beyond the plan. Never write to a destination the human didn't choose.
 4. **Resolved items.** If a fix made during this review resolves something already recorded in the backlog or a debt file, point it out and ask whether to remove or close it. An entry that a pothole line's `(sent: …)` annotation names is never offered.
 
-5. **Design violations.** In `plan.md`, write each `own slice` one as a new `not started` slice after the last one, in the shape of the slices already there. Write each `leave` one under `## Deferred findings` as `- Design violation: <its line> (left)`, with its risk line nested below. An entry already there for a violation that was fixed or given its own slice is removed. With no `plan.md`, an `own slice` one goes through item 3 as a deferred finding, and a `leave` one is recorded nowhere.
+5. **Design violations.** In `plan.md`, write each `own slice` one as a new `not started` slice, in the shape of the slices already there, at the place in the plan where it runs. When this review settled that it runs before a slice already in the plan, insert it between the two slices it runs between, with a decimal number, such as 4.1 between 4 and 5. Otherwise add it after the last slice, with the next whole number. Existing slices keep their numbers. Write each `leave` one under `## Deferred findings` as `- Design violation: <its line> (left)`, with its risk line nested below. An entry already there for a violation that was fixed or given its own slice is removed. With no `plan.md`, an `own slice` one goes through item 3 as a deferred finding, and a `leave` one is recorded nowhere.
 
 If there's nothing deferred, nothing resolved, and no design violation, skip this step silently and proceed to commit.
 
@@ -309,7 +309,7 @@ Once the human is satisfied, ask for explicit commit approval in one message. It
 > - **#2** fix → hold: <what a user would see> when <ordinary user action> (<priority>) — fix abandoned
 >   - Risk: <High|Medium|Low>. <one sentence>
 >
-> New slice from **#7**: Slice <N>, <slice name>. <its scope>
+> New slice from **#7**: Slice <N>, <slice name> (<between Slices 4 and 5|after Slice 5, last>). <its scope>
 > - [ ] <each of its acceptance criteria>
 >
 > <where held potholes go>
